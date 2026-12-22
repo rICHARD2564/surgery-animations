@@ -26,18 +26,20 @@
   function isSub(id) { return id.charAt(1) === '/' && (id.charAt(0) === 'S' || id.charAt(0) === 'B'); }
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function shuffle(a, r) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  // 从 list 抽 n 题：同一条目最多 1 题、同一页面不超过 cap；avoid 里的排在最后
-  function pick(list, n, r, cap, avoid) {
+  function ansKey(q) { var t = q.o[q.a].replace(/[\s，。、；：（）()\-–]/g, ''); return t.length > 2 && !/^[\d.]+/.test(t) ? q.ar + '|' + t : ''; }
+  // 从 list 抽 n 题：同一条目最多 1 题、同一页面不超过 cap、同一章节里正确答案一样的只出 1 题（避免撞考点）；avoid 里的排在最后
+  function pick(list, n, r, cap, avoid, seen) {
+    seen = seen || {};
     var order = shuffle(list.filter(function (id) { return !(avoid && avoid[id]); }), r).concat(shuffle(list.filter(function (id) { return avoid && avoid[id]; }), r)), out = [], per = {}, ent = {};
-    order.forEach(function (id) { if (out.length >= n) return; var q = QS[id], e = q.p + '#' + q.code; if (ent[e] || (per[q.p] || 0) >= cap) return; ent[e] = 1; per[q.p] = (per[q.p] || 0) + 1; out.push(id); });
+    order.forEach(function (id) { if (out.length >= n) return; var q = QS[id], e = q.p + '#' + q.code, k = ansKey(q); if (ent[e] || (k && seen[k]) || (per[q.p] || 0) >= cap) return; ent[e] = 1; if (k) seen[k] = 1; per[q.p] = (per[q.p] || 0) + 1; out.push(id); });
     order.forEach(function (id) { if (out.length < n && out.indexOf(id) < 0) out.push(id); });
     return out;
   }
   // 70 题的章节配额：总论 22、麻醉复苏 12、神外 8、颈乳 8、胸心 10、泌尿 10；其中两组串题 6 题，病例题约三分之一
   var QUOTA = [22, 12, 8, 8, 10, 10];
   function choice(r, av, chains) {
-    var K = [], C = [], L = []; chains.forEach(function (k) { L = L.concat(CH[k]); });
-    QUOTA.forEach(function (n, a) { var m = n - L.filter(function (id) { return QS[id].ar === a; }).length, c = Math.min(Math.round(m / 3), POOL[a].C.length), cs = pick(POOL[a].C, c, r, 9, av); C = C.concat(cs); K = K.concat(pick(POOL[a].K, m - cs.length, r, a === 0 ? 4 : 5, av)); });
+    var K = [], C = [], L = [], sn = {}; chains.forEach(function (k) { L = L.concat(CH[k]); }); L.forEach(function (id) { sn[ansKey(QS[id])] = 1; });
+    QUOTA.forEach(function (n, a) { var m = n - L.filter(function (id) { return QS[id].ar === a; }).length, c = Math.min(Math.round(m / 3), POOL[a].C.length), cs = pick(POOL[a].C, c, r, 9, av, sn); C = C.concat(cs); K = K.concat(pick(POOL[a].K, m - cs.length, r, a === 0 ? 4 : 5, av, sn)); });
     return shuffle(K, r).concat(shuffle(C, r), L);
   }
   function subj(r, av) { var by = AR.map(function (_, a) { return shuffle(Object.keys(SHORT).filter(function (i) { return SHORT[i].area === a && !av[i]; }), r); }), as = shuffle([0, 1, 2, 3, 4, 5], r), out = []; for (var g = 0; g < 6 && out.length < 4; g++) as.forEach(function (a) { if (out.length < 4 && by[a][g] && out.every(function (o) { return SHORT[o].area !== a || g > 0; })) out.push(by[a][g]); }); return out; }
@@ -73,7 +75,9 @@
   /* ---------- 存储与计时 ---------- */
   var st = load();
   function blank() { return { cur: null, hist: [], wrong: {}, lim: 1 }; }
-  function load() { if (DEMO) return blank(); try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.hist && s.wrong) return s; } catch (e) { } return blank(); }
+  function load() { if (DEMO) return blank(); try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.hist && s.wrong) return tidy(s); } catch (e) { } return blank(); }
+  // 题库更新后，旧记录里可能有已经撤掉的题：去掉它们，免得打开旧成绩时报错
+  function tidy(s) { var has = function (id) { return !!get(id); }; s.hist.forEach(function (h) { if (h.ids) h.ids = h.ids.filter(has); }); Object.keys(s.wrong).forEach(function (id) { if (!has(id)) delete s.wrong[id]; }); if (s.cur) { s.cur.ids = s.cur.ids.filter(has); s.cur.i = Math.min(s.cur.i, Math.max(0, s.cur.ids.length - 1)); if (!s.cur.ids.length) s.cur = null; } return s; }
   function save() { if (DEMO) return; if (st.cur && st.cur.run != null) st.cur.seen = now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } }
   var manual = false, vt = 0;
   function now() { return manual ? vt : Date.now(); }

@@ -36,7 +36,19 @@ for (const p of order) {
   if (p === 'sx-qa') d.items.forEach(i => short.push({ id: i.id, area: idArea[i.id], q: i.q, tag: i.tag, p: i.p, b: i.b.map(b => [b[0], b[1].map(l => l.replace(/\{\{|\}\}/g, '').replace('｜', '：'))]) }));
   if (p === 'sx-cases') d.cases.forEach(c => cases.push({ id: c.id, area: idArea[c.id], name: c.short, title: c.title, src: c.src, stem: c.stem.replace(/\[\d+:([^\]]*)\]/g, '$1'), qs: c.qs, dx: c.dx, ev: c.ev.map(e => e[1] + ' → ' + e[2]), ls: c.ls.map(l => [l.h, l.items]) }));
 }
+// 去重：真题页和专题页常考同一个点，题干和答案都很像的只留先出现的那道（order 里真题排在最前）
+const grams = s => { const t = String(s).replace(/[^\u4e00-\u9fa5A-Za-z0-9₂₃⁺⁻]/g, ''), g = new Set(); for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2)); return g; };
+const jac = (a, b) => { let n = 0; a.forEach(x => { if (b.has(x)) n++; }); return n / (a.size + b.size - n || 1); };
+const nums = s => (String(s).match(/\d+(?:\.\d+)?/g) || []).filter(x => +x > 9).sort().join();
+const all = qs.slice(), dup = []; qs.length = 0;
+all.forEach(r => {
+  const me = { r, s: grams(r[6]), a: grams(r[7][r[8]]) };
+  const old = r[1] === 'L' ? null : qs.find(x => { if (x[1] === 'L') return false; const s = jac(x.g.s, me.s), a = jac(x.g.a, me.a); const n1 = nums(x[7][x[8]]), n2 = nums(r[7][r[8]]); if (nums(x[6]) !== nums(r[6]) && n1 !== n2) return false; if (n1 && n2 && !n1.split(',').some(v => n2.split(',').includes(v))) return false; return (s >= .45 && a >= .25) || (s >= .3 && a >= .55); });
+  if (old) { dup.push(r[0] + ' ' + r[6].slice(0, 28) + ' ← 已有 ' + old[0] + ' ' + old[6].slice(0, 28)); return; }
+  Object.defineProperty(r, 'g', { value: me, enumerable: false }); qs.push(r);
+});
+if (process.argv.includes('--dup')) dup.forEach(x => console.log(x));
 const bank = { v: new Date().toISOString().slice(0, 10), areas: AREAS, pages, stems, qs, short, cases };
 fs.writeFileSync(path.join(__dirname, 'bank.js'), '/* 模拟卷题库：由 make-bank.js 生成，请勿手改 */\nwindow.BANK = ' + JSON.stringify(bank) + ';\n');
-const ty = {}; qs.forEach(q => { ty[q[1]] = (ty[q[1]] || 0) + 1; });
-console.log('选择题', qs.length, JSON.stringify(ty), JSON.stringify(stat), '简答', short.length, '病例', cases.length, '未归类简答', short.filter(s => s.area == null).map(s => s.id), cases.filter(s => s.area == null).map(s => s.id));
+const ty = {}; Object.keys(stat).forEach(k => { stat[k] = 0; }); qs.forEach(q => { ty[q[1]] = (ty[q[1]] || 0) + 1; stat[AREAS[q[4]]]++; });
+console.log('去掉重复', dup.length, '选择题', qs.length, JSON.stringify(ty), JSON.stringify(stat), '简答', short.length, '病例', cases.length, '未归类简答', short.filter(s => s.area == null).map(s => s.id), cases.filter(s => s.area == null).map(s => s.id));
