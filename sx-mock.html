@@ -403,7 +403,7 @@ window.BANK = {"v":"2026-12-22","areas":["外科总论","麻醉与复苏","神�
   var st = load();
   function blank() { return { cur: null, hist: [], wrong: {}, lim: 1 }; }
   function load() { if (DEMO) return blank(); try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.hist && s.wrong) return s; } catch (e) { } return blank(); }
-  function save() { if (DEMO) return; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } }
+  function save() { if (DEMO) return; if (st.cur && st.cur.run != null) st.cur.seen = now(); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } }
   var manual = false, vt = 0;
   function now() { return manual ? vt : Date.now(); }
   function used(c) { return c.used + (c.run != null ? now() - c.run : 0); }
@@ -427,7 +427,7 @@ window.BANK = {"v":"2026-12-22","areas":["外科总论","麻醉与复苏","神�
     h += '<div class="mk-row" style="margin-top:10px"><span class="mk-mut">限时：</span><span class="mk-seg">' + LIMS.map(function (x, i) { var m = i ? Math.round((function () { var o = st.lim; st.lim = i; var v = limitMs(sel, n) / 60000; st.lim = o; return v; })()) : 0; return '<button data-act="lim" data-v="' + i + '" class="' + (st.lim === i ? 'on' : '') + '">' + x[0] + (i ? ' ' + m + ' 分钟' : '') + '</button>'; }).join('') + '</span></div>';
     h += '<div class="mk-row" style="margin-top:12px"><button class="mk-btn pri" data-act="start"' + (n ? '' : ' disabled') + '>开始答题</button>' + (c && !c.done ? '<span class="mk-mut">开始新卷会放弃未交卷的那份</span>' : '') + '</div></div></div>';
     if (st.hist.length) h += '<div class="mk-card"><h2>交卷记录</h2><div class="mk-tw"><table class="mk-t"><tr><th>时间</th><th>试卷</th><th>总分</th><th>选择</th><th>简答和病例（自评）</th><th>用时</th><th></th></tr>' + st.hist.map(function (x, i) { return [x, i]; }).reverse().slice(0, 10).map(function (r) { var x = r[0], d = new Date(x.ts), t = total(x); return '<tr><td>' + (d.getMonth() + 1) + '-' + d.getDate() + ' ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2) + '</td><td>' + esc(x.name) + '</td><td><b>' + half(t.got) + '</b>/' + t.max + '</td><td>' + x.right + '/' + x.n + '</td><td>' + (t.subMax ? half(t.sub) + '/' + t.subMax : '—') + '</td><td>' + mmss(x.used) + '</td><td>' + (x.ids ? '<button class="mk-btn" data-act="hist" data-i="' + r[1] + '">看解析</button>' : '') + '</td></tr>'; }).join('') + '</table></div></div>';
-    h += '<div class="mk-card"><h2>说明</h2><ul style="margin:0;padding-left:20px"><li>题型按 2026 年 1 月《外科学（1）》机考：选择 70 题每题 1 分，简答 4 题每题 5 分，病例 1 题 10 分；名词解释已取消。</li><li>章节比例（总论 22、麻醉与复苏 12、神外 8、颈乳 8、胸心 10、泌尿 10）按教材篇幅和回忆题估计，学校没有公布。</li><li>考试时长也没有公布，“标准”按 120 分钟设，可以改成不限时。</li><li>选择题库 ' + B.qs.length + ' 题：2025、2026 年回忆题、经典原题和本系列各页面的自测题；自编题会在题源里注明。</li><li>简答和病例没有自动评分：交卷后对照得分点打勾，自动折算成 5 分和 10 分。</li><li>快捷键：数字 1～5 或字母 A～E 选答案，← → 翻题，F 标记。</li></ul><div class="mk-row" style="margin-top:10px"><button class="mk-btn" data-act="clear">清空全部记录</button><span class="mk-mut">记录只保存在本机浏览器里</span></div></div>';
+    h += '<div class="mk-card"><h2>说明</h2><ul style="margin:0;padding-left:20px"><li>题型按 2026 年 1 月《外科学（1）》机考：选择 70 题每题 1 分，简答 4 题每题 5 分，病例 1 题 10 分；名词解释已取消。</li><li>章节比例（总论 22、麻醉与复苏 12、神外 8、颈乳 8、胸心 10、泌尿 10）按教材篇幅和回忆题估计，学校没有公布。</li><li>考试时长也没有公布，“标准”按 120 分钟设，可以改成不限时。</li><li>选择题库 ' + B.qs.length + ' 题：2025、2026 年回忆题、经典原题和本系列各页面的自测题；自编题会在题源里注明。</li><li>简答和病例没有自动评分：交卷后对照得分点打勾，自动折算成 5 分和 10 分。</li><li>没交卷就关掉页面，或者电脑休眠，都会自动停表；回来点“继续作答”接着做。</li><li>快捷键：数字 1～5 或字母 A～E 选答案，← → 翻题，F 标记。</li></ul><div class="mk-row" style="margin-top:10px"><button class="mk-btn" data-act="clear">清空全部记录</button><span class="mk-mut">记录只保存在本机浏览器里</span></div></div>';
     return h;
   }
   function answered(c, id) { return isSub(id) ? !!(c.txt && (c.txt[id] || '').trim()) : c.ans[id] != null; }
@@ -525,7 +525,8 @@ window.BANK = {"v":"2026-12-22","areas":["外科总论","麻醉与复苏","神�
     var k = e.key.toLowerCase(), i = '12345'.indexOf(k); if (i < 0) i = 'abcde'.indexOf(k);
     if (i >= 0 && k.length === 1) { answer(i); e.preventDefault(); } else if (e.key === 'ArrowLeft') { jump(st.cur.i - 1); e.preventDefault(); } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && tg !== 'BUTTON')) { jump(st.cur.i + 1); e.preventDefault(); } else if (k === 'f') { flag(); e.preventDefault(); }
   });
-  function tick() { var c = st.cur; if (view !== 'exam' || !c || c.run == null) return; var t = document.getElementById('mk-timer'); if (t) { t.textContent = timerText(c); t.classList.toggle('low', !!c.limit && left(c) < 5 * 60000); } if (c.limit && left(c) <= 0) { if (!DEMO) alert('时间到，自动交卷。'); submit(); } }
+  var lastTick = null;   // 两次计时相隔超过 90 秒，说明电脑休眠过，这段时间不算
+  function tick() { var c = st.cur; if (view !== 'exam' || !c || c.run == null) { lastTick = null; return; } var n = now(); if (!manual && lastTick != null && n - lastTick > 90000) c.run += n - lastTick; lastTick = n; var t = document.getElementById('mk-timer'); if (t) { t.textContent = timerText(c); t.classList.toggle('low', !!c.limit && left(c) < 5 * 60000); } if (c.limit && left(c) <= 0) { if (!DEMO) alert('时间到，自动交卷。'); submit(); } }
   setInterval(function () { if (!manual) tick(); }, 250); setInterval(function () { if (!manual && st.cur && st.cur.run != null) save(); }, 5000);
   window.addEventListener('hashchange', function () { goPaper(location.hash.slice(1)); });
 
@@ -550,7 +551,8 @@ window.BANK = {"v":"2026-12-22","areas":["外科总论","麻醉与复苏","神�
   window.__advance = function (ms) { if (!manual) window.__manualClock(); var t0 = vt; vt += ms; if (st.cur && st.cur.run != null && TOUR) st.cur.run -= ms * 90; STEPS.forEach(function (s) { if (s[0] > t0 && s[0] <= vt) s[1](); }); tick(); };
 
   var h0 = location.hash.slice(1); if (PB[h0]) sel = h0;
-  if (st.cur && !st.cur.done) { st.cur.used = used(st.cur); st.cur.run = null; save(); }
+  // 上次没交卷就关了页面：只算到最后一次存盘，关着的时间不计入用时
+  if (st.cur && !st.cur.done) { var c0 = st.cur; if (c0.run != null) c0.used += Math.max(0, (c0.seen || c0.run) - c0.run); c0.run = null; save(); }
   render();
 })();
 
