@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>创伤与烧伤图解</title>
+<meta name="description" content="九分法体表图、三度四分法、补液公式、吸入性损伤与电烧伤、清创与创伤评估">
+<style>
+/* 外科学图解 · 共用样式（所有页面打包时内联） */
+:root{
+  color-scheme:light dark;
+  --bg:#f6f4ef;--pan:#ffffff;--pan2:#f1eee7;--line:#ddd6ca;--ink:#1c2326;--mut:#5c686d;
+  --acc:#c8372d;--acc-ink:#fff;--acc2:#fbe7e3;
+  --skin:#f3dcc8;--skin2:#e8c4a6;--skin-edge:#b98d6d;
+  --tis:#f1e6da;--tis2:#e4d3c1;--gm:#cdb7a0;--wm:#faf4ec;--edge:#8c735c;--csf:#cfe5f1;--csf-edge:#7fb0c9;
+  --mot:#d8432e;--stt:#2b6fc4;--dcml:#178f62;--cn:#7a4cc8;--sym:#a56a00;--deep:#9b1c1c;--jaun:#8f6d00;--on:#fff;--cb:#b13f86;--vis:#0b8794;--bg2:#6d7b80;
+  --lesion:#e0352b;--ok:#23874f;--okbg:#e3f3e9;--nobg:#fbe5e2;--warn:#a65f00;--warnbg:#fff3dc;--tipbg:#eef4fb;--tipline:#9cbbe0;
+  --bone:#e9dcc0;--bone-edge:#a98f62;--lung:#f4beb8;--lung-edge:#c2716a;--blood:#c0262d;--vein:#3f6fb8;--fat:#f8e2a0;--fat-edge:#c9a648;--musc:#d68478;--musc-edge:#a1493e;--kid:#c06a5b;--kid-edge:#8a3b2f;--blad:#f3d2ae;--blad-edge:#b98a58;--brain:#f3ddd2;--brain-edge:#b0806f;--dura:#a86c84;--air:#dfe7ea;--nerve:#d9a400;
+  --font:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1416;--pan:#151c1f;--pan2:#1d262a;--line:#2c3a3f;--ink:#e6ecee;--mut:#9aa9ae;
+    --acc:#ff6a5c;--acc-ink:#1b0d0b;--acc2:#3a1d1a;
+    --skin:#7a5e4b;--skin2:#8b6c57;--skin-edge:#b3937c;
+    --tis:#2c2723;--tis2:#3a332d;--gm:#6a5b4e;--wm:#4d463f;--edge:#a48c76;--csf:#1b3442;--csf-edge:#4f88a6;
+    --mot:#ff6b52;--stt:#5ea3ff;--dcml:#3ccb91;--cn:#ab8cff;--sym:#f2b33d;--deep:#ff5c7c;--jaun:#e5c030;--on:#10171a;--cb:#e37dbd;--vis:#3ccbd6;--bg2:#8fa0a6;
+    --bone:#a59570;--bone-edge:#e0d1a8;--lung:#8a534f;--lung-edge:#e09a93;--blood:#e5474e;--vein:#6f9ce6;--fat:#9d8238;--fat-edge:#e3c66c;--musc:#8d4a42;--musc-edge:#d98a7e;--kid:#96493d;--kid-edge:#e29484;--blad:#83633f;--blad-edge:#dcb283;--brain:#836459;--brain-edge:#dcb3a3;--dura:#dba4bb;--air:#0b1012;--nerve:#ffd34d;
+    --lesion:#ff5045;--ok:#4cc985;--okbg:#173527;--nobg:#3d1f1c;--warn:#f0b35a;--warnbg:#33270f;--tipbg:#16242f;--tipline:#335e86;
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+#app{max-width:1320px;margin:0 auto;padding:12px 16px 28px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;padding:4px 2px 12px}
+header.top h1{font-size:24px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:5px;letter-spacing:0}
+header.top .home{margin-left:auto;font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--pan)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.chips .g{font-size:12px;color:var(--mut);margin:0 0 0 8px}
+.chips .g:first-child{margin-left:0}
+.chip{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:2px 11px;font-size:13px;min-height:30px;line-height:1.3}
+.chip:hover{border-color:var(--mut)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.stage{position:relative;background:var(--pan)}
+.stage svg.main{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);background:var(--pan2);font-size:14px;min-height:40px}
+.cap b{font-size:15px}
+.cap span{color:var(--mut)}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
+.ctrl button,.btn{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:3px 11px;min-height:32px;font-size:13px}
+.ctrl button:hover,.btn:hover{border-color:var(--mut)}
+.ctrl button.on{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.ctrl .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.ctrl .lbl{font-size:12px;color:var(--mut)}
+.ctrl input[type=range]{accent-color:var(--acc);width:160px}
+#full{display:none}
+.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:4px 8px 0;background:var(--pan)}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 12px;color:var(--mut);font-size:14px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.pane{display:none;padding:14px 16px 18px;overflow:auto;min-height:0}
+.pane.on{display:block}
+.pane h2{font-size:20px;line-height:1.3;margin:0 0 2px}
+.pane .en{color:var(--mut);font-size:13px;margin:0 0 10px}
+.pane h3{font-size:14px;margin:16px 0 6px;color:var(--acc)}
+.pane p{margin:6px 0}
+.pane ul,.pane ol{margin:4px 0;padding-left:1.3em}
+.pane li{margin:3px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:14px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.box{margin:12px 0;padding:9px 12px;border-radius:10px;font-size:14px}
+.box b.t{display:block;font-size:12px;margin-bottom:2px;letter-spacing:.02em}
+.box.tip{background:var(--tipbg);border:1px solid var(--tipline)}
+.box.tip b.t{color:var(--stt)}
+.box.warn{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}
+.box.warn b.t{color:var(--warn)}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:6px;background:var(--pan2);border:1px solid var(--line);color:var(--mut);margin-right:4px;white-space:nowrap}
+.tag.ipsi{background:color-mix(in srgb,var(--cn) 14%,var(--pan));border-color:color-mix(in srgb,var(--cn) 45%,transparent);color:var(--cn)}
+.tag.contra{background:color-mix(in srgb,var(--mot) 12%,var(--pan));border-color:color-mix(in srgb,var(--mot) 45%,transparent);color:var(--mot)}
+.tag.exam{background:var(--acc2);border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc)}
+.tw{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--pan2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.hl{background:var(--acc2)}
+.signs{list-style:none;padding:0!important;margin:6px 0}
+.signs li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 4px;border-bottom:1px dashed var(--line);cursor:default}
+.signs li:last-child{border-bottom:0}
+.signs .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--c,var(--acc))}
+.signs .s{font-size:12px;color:var(--mut)}
+.signs li.hot{background:var(--pan2);border-radius:8px}
+/* 自测 */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px}
+.qt{font-size:16px;line-height:1.7;margin:0 0 12px}
+.opts{display:grid;gap:7px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--pan2);border-radius:10px;padding:8px 12px;min-height:42px;line-height:1.5}
+.opts button:hover{border-color:var(--mut)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}
+.opts button.no{background:var(--nobg);border-color:var(--acc)}
+.opts button:disabled{cursor:default}
+.why{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--pan2);font-size:14px}
+.why .go{margin-top:6px}
+.qnav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+footer.note{color:var(--mut);font-size:12px;margin:14px 2px 0;line-height:1.6}
+/* SVG 通用 */
+svg text{font-family:var(--font)}
+svg text:not([fill]){fill:var(--ink)}
+svg .t-mut{fill:var(--mut)}
+svg .t-acc{fill:var(--acc)}
+svg .t-w{fill:#fff}
+svg .t-b{font-weight:700}
+svg .halo{paint-order:stroke;stroke:var(--pan);stroke-width:3.5px;stroke-linejoin:round}
+svg .lead{stroke:var(--mut);stroke-width:1;fill:none}
+svg .tis{fill:var(--tis);stroke:var(--edge);stroke-width:1.4}
+svg .gm{fill:var(--gm)}
+svg .wm{fill:var(--wm)}
+svg .csf{fill:var(--csf);stroke:var(--csf-edge);stroke-width:1}
+svg .les{fill:var(--lesion);fill-opacity:.22;stroke:var(--lesion);stroke-width:2;stroke-dasharray:5 3}
+svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
+/* 示意人形 */
+.bodyfig .b-limb{fill:none;stroke:var(--skin);stroke-linecap:round}
+.bodyfig .b-limbedge{fill:none;stroke:var(--skin-edge);stroke-linecap:round}
+.bodyfig .b-hair{fill:#5b4638}
+.bodyfig .b-line{fill:none;stroke:var(--skin-edge);stroke-width:1.3;stroke-linecap:round}
+.bodyfig .b-brow{fill:none;stroke:#5b4638;stroke-width:2.4;stroke-linecap:round}
+.bodyfig .b-sclera{fill:#fff;stroke:var(--skin-edge);stroke-width:.9}
+.bodyfig .b-iris{fill:#6a4a2c}
+.bodyfig .b-pupil{fill:#111}
+.bodyfig .b-lid{fill:var(--skin2)}
+.bodyfig .b-lash{fill:none;stroke:#3b2c22;stroke-width:1.4}
+.bodyfig .b-mouth{fill:#b5544a;stroke:#7d332b;stroke-width:1}
+.bodyfig .b-tongue{fill:#e58a8a;stroke:#a24c4c;stroke-width:1}
+.bodyfig .b-ptl{fill:var(--stt)}
+.bodyfig .b-dpd{fill:var(--dcml)}
+.bodyfig .b-motor rect,.bodyfig .b-motor circle,.bodyfig .b-motor ellipse{fill:var(--mot);fill-opacity:.5}
+.bodyfig .b-motor path{stroke:var(--mot);stroke-opacity:.5}
+.bodyfig .b-cnf rect{fill:var(--cn);fill-opacity:.3}
+.bodyfig .b-lmn rect,.bodyfig .b-lmn circle,.bodyfig .b-lmn ellipse{fill:#e8962e;fill-opacity:.6}
+.bodyfig .b-lmn path{stroke:#e8962e;stroke-opacity:.6}
+.bodyfig .b-blind{fill:#000;fill-opacity:.72}
+.bodyfig .b-blindx{stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.bodyfig .b-target{fill:none;stroke:var(--cb);stroke-width:1.6}
+.bodyfig .b-zig{fill:none;stroke:var(--cb);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bodyfig .b-markline{stroke:var(--mut);stroke-width:.8}
+@media (prefers-color-scheme:dark){.bodyfig .b-sclera{fill:#e9e4de}.bodyfig .b-hair,.bodyfig .b-brow{fill:#2a1f19;stroke:#2a1f19}.bodyfig .b-brow{fill:none}}
+/* 视野小图、清单 */
+.vf .vf-bg,.vf .vf-mac{fill:#eef3f5}
+.vf .vf-def{fill:#161616}
+.vf .vf-ax{stroke:#9aa7ad;stroke-width:.6}
+.vf .vf-rim{fill:none;stroke:var(--mut);stroke-width:1}
+@media (prefers-color-scheme:dark){.vf .vf-bg,.vf .vf-mac{fill:#cdd6da}.vf .vf-def{fill:#0b0b0b}}
+.sl{cursor:default}
+.sl.hot circle{stroke:var(--ink);stroke-width:2}
+.bubble rect{fill:var(--pan);stroke:var(--mut);stroke-width:1.2}
+.bubble path{fill:var(--pan);stroke:var(--mut);stroke-width:1.2}
+/* 嵌入 / 截图 / 巡演模式：只留主画面 */
+.embed body{background:var(--pan)}
+.embed #app{max-width:none;padding:0}
+.embed header.top,.embed .panel,.embed .chips,.embed footer.note{display:none}
+.embed .layout{display:block}
+.embed .card{border:0;border-radius:0}
+.embed #full{display:block;position:absolute;top:8px;right:10px;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--pan) 88%,transparent);border:1px solid var(--line);color:var(--ink);font-size:13px;text-decoration:none;z-index:3}
+.embed .stagecard{height:100vh;display:flex;flex-direction:column}
+.embed .stage{flex:1;min-height:0}
+.embed .stage svg.main{height:100%}
+.shot #full,.shot .ctrl{display:none}
+.shot .cap{font-size:18px;padding:10px 20px;min-height:52px}
+.shot .cap b{font-size:20px}
+.shottitle{display:none}
+.shot .shottitle{display:block;position:absolute;top:8px;right:16px;font-size:14px;color:var(--mut);z-index:3}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .pane{overflow:visible}
+}
+@media (max-width:560px){
+  #app{padding:8px 8px 20px}
+  header.top h1{font-size:20px}
+  .chip{font-size:12px;padding:2px 9px;min-height:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+.pc{fill:var(--pan2);stroke:var(--line)}
+.sep{stroke:var(--line);stroke-width:1}
+.conn{fill:none;stroke-width:1.6}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 外科学图解 · 共用外壳：布局、#代号路由、嵌入/截图/巡演模式、统一时钟、淡入淡出、自测题 */
+(function () {
+  'use strict';
+  var H = document.documentElement;
+  var Q = new URLSearchParams(location.search);
+  var MODE = Q.has('shot') ? 'shot' : (Q.has('embed') ? 'embed' : 'full');
+  if (MODE !== 'full') H.classList.add('embed');
+  if (MODE === 'shot') H.classList.add('shot');
+  var TOUR = Q.has('tour');
+  var NS = 'http://www.w3.org/2000/svg';
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 小工具 ---------- */
+  function S(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function E(tag, attrs, parent, html) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function T(parent, x, y, str, attrs) {
+    var a = { x: x, y: y };
+    for (var k in attrs || {}) a[k] = attrs[k];
+    var t = S('text', a, parent);
+    t.textContent = str;
+    return t;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Catmull-Rom 平滑曲线：pts=[[x,y],...]
+  function smooth(pts, closed, k) {
+    k = k == null ? 1 : k;
+    var n = pts.length, d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    var last = closed ? n : n - 1;
+    for (var i = 0; i < last; i++) {
+      var p0 = pts[closed ? (i - 1 + n) % n : Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[closed ? (i + 2) % n : Math.min(i + 2, n - 1)];
+      var c1x = p1[0] + (p2[0] - p0[0]) / 6 * k, c1y = p1[1] + (p2[1] - p0[1]) / 6 * k;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 6 * k, c2y = p2[1] - (p3[1] - p1[1]) / 6 * k;
+      d += 'C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+    }
+    return d + (closed ? 'Z' : '');
+  }
+  function mirror(pts, cx) { return pts.map(function (p) { return [2 * cx - p[0], p[1]]; }); }
+  // 按“全角字宽”折行；标点不放行首。first/rest 为每行可容纳的全角字数
+  // 按中文字宽折行：英文/数字连写（如 IVIg、10%–15%、0.4 g/kg）不拆开，行首不放标点，行尾不留左括号
+  // 字宽（全角为 1）：用画布按实际字体测量并缓存；测不了时退回估算
+  var MC = null, MW = {};
+  function cw1(ch) {
+    if (MW[ch] != null) return MW[ch];
+    var v = 0;
+    try {
+      if (!MC) { MC = document.createElement('canvas').getContext('2d'); MC.font = '600 100px ' + getComputedStyle(document.documentElement).getPropertyValue('--font'); }
+      v = MC.measureText(ch).width / 100;
+    } catch (e) { }
+    if (!(v > 0)) v = /[\x00-\xff]/.test(ch) ? 0.56 : 1;
+    return MW[ch] = v;
+  }
+  function tw(s) { var n = 0; Array.from(String(s)).forEach(function (ch) { n += cw1(ch); }); return n; }
+  var CLOSE = /^[，。、；：）》】！？”,.;:)%]/, OPEN = /^[（“(《【]+$/;
+  function wrap(str, first, rest) {
+    var lines = [], cur = [], w = 0, cap = first;
+    rest = rest || first;
+    var toks = String(str).match(/\n|[\x21-\x7eμα-ω²³¹⁰⁴-⁹⁺⁻₀-₉–×≥≤℃]+|[\ud800-\udbff][\udc00-\udfff]\ufe0f?|[\s\S]/g) || [];
+    function put() { lines.push(cur.join('').replace(/\s+$/, '')); }
+    function brk(tail) {     // 换行；行尾的左括号和 tail 一起带到下一行
+      var carry = tail || [];
+      while (cur.length > 1 && OPEN.test(cur[cur.length - 1])) carry.unshift(cur.pop());
+      put(); cur = carry; w = tw(carry.join('')); cap = rest;
+    }
+    toks.forEach(function (tk) {
+      if (tk === '\n') { put(); cur = []; w = 0; cap = rest; return; }
+      var k = tw(tk);
+      if (w + k > cap && cur.length) {
+        if (CLOSE.test(tk)) {
+          // 标点不放行首：略微出头就挂在行尾，出头太多则连同前一个字移到下一行
+          if (w + k > cap + .55 && cur.length > 2) { var back = [cur.pop()]; while (cur.length > 1 && CLOSE.test(back[0])) back.unshift(cur.pop()); brk(back); }
+        } else if (k > rest) {   // 超长英文串：逐字拆
+          for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur.length) brk(); cur.push(c); w += cw; }
+          return;
+        } else { brk(); if (tk === ' ') return; }
+      }
+      cur.push(tk); w += k;
+    });
+    if (cur.length) lines.push(cur.join(''));
+    return lines;
+  }
+  // 多行文字块：返回下一行的 y
+  function block(parent, x, y, str, o) {
+    o = o || {};
+    var size = o.size || 14, lh = o.lh || Math.round(size * 1.42), width = o.width || 240;
+    var lines = wrap(str, o.first || width / size, width / size);
+    lines.forEach(function (ln, i) {
+      var a = { 'font-size': size };
+      for (var k in o.attrs || {}) a[k] = o.attrs[k];
+      T(parent, i === 0 && o.indent ? x + o.indent : x, y + i * lh, ln, a);
+    });
+    return y + lines.length * lh;
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(t) { t = clamp(t, 0, 1); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  /* ---------- 统一时钟（截图录像时可手动步进） ---------- */
+  var clock = { t: 0, playing: !REDUCED, manual: false, speed: 1 };
+  var subs = [], tweens = new Map(), last = 0;
+  function fire(dt) {
+    tweens.forEach(function (tw, el) {
+      var d = tw.to - tw.cur, step = dt / tw.ms;
+      if (Math.abs(d) <= step) { tw.cur = tw.to; tweens.delete(el); } else tw.cur += (d > 0 ? 1 : -1) * step;
+      el.setAttribute(tw.attr, tw.cur.toFixed(3));
+    });
+    for (var i = 0; i < subs.length; i++) { try { subs[i](clock.t, dt); } catch (e) { console.error(e); } }
+  }
+  function loop(ts) {
+    if (!clock.manual) {
+      var dt = last ? Math.min(64, ts - last) : 0; last = ts;
+      if (clock.playing && dt > 0) { clock.t += dt * clock.speed; fire(dt * clock.speed); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  window.__manualClock = function () { clock.manual = true; clock.playing = true; return true; };
+  window.__advance = function (ms) { clock.t += ms; fire(ms); return clock.t; };
+  // 淡入淡出：暂停时立即生效
+  function fade(el, to, ms, attr) {
+    if (!el) return;
+    attr = attr || 'opacity';
+    if (!clock.playing || ms === 0) { tweens.delete(el); el.setAttribute(attr, to); return; }
+    var tw = tweens.get(el);
+    var cur = tw ? tw.cur : parseFloat(el.getAttribute(attr));
+    if (isNaN(cur)) cur = 1;
+    if (Math.abs(cur - to) < 1e-3) { tweens.delete(el); el.setAttribute(attr, to); return; }
+    tweens.set(el, { cur: cur, to: to, ms: ms || 300, attr: attr });
+  }
+  function settle() { tweens.forEach(function (tw, el) { el.setAttribute(tw.attr, tw.to); }); tweens.clear(); }
+
+  /* 选项打乱：按题干算出固定顺序，刷新后不变；数字型选项保持从小到大，“以上都是”类不动。返回新下标 → 原下标的排列，或 null */
+  function mixOrder(q) {
+    var n = q.o.length, num = q.o.filter(function (s) { return /^[<>≤≥约+−]?\s*\d/.test(s); }).length;
+    if (n < 3 || num >= n - 1 || q.o.some(function (s) { return /以上|上述|都是|都对|均/.test(s) && s.length < 8; })) return null;
+    var h = 2166136261, i, j, t, p = []; for (i = 0; i < q.q.length; i++) { h ^= q.q.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    for (i = 0; i < n; i++) p.push(i);
+    for (i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 13), 1540483477) >>> 0; h = (h ^ (h >>> 15)) >>> 0; j = h % (i + 1); t = p[i]; p[i] = p[j]; p[j] = t; }
+    return p;
+  }
+  function mixOpts(q) {
+    if (q.mixed) return q; var p = mixOrder(q), r = {}, k; for (k in q) r[k] = q[k]; r.mixed = true; if (!p) return r;
+    r.o = p.map(function (i) { return q.o[i]; }); r.a = p.indexOf(q.a); return r;
+  }
+
+  /* ---------- 页面挂载 ---------- */
+  var cfg, cur = null, byId = {}, chips = [], ui = {}, tourList = null, tourIdx = 0;
+  function mount(c) {
+    cfg = c; if (c.quiz) c.quiz = c.quiz.map(mixOpts);
+    c.items.forEach(function (it) { byId[it.id] = it; });
+    window.__items = c.items.map(function (it) { return { id: it.id, name: it.name, group: it.group || '', cap: it.cap || '', tourMs: it.tourMs || c.tourMs || 9000 }; });
+    window.__meta = { title: c.title, sub: c.sub || '', tableName: c.tableName || '', quiz: c.quiz || [] };
+    var app = document.getElementById('app');
+    app.innerHTML = '';
+    var hd = E('header', { class: 'top' }, app);
+    E('h1', null, hd, esc(c.title) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : ''));
+    E('a', { class: 'home', href: './' }, hd, '全部图解');
+    var lay = E('div', { class: 'layout' }, app);
+    var card = E('section', { class: 'card stagecard' }, lay);
+    var nav = E('nav', { class: 'chips', 'aria-label': '内容列表' }, card);
+    var lastGroup = null;
+    c.items.forEach(function (it) {
+      if (it.group && it.group !== lastGroup) { E('span', { class: 'g' }, nav, esc(it.group)); lastGroup = it.group; }
+      var b = E('button', { class: 'chip', 'data-id': it.id, type: 'button' }, nav, esc(it.short || it.name));
+      b.addEventListener('click', function () { go(it.id); });
+      chips.push(b);
+    });
+    var stage = E('div', { class: 'stage', id: 'stage' }, card);
+    ui.shottitle = E('div', { class: 'shottitle' }, stage, esc(c.title));
+    ui.full = E('a', { id: 'full', href: '#', target: '_blank', rel: 'noopener' }, stage, '完整版 ↗');
+    ui.svg = S('svg', { class: 'main', viewBox: c.viewBox || '0 0 960 540', role: 'img', 'aria-label': c.title, preserveAspectRatio: 'xMidYMid meet' }, stage);
+    ui.cap = E('div', { class: 'cap', 'aria-live': 'polite' }, card);
+    ui.ctrl = E('div', { class: 'ctrl' }, card);
+    ui.play = E('button', { type: 'button', title: '暂停/播放动画' }, ui.ctrl, '');
+    ui.play.addEventListener('click', function () { setPlaying(!clock.playing); });
+    ui.replay = E('button', { type: 'button', title: '从头播放' }, ui.ctrl, '↺ 重播');
+    ui.replay.addEventListener('click', function () { replay(); });
+    ui.extra = E('span', { style: 'display:contents' }, ui.ctrl);
+    syncPlay();
+
+    var panel = E('aside', { class: 'card panel' }, lay);
+    var tabs = E('div', { class: 'tabs', role: 'tablist' }, panel);
+    ui.panes = {};
+    var tabDefs = [['info', '要点']];
+    if (c.table) tabDefs.push(['table', c.tableName || '对照表']);
+    if (c.quiz && c.quiz.length) tabDefs.push(['quiz', '自测（' + c.quiz.length + '题）']);
+    ui.tabBtns = {};
+    tabDefs.forEach(function (td) {
+      var b = E('button', { type: 'button', role: 'tab' }, tabs, td[1]);
+      b.addEventListener('click', function () { showTab(td[0]); });
+      ui.tabBtns[td[0]] = b;
+      ui.panes[td[0]] = E('div', { class: 'pane', role: 'tabpanel' }, panel);
+    });
+    if (c.table) ui.panes.table.innerHTML = typeof c.table === 'function' ? c.table() : c.table;
+    if (c.quiz && c.quiz.length) quiz(ui.panes.quiz, c.quiz);
+    showTab('info');
+    E('footer', { class: 'note' }, app, c.note || '示意图为教学简化，曲线、比例与位置为近似；临床要点依据人卫《外科学》第 10 版（陈孝平、张英泽、兰平主编）常见考点整理，请以所用教材为准。');
+
+    if (c.init) c.init(ui.svg, api);
+    var ids = c.items.map(function (i) { return i.id; });
+    if (TOUR) {
+      var tl = Q.get('tour');
+      tourList = tl && tl !== '1' ? tl.split(',').filter(function (x) { return byId[x]; }) : (c.tour || ids);
+      tourIdx = 0;
+      select(tourList[0]);
+    } else select(idFromHash() || c.defaultId || ids[0]);
+    window.addEventListener('hashchange', function () { var id = idFromHash(); if (id && id !== cur) select(id); });
+    subs.push(function (t) {
+      if (!tourList) return;
+      var it = byId[cur], dur = (it && it.tourMs) || cfg.tourMs || 9000;
+      if (t > dur) { tourIdx = (tourIdx + 1) % tourList.length; select(tourList[tourIdx]); }
+    });
+  }
+  function idFromHash() { var h = decodeURIComponent(location.hash.slice(1)); return byId[h] ? h : null; }
+  function go(id) {
+    if (id === cur) { replay(); return; }
+    history.replaceState(null, '', location.pathname + location.search + '#' + id);
+    select(id);
+  }
+  function select(id) {
+    if (!byId[id]) id = cfg.defaultId || cfg.items[0].id;
+    cur = id;
+    settle();
+    clock.t = 0;
+    chips.forEach(function (b) { var on = b.getAttribute('data-id') === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var it = byId[id];
+    var r = cfg.render(id, api) || {};
+    ui.panes.info.innerHTML = r.html || '';
+    ui.cap.innerHTML = '<b>' + esc(it.name) + '</b>' + (r.cap || it.cap ? '<span>' + esc(r.cap || it.cap) + '</span>' : '');
+    ui.full.href = location.pathname + '#' + id;
+    if (cfg.afterRender) cfg.afterRender(id, ui.panes.info);
+    document.title = it.name + ' · ' + cfg.title;
+  }
+  function replay() { settle(); clock.t = 0; if (cfg.onReplay) cfg.onReplay(cur); else select(cur); if (!clock.playing) setPlaying(true); }
+  function setPlaying(p) { clock.playing = p; if (!p) settle(); syncPlay(); }
+  function syncPlay() { if (ui.play) ui.play.textContent = clock.playing ? '❚❚ 暂停' : '▶ 播放'; }
+  function showTab(k) {
+    for (var key in ui.panes) {
+      ui.panes[key].classList.toggle('on', key === k);
+      ui.tabBtns[key].classList.toggle('on', key === k);
+      ui.tabBtns[key].setAttribute('aria-selected', key === k);
+    }
+  }
+
+  /* ---------- 自测题 ---------- */
+  function quiz(box, qs) {
+    var order = qs.map(function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    var k = 0, right = 0, done = 0;
+    function draw() {
+      var q = qs[order[k]];
+      box.innerHTML = '';
+      E('div', { class: 'qhead' }, box, '<span>第 ' + (k + 1) + ' / ' + qs.length + ' 题' + (q.src ? ' · ' + esc(q.src) : '') + '</span><span>答对 ' + right + ' / ' + done + '</span>');
+      E('p', { class: 'qt' }, box, esc(q.q));
+      var opts = E('div', { class: 'opts' }, box);
+      var answered = false;
+      q.o.forEach(function (o, oi) {
+        var b = E('button', { type: 'button' }, opts, String.fromCharCode(65 + oi) + '. ' + esc(o));
+        b.addEventListener('click', function () {
+          if (answered) return;
+          answered = true; done++;
+          if (oi === q.a) right++;
+          [].forEach.call(opts.children, function (bb, bi) { bb.disabled = true; if (bi === q.a) bb.classList.add('ok'); else if (bi === oi) bb.classList.add('no'); });
+          var w = E('div', { class: 'why' }, box, '<b>' + (oi === q.a ? '✓ 答对了' : '✗ 正确答案：' + String.fromCharCode(65 + q.a)) + '</b><br>' + esc(q.why || ''));
+          if (q.id && byId[q.id]) {
+            var g = E('button', { type: 'button', class: 'btn go' }, w, '看图解：' + esc(byId[q.id].name) + ' →');
+            g.addEventListener('click', function () { go(q.id); showTab('info'); });
+          }
+          box.querySelector('.qhead span:last-child').textContent = '答对 ' + right + ' / ' + done;
+          nav.style.display = '';
+        });
+      });
+      var nav = E('div', { class: 'qnav' }, box);
+      nav.style.display = 'none';
+      var nx = E('button', { type: 'button', class: 'btn' }, nav, k + 1 < qs.length ? '下一题 →' : '再做一遍');
+      nx.addEventListener('click', function () { if (k + 1 < qs.length) k++; else { k = 0; right = 0; done = 0; } draw(); });
+    }
+    draw();
+  }
+
+  var api = {
+    mixOrder: mixOrder, mixOpts: mixOpts,
+    S: S, E: E, T: T, esc: esc, smooth: smooth, mirror: mirror, clamp: clamp, ease: ease, lerp: lerp, wrap: wrap, tw: tw, block: block,
+    fade: fade, settle: settle, clock: clock, mode: MODE, tour: TOUR, reduced: REDUCED, ui: ui,
+    onTick: function (f) { subs.push(f); },
+    go: go, select: select, current: function () { return cur; }, item: function (id) { return byId[id]; },
+    setPlaying: setPlaying, showTab: showTab,
+    addControl: function (html, attrs) { var b = E('button', Object.assign({ type: 'button' }, attrs || {}), ui.extra, html); return b; },
+    addCtrlLabel: function (text) { return E('span', { class: 'lbl' }, ui.extra, esc(text)); },
+    addSep: function () { return E('span', { class: 'sep' }, ui.extra); },
+    clearControls: function () { ui.extra.innerHTML = ''; }
+  };
+  api.mount = mount;
+  window.Shell = api;
+})();
+
+</script>
+<script>
+/* 外科学图解 · 绘图小件：页面骨架、卡片、箭头、时间曲线、对照表、示意人形、循环图、流动点
+   依赖 shell.js（window.Shell）。每个条目：{ id, name, short, group, cap, tourMs, draw(g, q), html }
+   draw 里用 q.at(ms, fn) 安排时间点、q.show(el, ms) 定时淡入、q.tick = function (t) {...} 逐帧更新 */
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T;
+  var K = {}, uid = 0;
+  K.C = { red: 'var(--lesion)', blue: 'var(--stt)', green: 'var(--ok)', purple: 'var(--cn)', amber: 'var(--sym)', pink: 'var(--cb)', teal: 'var(--vis)', orange: 'var(--mot)', mut: 'var(--mut)', ink: 'var(--ink)', warn: 'var(--warn)', acc: 'var(--acc)', deep: 'var(--deep)', yellow: 'var(--jaun)' };
+  K.NUM = '①②③④⑤⑥⑦⑧⑨⑩';
+  function tw(s) { return Sh.tw(s); }
+  K.tw = tw;
+  function mix(c, p) { return 'color-mix(in srgb,' + c + ' ' + p + '%,var(--pan))'; }
+  K.mix = mix;
+
+  /* ---------- 页面骨架 ---------- */
+  K.page = function (cfg) {
+    var L = {}, q = null, byId = {};
+    cfg.items.forEach(function (it) { byId[it.id] = it; });
+    function render(id) {
+      L.root.innerHTML = '';
+      var it = byId[id];
+      q = { id: id, ev: [], tick: null };
+      q.at = function (ms, f) { q.ev.push({ at: ms, f: f }); };
+      q.show = function (el, ms, dur) { if (!el) return el; el.setAttribute('opacity', 0); q.at(ms || 0, function () { Sh.fade(el, 1, dur || 380); }); return el; };
+      q.hide = function (el, ms, dur) { q.at(ms || 0, function () { Sh.fade(el, 0, dur || 300); }); return el; };
+      q.seq = function (els, t0, gap, dur) { els.forEach(function (e, i) { q.show(e, t0 + i * gap, dur); }); return t0 + els.length * gap; };
+      it.draw(L.root, q);
+      return { html: typeof it.html === 'function' ? it.html() : it.html, cap: it.cap };
+    }
+    function tick(t, dt) {
+      if (!q) return;
+      for (var i = 0; i < q.ev.length; i++) { var e = q.ev[i]; if (!e.done && t >= e.at) { e.done = 1; e.f(); } }
+      if (q.tick) q.tick(t, dt);
+    }
+    Sh.mount({
+      title: cfg.title, sub: cfg.sub, defaultId: cfg.defaultId || cfg.items[0].id, viewBox: '0 0 960 540',
+      items: cfg.items.map(function (it) { return { id: it.id, name: it.name, short: it.short, group: it.group, cap: it.cap, tourMs: it.tourMs || 12000 }; }),
+      init: function (svg) { L.root = S('g', null, svg); Sh.onTick(tick); if (cfg.init) cfg.init(svg); },
+      render: render, quiz: cfg.quiz, table: cfg.table, tableName: cfg.tableName, note: cfg.note
+    });
+  };
+
+  /* ---------- 文字、卡片、方框 ---------- */
+  K.title = function (g, s, sub) {
+    T(g, 24, 36, s, { 'font-size': 19, class: 't-b' });
+    if (sub) T(g, 936, 36, sub, { 'font-size': 12.5, 'text-anchor': 'end', class: 't-mut' });
+  };
+  K.text = function (g, x, y, s, o) {
+    o = o || {};
+    var a = { 'font-size': o.size || 14 };
+    if (o.anchor) a['text-anchor'] = o.anchor;
+    if (o.bold) a['font-weight'] = 700;
+    if (o.cls) a['class'] = o.cls;
+    if (o.op != null) a.opacity = o.op;
+    var t = T(g, x, y, s, a);
+    if (o.color) t.style.fill = o.color;
+    return t;
+  };
+  // 多行文字块，返回 {g, y}：y 为下一行基线
+  K.para = function (g, x, y, s, o) {
+    o = o || {};
+    var G = S('g', null, g), size = o.size || 13.5, attrs = {};
+    if (o.bold) attrs['font-weight'] = 700;
+    if (o.cls) attrs['class'] = o.cls;
+    if (o.anchor) attrs['text-anchor'] = o.anchor;
+    var ny = Sh.block(G, x, y, s, { size: size, lh: o.lh || Math.round(size * 1.45), width: o.width || 260, attrs: attrs });
+    if (o.color) [].forEach.call(G.childNodes, function (t) { t.style.fill = o.color; });
+    return { g: G, y: ny };
+  };
+  // 圆角卡片：标题条 + 正文（字符串或数组，数组每项一行带圆点）
+  K.card = function (g, x, y, w, h, title, body, o) {
+    o = o || {};
+    var c = o.color || 'var(--stt)', G = S('g', null, g);
+    var r = S('rect', { x: x, y: y, width: w, height: h || 40, rx: 12, fill: o.fill || mix(c, 7), stroke: mix(c, 55), 'stroke-width': 1.4 }, G);
+    var size = o.size || 13.5, lh = o.lh || Math.round(size * 1.48), ts = o.tsize || 15, ty = y + Math.round(ts * 1.45) + 2;
+    if (title) { var tt = T(G, x + 14, ty, title, { 'font-size': ts, 'font-weight': 700 }); tt.style.fill = c; ty += Math.round(size * 1.35) + 6; }
+    else ty = y + Math.round(size * 1.5) + 4;
+    var lines = [].concat(body || []);
+    lines.forEach(function (ln, i) {
+      var bullet = lines.length > 1 && !o.nobullet;
+      var str = bullet ? '• ' + ln : ln;
+      ty = Sh.block(G, x + 14, ty, str, { size: size, lh: lh, width: w - 26, attrs: o.mut ? { class: 't-mut' } : {} }) + (i < lines.length - 1 ? (o.gap || 3) : 0);
+    });
+    if (!h) r.setAttribute('height', Math.round(ty - lh + size * 0.55 + 14 - y));   // h=0：按内容自动定高
+    return { g: G, rect: r, y: ty, bottom: !h ? y + Math.round(ty - lh + size * 0.55 + 14 - y) : y + h };
+  };
+  // 方框节点：文字居中（可多行）
+  K.box = function (g, x, y, w, h, s, o) {
+    o = o || {};
+    var c = o.color || 'var(--mut)', G = S('g', null, g);
+    var r = S('rect', { x: x, y: y, width: w, height: h, rx: o.r == null ? 10 : o.r, fill: o.fill || mix(c, o.solid ? 85 : 10), stroke: o.stroke || mix(c, 60), 'stroke-width': o.sw || 1.4 }, G);
+    var size = o.size || 14, lines = String(s).split('\n'), wr = [];
+    lines.forEach(function (ln) { wr = wr.concat(Sh.wrap(ln, (w - 12) / size)); });
+    var lh = Math.round(size * 1.3), y0 = y + h / 2 - (wr.length - 1) * lh / 2 + size * 0.36;
+    wr.forEach(function (ln, i) {
+      var t = T(G, x + w / 2, y0 + i * lh, ln, { 'font-size': size, 'text-anchor': 'middle', 'font-weight': o.bold === false ? 400 : 700 });
+      t.style.fill = o.solid ? 'var(--on)' : (o.tcolor || c);
+      if (i > 0 && o.sub) { t.setAttribute('font-weight', 400); t.setAttribute('font-size', size - 1.5); t.style.fill = 'var(--mut)'; }
+    });
+    G.rect = r; G.cx = x + w / 2; G.cy = y + h / 2; G.x = x; G.y = y; G.w = w; G.h = h;
+    return G;
+  };
+  // 一排自动高度的卡片取齐到最高者，返回底边 y
+  K.equalize = function (cards) {
+    var top = Math.min.apply(null, cards.map(function (c) { return +c.rect.getAttribute('y'); }));
+    var bot = Math.max.apply(null, cards.map(function (c) { return c.bottom; }));
+    cards.forEach(function (c) { c.rect.setAttribute('height', bot - (+c.rect.getAttribute('y'))); c.bottom = bot; });
+    return bot;
+  };
+  K.pill = function (g, x, y, s, o) {
+    o = o || {};
+    var c = o.color || 'var(--acc)', size = o.size || 12.5, w = tw(s) * size + 18, G = S('g', null, g);
+    if (o.anchor === 'middle') x -= w / 2; else if (o.anchor === 'end') x -= w;
+    S('rect', { x: x, y: y - size - 3, width: w, height: size + 10, rx: (size + 10) / 2, fill: o.solid ? c : mix(c, 12), stroke: mix(c, 60) }, G);
+    var t = T(G, x + w / 2, y, s, { 'font-size': size, 'text-anchor': 'middle', 'font-weight': 700 }); t.style.fill = o.solid ? 'var(--on)' : c;
+    G.w = w;
+    return G;
+  };
+  K.legend = function (g, x, y, list, o) {
+    o = o || {};
+    var G = S('g', null, g), cx = x;
+    list.forEach(function (it) {
+      if (it[2] === 'dash') S('line', { x1: cx, y1: y - 4, x2: cx + 20, y2: y - 4, stroke: it[0], 'stroke-width': 3, 'stroke-dasharray': '5 3' }, G);
+      else if (it[2] === 'dot') S('circle', { cx: cx + 7, cy: y - 4, r: 5, fill: it[0] }, G);
+      else S('line', { x1: cx, y1: y - 4, x2: cx + 20, y2: y - 4, stroke: it[0], 'stroke-width': 3.5, 'stroke-linecap': 'round' }, G);
+      T(G, cx + 26, y, it[1], { 'font-size': o.size || 12.5, class: 't-mut' });
+      cx += 34 + tw(it[1]) * (o.size || 12.5) + 14;
+    });
+    return G;
+  };
+
+  /* ---------- 箭头（箭头尖自绘，不依赖 marker） ---------- */
+  K.arrow = function (g, x1, y1, x2, y2, o) {
+    o = o || {};
+    var c = o.color || 'var(--mut)', w = o.w || 2.2, G = S('g', null, g), d, ex, ey;
+    if (o.bend) {
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy) || 1;
+      var cx = mx - dy / L * o.bend, cy = my + dx / L * o.bend;
+      d = 'M' + x1 + ',' + y1 + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + x2 + ',' + y2; ex = x2 - cx; ey = y2 - cy;
+    } else { d = 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2; ex = x2 - x1; ey = y2 - y1; }
+    var p = S('path', { d: d, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, G);
+    if (o.dash) p.setAttribute('stroke-dasharray', o.dash);
+    if (o.head !== false) {
+      var a = Math.atan2(ey, ex), hl = o.hl || 9 + w, hw = o.hw || 4.5 + w * 0.8;
+      var bx = x2 - Math.cos(a) * hl, by = y2 - Math.sin(a) * hl;
+      S('path', { d: 'M' + x2 + ',' + y2 + ' L' + (bx - Math.sin(a) * hw).toFixed(1) + ',' + (by + Math.cos(a) * hw).toFixed(1) + ' L' + (bx + Math.sin(a) * hw).toFixed(1) + ',' + (by - Math.cos(a) * hw).toFixed(1) + ' Z', fill: c }, G);
+    }
+    if (o.label) {
+      var lx = (x1 + x2) / 2 + (o.lx || 0), ly = (y1 + y2) / 2 + (o.ly || -6);
+      var t = T(G, lx, ly, o.label, { 'font-size': o.lsize || 12, 'text-anchor': 'middle', class: 'halo' }); t.style.fill = o.lcolor || c;
+    }
+    G.path = p;
+    return G;
+  };
+  // 两个方框之间连箭头（自动取边缘中点）
+  K.link = function (g, a, b, o) {
+    o = o || {};
+    var ax = a.cx, ay = a.cy, bx = b.cx, by = b.cy, dx = bx - ax, dy = by - ay, x1, y1, x2, y2, gap = o.gap == null ? 4 : o.gap;
+    if (Math.abs(dx) * a.h > Math.abs(dy) * a.w) { x1 = ax + (dx > 0 ? a.w / 2 + gap : -a.w / 2 - gap); y1 = ay + dy * (a.w / 2) / Math.abs(dx) * 0.0; }
+    else { y1 = ay + (dy > 0 ? a.h / 2 + gap : -a.h / 2 - gap); x1 = ax; }
+    if (Math.abs(dx) * b.h > Math.abs(dy) * b.w) { x2 = bx + (dx > 0 ? -b.w / 2 - gap : b.w / 2 + gap); y2 = by; }
+    else { y2 = by + (dy > 0 ? -b.h / 2 - gap : b.h / 2 + gap); x2 = bx; }
+    return K.arrow(g, Math.round(x1), Math.round(y1), Math.round(x2), Math.round(y2), o);
+  };
+
+  // 单调平滑：曲线沿横轴只向前走，不会在数据点之间冒尖或往回拐
+  function mono(p) {
+    var n = p.length, i, h = [], m = [], t = [], f = function (v) { return v.toFixed(1); };
+    if (n < 3) return 'M' + p.map(function (q) { return f(q[0]) + ',' + f(q[1]); }).join(' L');
+    for (i = 0; i < n - 1; i++) { h[i] = p[i + 1][0] - p[i][0]; m[i] = h[i] ? (p[i + 1][1] - p[i][1]) / h[i] : 0; }
+    t[0] = m[0]; t[n - 1] = m[n - 2];
+    for (i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / m[i - 1] + (h[i] + 2 * h[i - 1]) / m[i]);
+    var d = 'M' + f(p[0][0]) + ',' + f(p[0][1]);
+    for (i = 0; i < n - 1; i++) { var g3 = h[i] / 3; d += ' C' + f(p[i][0] + g3) + ',' + f(p[i][1] + g3 * t[i]) + ' ' + f(p[i + 1][0] - g3) + ',' + f(p[i + 1][1] - g3 * t[i + 1]) + ' ' + f(p[i + 1][0]) + ',' + f(p[i + 1][1]); }
+    return d;
+  }
+
+  /* ---------- 时间曲线图：分期色带 + 多条曲线 + 逐渐画出 ---------- */
+  K.chart = function (g, o) {
+    var x = o.x, y = o.y, w = o.w, h = o.h, G = S('g', null, g);
+    var X = function (v) { return x + (v - o.x0) / (o.x1 - o.x0) * w; };
+    var Y = function (v) { return y + h - (v - o.y0) / (o.y1 - o.y0) * h; };
+    var bands = (o.bands || []).map(function (b) {
+      var BG = S('g', null, G), c = b.color || 'var(--mut)';
+      var r = S('rect', { x: X(b.from), y: y, width: X(b.to) - X(b.from), height: h, fill: c, 'fill-opacity': b.op || 0.09 }, BG);
+      var bt = T(BG, (X(b.from) + X(b.to)) / 2, y - (b.ly || 8), b.label || '', { 'font-size': b.size || 12.5, 'text-anchor': 'middle', 'font-weight': 700 }); bt.style.fill = c;
+      BG.r = r; BG.t = bt; BG.from = b.from; BG.to = b.to; BG.color = c;
+      return BG;
+    });
+    S('line', { x1: x, y1: y + h, x2: x + w, y2: y + h, stroke: 'var(--mut)', 'stroke-width': 1.2 }, G);
+    if (!o.noY) S('line', { x1: x, y1: y, x2: x, y2: y + h, stroke: 'var(--mut)', 'stroke-width': 1.2 }, G);
+    (o.xticks || []).forEach(function (tk) { var xx = X(tk[0]); S('line', { x1: xx, y1: y + h, x2: xx, y2: y + h + 4, stroke: 'var(--mut)' }, G); T(G, xx, y + h + 17, tk[1], { 'font-size': o.tsize || 11.5, 'text-anchor': 'middle', class: 't-mut' }); });
+    (o.yticks || []).forEach(function (tk) { var yy = Y(tk[0]); S('line', { x1: x - 4, y1: yy, x2: x, y2: yy, stroke: 'var(--mut)' }, G); if (o.grid) S('line', { x1: x, y1: yy, x2: x + w, y2: yy, stroke: 'var(--line)', 'stroke-dasharray': '3 4' }, G); T(G, x - 7, yy + 4, tk[1], { 'font-size': o.tsize || 11.5, 'text-anchor': 'end', class: 't-mut' }); });
+    if (o.xlabel) T(G, x + w, y + h + 33, o.xlabel, { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
+    if (o.ylabel) T(G, x - 46, y + h / 2, o.ylabel, { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut', transform: 'rotate(-90 ' + (x - 46) + ' ' + (y + h / 2) + ')' });
+    var cid = 'kc' + (++uid), clip = S('clipPath', { id: cid }, G);
+    var cr = S('rect', { x: x - 8, y: y - 40, width: o.reveal === false ? w + 20 : 0, height: h + 60 }, clip);
+    var SG = S('g', { 'clip-path': 'url(#' + cid + ')' }, G);
+    var series = (o.series || []).map(function (s) {
+      var pts = s.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }), d;
+      if (s.step) { d = 'M' + pts[0][0] + ',' + pts[0][1]; for (var i = 1; i < pts.length; i++) d += ' L' + pts[i][0] + ',' + pts[i - 1][1] + ' L' + pts[i][0] + ',' + pts[i][1]; }
+      else if (s.lin) d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L');
+      else d = mono(pts);
+      var p = S('path', { d: d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, SG);
+      if (s.dash) p.setAttribute('stroke-dasharray', s.dash);
+      if (s.fill) { var f = S('path', { d: d + ' L' + pts[pts.length - 1][0] + ',' + (y + h) + ' L' + pts[0][0] + ',' + (y + h) + ' Z', fill: s.color, 'fill-opacity': s.fill, stroke: 'none' }, SG); SG.insertBefore(f, p); }
+      if (s.label) { var lp = s.lpos || pts[pts.length - 1]; var lt = T(SG, (s.lpos ? X(s.lpos[0]) : lp[0] + 6), (s.lpos ? Y(s.lpos[1]) : lp[1] + 4), s.label, { 'font-size': s.lsize || 12.5, 'font-weight': 700, class: 'halo', 'text-anchor': s.lanchor || 'start' }); lt.style.fill = s.color; }
+      return p;
+    });
+    var cur = S('line', { x1: x, y1: y, x2: x, y2: y + h, stroke: 'var(--ink)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3', opacity: 0 }, G);
+    var api = { g: G, sg: SG, X: X, Y: Y, bands: bands, series: series, x: x, y: y, w: w, h: h, v: o.x0 };
+    // 画到横坐标 v（按数据单位）
+    api.to = function (v, cursor) {
+      v = Math.max(o.x0, Math.min(o.x1, v)); api.v = v;
+      var px = X(v);
+      cr.setAttribute('width', (px - x + 10).toFixed(1));
+      if (cursor !== false) { cur.setAttribute('x1', px); cur.setAttribute('x2', px); cur.setAttribute('opacity', v > o.x0 && v < o.x1 ? 0.55 : 0); }
+      bands.forEach(function (b) { var on = v >= b.from && v < b.to; b.r.setAttribute('fill-opacity', on ? 0.22 : 0.09); });
+      return v;
+    };
+    api.full = function () { cr.setAttribute('width', w + 20); cur.setAttribute('opacity', 0); bands.forEach(function (b) { b.r.setAttribute('fill-opacity', 0.09); }); };
+    api.band = function (v) { for (var i = 0; i < bands.length; i++) if (v >= bands[i].from && v < bands[i].to) return i; return -1; };
+    api.dot = function (v, yv, c, r) { return S('circle', { cx: X(v), cy: Y(yv), r: r || 5, fill: c || 'var(--acc)', stroke: 'var(--pan)', 'stroke-width': 1.5 }, G); };
+    api.vline = function (v, c, label, o2) {
+      o2 = o2 || {};
+      var LG = S('g', null, G);
+      S('line', { x1: X(v), y1: y, x2: X(v), y2: y + h, stroke: c || 'var(--acc)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, LG);
+      if (label) { var lt = T(LG, X(v) + (o2.dx || 4), y + (o2.dy || 14), label, { 'font-size': o2.size || 12, 'font-weight': 700, class: 'halo', 'text-anchor': o2.anchor || 'start' }); lt.style.fill = c || 'var(--acc)'; }
+      return LG;
+    };
+    api.hline = function (yv, c, label, o2) {
+      o2 = o2 || {};
+      var LG = S('g', null, G);
+      S('line', { x1: x, y1: Y(yv), x2: x + w, y2: Y(yv), stroke: c || 'var(--acc)', 'stroke-width': 1.3, 'stroke-dasharray': '6 4' }, LG);
+      if (label) { var lt = T(LG, o2.anchor === 'start' ? x + 6 : x + w - 4, Y(yv) - 5, label, { 'font-size': o2.size || 12, 'font-weight': 700, class: 'halo', 'text-anchor': o2.anchor || 'end' }); lt.style.fill = c || 'var(--acc)'; }
+      return LG;
+    };
+    if (o.reveal === false) api.full();
+    return api;
+  };
+
+  /* ---------- 对照表（SVG） ---------- */
+  // o: {x, y, cols:[宽...], rh 行高, hh 表头高, head:[...], rows:[[...]], size, color(ri,ci,text)→颜色或 null}
+  K.grid = function (g, o) {
+    var G = S('g', null, g), x0 = o.x, y0 = o.y, rh = o.rh || 30, hh = o.hh || rh, size = o.size || 13, colG = [], rowG = [], cx = [], acc = x0;
+    o.cols.forEach(function (w) { cx.push(acc); acc += w; });
+    var W = acc - x0, H = hh + rh * o.rows.length;
+    S('rect', { x: x0, y: y0, width: W, height: H, rx: 10, fill: 'var(--pan)', stroke: 'var(--line)' }, G);
+    S('rect', { x: x0, y: y0, width: W, height: hh, rx: 10, fill: 'var(--pan2)' }, G);
+    S('rect', { x: x0, y: y0 + hh - 10, width: W, height: 10, fill: 'var(--pan2)' }, G);
+    o.cols.forEach(function (w, ci) { colG.push(S('g', null, G)); });
+    var hl = S('rect', { x: x0, y: y0, width: 0, height: H, rx: 8, fill: 'var(--acc)', 'fill-opacity': 0.08, stroke: 'var(--acc)', 'stroke-width': 1.5, opacity: 0 }, G);
+    var rhl = S('rect', { x: x0, y: y0, width: W, height: rh, fill: 'var(--acc)', 'fill-opacity': 0.08, opacity: 0 }, G);
+    function cell(parent, ci, yy, h, txt, bold, color, hsz) {
+      var w = o.cols[ci], sz = hsz || size, lines = Sh.wrap(String(txt), (w - 12) / sz);
+      if (lines.length * sz * 1.25 > h - 4 && sz > 10.5) { sz = Math.max(10.5, sz - 1.5); lines = Sh.wrap(String(txt), (w - 10) / sz); }
+      var lh = Math.round(sz * 1.25), ys = yy + h / 2 - (lines.length - 1) * lh / 2 + sz * 0.36;
+      var al = ci === 0 && !o.center0 ? 'start' : 'middle', xx = al === 'start' ? cx[ci] + 10 : cx[ci] + w / 2;
+      lines.forEach(function (ln, i) { var t = T(parent, xx, ys + i * lh, ln, { 'font-size': sz, 'text-anchor': al, 'font-weight': bold ? 700 : 400 }); if (color) t.style.fill = color; });
+    }
+    o.head.forEach(function (h, ci) { cell(colG[ci], ci, y0, hh, h, true, o.hcolor ? o.hcolor(ci) : null, o.hsize); });
+    o.rows.forEach(function (r, ri) {
+      var yy = y0 + hh + ri * rh, RG = S('g', null, G);
+      S('line', { x1: x0, y1: yy, x2: x0 + W, y2: yy, stroke: 'var(--line)' }, RG);
+      r.forEach(function (txt, ci) { var col = o.color ? o.color(ri, ci, txt) : null; cell(ci === 0 ? RG : colG[ci], ci, yy, rh, txt, ci === 0 || (o.boldCell && o.boldCell(ri, ci, txt)), col); });
+      rowG.push(RG);
+    });
+    var api = { g: G, cols: colG, rows: rowG, cx: cx, W: W, H: H, x: x0, y: y0 };
+    api.hlCol = function (ci) { if (ci < 0) { hl.setAttribute('opacity', 0); return; } hl.setAttribute('x', cx[ci] + 2); hl.setAttribute('width', o.cols[ci] - 4); hl.setAttribute('opacity', 1); };
+    api.hlRow = function (ri) { if (ri < 0) { rhl.setAttribute('opacity', 0); return; } rhl.setAttribute('y', y0 + hh + ri * rh); rhl.setAttribute('opacity', 1); };
+    return api;
+  };
+
+  /* ---------- 示意人形（正面）：锚点 + 体征标记 ---------- */
+  var AN = {
+    head: [0, 34], face: [0, 40], eyeR: [-10, 32], eyeL: [10, 32], cheekR: [-15, 43], cheekL: [15, 43], mouth: [0, 48], neck: [0, 66],
+    chestU: [0, 90], chest: [0, 112], chestR: [-20, 108], chestL: [20, 108], abd: [0, 160], abdR: [-17, 162], abdL: [17, 162],
+    ruq: [-17, 140], luq: [20, 142], rlq: [-17, 186], llq: [17, 188], axR: [-37, 98], axL: [37, 98], waistR: [-33, 188], waistL: [33, 188],
+    groinR: [-22, 213], groinL: [22, 213], thighR: [-21, 248], thighL: [21, 248], calfR: [-23, 292], calfL: [23, 292],
+    armR: [-57, 140], armL: [57, 140], handR: [-64, 211], handL: [64, 211], footR: [-27, 333], footL: [27, 333], back: [0, 175]
+  };
+  function rnd(seed) { var s = seed || 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  K.person = function (g, cx, top, sc, o) {
+    o = o || {};
+    var G = S('g', { transform: 'translate(' + cx + ',' + top + ') scale(' + sc + ')' }, g);
+    var skin = o.skin || 'var(--skin)', edge = 'var(--skin-edge)';
+    function limb(d, w) { S('path', { d: d, fill: 'none', stroke: edge, 'stroke-width': w + 2.6, 'stroke-linecap': 'round' }, G); S('path', { d: d, fill: 'none', stroke: skin, 'stroke-width': w, 'stroke-linecap': 'round' }, G); }
+    var LEG = ['M-20,218 C-22,258 -24,292 -25,328', 'M20,218 C22,258 24,292 25,328'];
+    var ARM = ['M-43,82 C-55,110 -60,142 -62,170 C-63,186 -64,198 -64,206', 'M43,82 C55,110 60,142 62,170 C63,186 64,198 64,206'];
+    LEG.forEach(function (d) { limb(d, 21); });
+    S('ellipse', { cx: -28, cy: 333, rx: 11, ry: 6, fill: skin, stroke: edge, 'stroke-width': 1.2 }, G);
+    S('ellipse', { cx: 28, cy: 333, rx: 11, ry: 6, fill: skin, stroke: edge, 'stroke-width': 1.2 }, G);
+    ARM.forEach(function (d) { limb(d, 15); });
+    S('circle', { cx: -64, cy: 212, r: 8, fill: skin, stroke: edge, 'stroke-width': 1.2 }, G);
+    S('circle', { cx: 64, cy: 212, r: 8, fill: skin, stroke: edge, 'stroke-width': 1.2 }, G);
+    var TORSO = 'M-46,82 C-46,75 -40,72 -30,72 L30,72 C40,72 46,75 46,82 L42,110 C38,140 34,168 33,190 C36,200 40,208 40,218 L0,228 L-40,218 C-40,208 -36,200 -33,190 C-34,168 -38,140 -42,110 Z';
+    S('path', { d: TORSO, fill: o.shirt || skin, stroke: edge, 'stroke-width': 1.3 }, G);
+    S('path', { d: 'M-40,214 L0,226 L40,214 L40,222 C30,228 12,232 0,232 C-12,232 -30,228 -40,222 Z', fill: o.shorts || '#5d7fa8', opacity: o.shorts === 'none' ? 0 : 0.85 }, G);
+    S('rect', { x: -8, y: 56, width: 16, height: 18, fill: skin, stroke: edge, 'stroke-width': 1.1 }, G);
+    S('circle', { cx: 0, cy: 34, r: 26, fill: skin, stroke: edge, 'stroke-width': 1.3 }, G);
+    S('path', { d: 'M-26,32 C-27,12 -14,6 0,6 C14,6 27,12 26,32 C22,22 14,17 0,17 C-14,17 -22,22 -26,32 Z', fill: '#5b4638' }, G);
+    var eyes = [-10, 10].map(function (ex) { return S('ellipse', { cx: ex, cy: 33, rx: 4.6, ry: 3, fill: '#fff', stroke: edge, 'stroke-width': .8 }, G); });
+    [-10, 10].forEach(function (ex) { S('circle', { cx: ex, cy: 33, r: 1.8, fill: '#3b2c22' }, G); });
+    var mouth = S('path', { d: 'M-7,47 Q0,51 7,47', fill: 'none', stroke: '#a2574c', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, G);
+    S('path', { d: 'M-2,40 L-3,43 L1,43', fill: 'none', stroke: edge, 'stroke-width': 1 }, G);
+    // 叠加层：黄疸、潮红、标记
+    var tint = S('g', { opacity: 0 }, G);
+    S('path', { d: TORSO, fill: '#e8c21c' }, tint); S('circle', { cx: 0, cy: 34, r: 26, fill: '#e8c21c' }, tint);
+    LEG.concat(ARM).forEach(function (d) { S('path', { d: d, fill: 'none', stroke: '#e8c21c', 'stroke-width': 15, 'stroke-linecap': 'round' }, tint); });
+    tint.setAttribute('fill-opacity', 1); tint.style.mixBlendMode = 'multiply';
+    var marks = S('g', null, G);
+    var api = { g: G, eyes: eyes, mouth: mouth, tint: tint, marks: marks };
+    api.at = function (n) { var a = AN[n] || n; return [cx + a[0] * sc, top + a[1] * sc]; };
+    api.local = function (n) { return AN[n] || n; };
+    // 体征标记，返回可淡入的 <g>
+    api.mark = function (n, kind, m) {
+      m = m || {};
+      var a = AN[n] || n, M = S('g', null, marks), R = rnd(m.seed || (a[0] * 7 + a[1] * 13 + 101)), i, k, r = m.r || 14;
+      if (kind === 'rose' || kind === 'pete' || kind === 'macule' || kind === 'vesicle' || kind === 'ecchy') {
+        var n0 = m.n || { rose: 7, pete: 22, macule: 26, vesicle: 10, ecchy: 4 }[kind];
+        for (i = 0; i < n0; i++) {
+          var ang = R() * 6.283, rr = Math.sqrt(R()) * r, px = a[0] + Math.cos(ang) * rr * (m.sx || 1), py = a[1] + Math.sin(ang) * rr * (m.sy || 1);
+          if (kind === 'rose') S('circle', { cx: px, cy: py, r: 2.4, fill: '#e57f8f', stroke: '#c75468', 'stroke-width': .6 }, M);
+          else if (kind === 'pete') S('circle', { cx: px, cy: py, r: 1 + R() * 1.1, fill: '#b3162a' }, M);
+          else if (kind === 'macule') S('circle', { cx: px, cy: py, r: 1.8 + R() * 1.4, fill: '#d9506a', 'fill-opacity': .75 }, M);
+          else if (kind === 'vesicle') { S('circle', { cx: px, cy: py, r: 2.6, fill: '#fff7f0', stroke: '#e0697c', 'stroke-width': 1.1 }, M); }
+          else S('path', { d: Sh.smooth([[px - 4, py], [px - 1, py - 3.5 - R() * 2], [px + 4, py - 1], [px + 3, py + 3], [px - 2, py + 3.5]], true), fill: '#6d2b6b', 'fill-opacity': .7 }, M);
+        }
+      } else if (kind === 'flush') {
+        S('ellipse', { cx: a[0], cy: a[1], rx: (m.rx || 16), ry: (m.ry || 10), fill: '#e2384f', 'fill-opacity': m.op || .35 }, M);
+      } else if (kind === 'eschar') {
+        S('ellipse', { cx: a[0], cy: a[1], rx: 6.5, ry: 5, fill: '#e2384f', 'fill-opacity': .45 }, M);
+        S('ellipse', { cx: a[0], cy: a[1], rx: 3.6, ry: 2.8, fill: '#231a17' }, M);
+      } else if (kind === 'pain') {
+        for (k = 0; k < 6; k++) { var an = k / 6 * 6.283 + .3; S('line', { x1: a[0] + Math.cos(an) * 6, y1: a[1] + Math.sin(an) * 6, x2: a[0] + Math.cos(an) * 12, y2: a[1] + Math.sin(an) * 12, stroke: '#e2384f', 'stroke-width': 2, 'stroke-linecap': 'round' }, M); }
+        S('circle', { cx: a[0], cy: a[1], r: 4, fill: '#e2384f' }, M);
+      } else if (kind === 'node') {
+        [[-4, -3], [4, 2], [-1, 6]].forEach(function (d) { S('ellipse', { cx: a[0] + d[0], cy: a[1] + d[1], rx: 3.6, ry: 2.8, fill: '#c98a5a', stroke: '#8a5530', 'stroke-width': .9 }, M); });
+      } else if (kind === 'organ') {
+        S('ellipse', { cx: a[0], cy: a[1], rx: m.rx || 14, ry: m.ry || 9, fill: m.color || '#9b3b2f', 'fill-opacity': .55, stroke: m.color || '#7a2a20', 'stroke-width': 1.2 }, M);
+      } else if (kind === 'ring') {
+        S('circle', { cx: a[0], cy: a[1], r: r, fill: 'none', stroke: m.color || 'var(--acc)', 'stroke-width': 2.2, 'stroke-dasharray': m.dash || null }, M);
+      }
+      if (m.label) {
+        var lx = m.lx != null ? m.lx : (a[0] < 0 ? -120 : 120), ly = m.ly != null ? m.ly : a[1];
+        S('path', { d: 'M' + a[0] + ',' + a[1] + ' L' + (lx + (lx < 0 ? 4 : -4)) + ',' + ly, fill: 'none', stroke: m.lc || m.color || 'var(--mut)', 'stroke-width': 1 / sc }, M);
+        var tt = T(M, lx, ly + 4, m.label, { 'font-size': (m.size || 13) / sc, 'text-anchor': lx < 0 ? 'end' : 'start', 'font-weight': 700, class: 'halo' });
+        tt.style.fill = m.lc || m.color || 'var(--ink)';
+      }
+      return M;
+    };
+    api.jaundice = function (on, ms) { Sh.fade(tint, on ? (o.jop || 0.38) : 0, ms == null ? 600 : ms); eyes.forEach(function (e) { e.setAttribute('fill', on ? '#f2d64b' : '#fff'); }); };
+    return api;
+  };
+
+  /* ---------- 流动的点：沿路径循环移动 ---------- */
+  K.flow = function (g, d, n, o) {
+    o = o || {};
+    var p = S('path', { d: d, fill: 'none', stroke: o.track ? (o.trackColor || 'var(--line)') : 'none', 'stroke-width': o.track || 0, 'stroke-dasharray': o.trackDash || null }, g);
+    var len = 100; try { len = p.getTotalLength(); } catch (e) { }
+    var dots = [];
+    for (var i = 0; i < n; i++) dots.push(S('circle', { r: o.r || 4, fill: o.color || 'var(--acc)', opacity: 0 }, g));
+    var api = { path: p, dots: dots, on: true };
+    api.tick = function (t) {
+      dots.forEach(function (dot, i) {
+        var u = ((t / (o.period || 4000)) + i / n) % 1;
+        if (o.stop != null && u > o.stop) u = o.stop - (i % 4) * 0.01;
+        var pt = p.getPointAtLength(len * u);
+        dot.setAttribute('cx', pt.x.toFixed(1)); dot.setAttribute('cy', pt.y.toFixed(1));
+        dot.setAttribute('opacity', api.on ? (o.fade ? Math.min(1, Math.min(u, 1 - u) * 8) : 1) : 0);
+      });
+    };
+    return api;
+  };
+
+  /* ---------- 循环图：节点排在椭圆上，相邻节点之间弯箭头 ---------- */
+  // nodes: [{t:'文字', sub:'小字', c:颜色, w, h}]；返回 {boxes, arrows, flows}
+  K.cycle = function (g, cx, cy, rx, ry, nodes, o) {
+    o = o || {};
+    var n = nodes.length, boxes = [], arrows = [], flows = [], start = o.start == null ? -Math.PI / 2 : o.start;
+    nodes.forEach(function (nd, i) {
+      var a = start + i / n * 6.283, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry, w = nd.w || 120, h = nd.h || (nd.sub ? 54 : 40);
+      var b = K.box(g, x - w / 2, y - h / 2, w, h, nd.t + (nd.sub ? '\n' + nd.sub : ''), { color: nd.c || 'var(--stt)', size: nd.size || 14, sub: !!nd.sub });
+      boxes.push(b);
+    });
+    if (o.arrows !== false) nodes.forEach(function (nd, i) {
+      if (o.open && i === n - 1) return;
+      var a = boxes[i], b = boxes[(i + 1) % n];
+      var ar = K.link(g, a, b, { color: o.color || 'var(--mut)', bend: o.bend == null ? 18 : o.bend, w: 2, label: nd.via, lsize: 12, lcolor: 'var(--ink)' });
+      arrows.push(ar);
+    });
+    return { boxes: boxes, arrows: arrows };
+  };
+
+  /* ---------- 小图标：病原体、细胞 ---------- */
+  K.bug = function (g, x, y, kind, o) {
+    o = o || {};
+    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (o.s || 1) + ')' }, g), c = o.color || '#8e63d6';
+    if (kind === 'rod') { S('rect', { x: -10, y: -4, width: 20, height: 8, rx: 4, fill: c, stroke: '#3c2a63', 'stroke-width': .8 }, G); if (o.flag) S('path', { d: 'M10,0 q5,-5 9,0 t9,0', fill: 'none', stroke: c, 'stroke-width': 1.2 }, G); }
+    else if (kind === 'comma') S('path', { d: 'M-9,4 C-8,-6 4,-8 9,-3 C4,-4 -3,-2 -5,6 Z', fill: c, stroke: '#3c2a63', 'stroke-width': .8 }, G);
+    else if (kind === 'diplo') { S('path', { d: 'M-1,-6 C-9,-6 -9,6 -1,6 Z', fill: c }, G); S('path', { d: 'M1,-6 C9,-6 9,6 1,6 Z', fill: c }, G); }
+    else if (kind === 'spiro') S('path', { d: 'M-16,0 q2,-4 4,0 t4,0 t4,0 t4,0 t4,0 t4,0 t4,0 t4,0', fill: 'none', stroke: c, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, G);
+    else if (kind === 'coccus') S('circle', { r: 5, fill: c, stroke: '#3c2a63', 'stroke-width': .8 }, G);
+    else { // virus
+      for (var k = 0; k < 10; k++) { var a = k / 10 * 6.283; S('line', { x1: Math.cos(a) * 7, y1: Math.sin(a) * 7, x2: Math.cos(a) * 11, y2: Math.sin(a) * 11, stroke: c, 'stroke-width': 1.6 }, G); S('circle', { cx: Math.cos(a) * 11.5, cy: Math.sin(a) * 11.5, r: 1.6, fill: c }, G); }
+      S('circle', { r: 7.5, fill: K.mix(c, 35), stroke: c, 'stroke-width': 1.6 }, G);
+    }
+    return G;
+  };
+  /* ---------- 传播媒介：虱 louse、蚤 flea、恙螨幼虫 mite、蜱 tick（约 40×40） ---------- */
+  K.vector = function (g, x, y, kind, size) {
+    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (size || 32) / 40 + ')' }, g);
+    function p(d, c, w, f) { return S('path', { d: d, fill: f || 'none', stroke: c, 'stroke-width': w || 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G); }
+    var sd = [-1, 1];
+    if (kind === 'louse') {
+      sd.forEach(function (s) { p('M' + s * 4 + ',-9 L' + s * 12 + ',-14 L' + s * 15 + ',-9', '#9c7650', 2.4); p('M' + s * 4 + ',-6 L' + s * 14 + ',-5 L' + s * 16 + ',1', '#9c7650', 2.4); p('M' + s * 4 + ',-3 L' + s * 13 + ',4 L' + s * 14 + ',10', '#9c7650', 2.4); p('M' + s * 2 + ',-17 L' + s * 6 + ',-20', '#9c7650', 1.6); });
+      S('ellipse', { cx: 0, cy: 7, rx: 8.5, ry: 12.5, fill: '#d9b48a', stroke: '#8a6340', 'stroke-width': 1.4 }, G); [0, 4, 8, 12].forEach(function (yy) { p('M-7,' + yy + ' q7,2.4 14,0', '#8a6340', 1); });
+      S('rect', { x: -5.5, y: -11, width: 11, height: 8, rx: 3.4, fill: '#c69a6c', stroke: '#8a6340', 'stroke-width': 1.2 }, G); S('ellipse', { cx: 0, cy: -14.5, rx: 3.8, ry: 4.4, fill: '#c69a6c', stroke: '#8a6340', 'stroke-width': 1.2 }, G);
+    } else if (kind === 'flea') {
+      p('M6,7 L15,2 L10,13 L18,18', '#a4532f', 2.8); p('M0,9 L5,14 L1,19', '#a4532f', 2.2); p('M-6,8 L-4,14 L-9,18', '#a4532f', 2.2);
+      p('M-12,1 C-11,-10 1,-15 11,-9 C18,-4 17,6 9,9 C1,12 -10,10 -12,1 Z', '#6e2f17', 1.4, '#b8633a'); [-5, 0, 5, 10].forEach(function (xx) { p('M' + xx + ',' + (xx < 0 ? -9 : -11) + ' q4,9 -1,20', '#6e2f17', 1); });
+      S('ellipse', { cx: -13.5, cy: 1, rx: 5, ry: 4.4, fill: '#a4532f', stroke: '#6e2f17', 'stroke-width': 1.2 }, G); S('circle', { cx: -15, cy: 0, r: 1.1, fill: '#1c0f09' }, G);
+    } else if (kind === 'mite') {
+      sd.forEach(function (s) { p('M' + s * 7 + ',-6 L' + s * 15 + ',-12 L' + s * 18 + ',-8', '#d2672b', 2.4); p('M' + s * 9 + ',0 L' + s * 17 + ',0 L' + s * 19 + ',5', '#d2672b', 2.4); p('M' + s * 7 + ',6 L' + s * 14 + ',11 L' + s * 15 + ',16', '#d2672b', 2.4); });
+      S('ellipse', { cx: 0, cy: 2, rx: 10.5, ry: 12, fill: '#ee8a4a', stroke: '#b34e18', 'stroke-width': 1.4 }, G); S('ellipse', { cx: 0, cy: -11, rx: 4.4, ry: 4, fill: '#d2672b' }, G); [[-4, -2], [4, -2], [-5, 5], [5, 5], [0, 9]].forEach(function (q) { p('M' + q[0] + ',' + q[1] + ' l0,-3.4', '#b34e18', 1); });
+    } else {
+      sd.forEach(function (s) { [0, 1, 2, 3].forEach(function (i) { p('M' + s * 9 + ',' + (-6 + i * 4) + ' q' + s * 5 + ',' + (-5 + i * 3) + ' ' + s * 10 + ',' + (-3 + i * 4.4), '#8a5a3a', 2.2); }); });
+      S('ellipse', { cx: 0, cy: 3, rx: 12, ry: 15, fill: '#a8714a', stroke: '#6b4226', 'stroke-width': 1.4 }, G); S('path', { d: 'M-8,-6 Q0,-13 8,-6 Q5,3 0,3 Q-5,3 -8,-6 Z', fill: '#5f3a22' }, G); S('ellipse', { cx: 0, cy: -14, rx: 3.6, ry: 4, fill: '#5f3a22' }, G);
+    }
+    return G;
+  };
+  // 文字图标（emoji 等），居中
+  K.icon = function (g, x, y, s, size) { return T(g, x, y, s, { 'font-size': size || 28, 'text-anchor': 'middle', 'dominant-baseline': 'central' }); };
+
+  window.Kit = K;
+})();
+
+</script>
+<script>
+/* 外科学图解 · 排版助手：同一份数据同时生成画面卡片和右侧“要点”文字
+   文字里用 **…** 标出得分关键词；X.stack 自动选字号，保证一栏卡片放得进给定高度
+   X.item({ id, name, short, group, cap, ref:'14–15', exam:['2026.01 简答'], title, fw 左图宽, fig(F, q, w, h), cards:[[标题, [要点…], 颜色]], key 题眼, warn 易错, ans:[答题要点…], extra:[[标题,[…]]…], more:html }) */
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, C = K.C, esc = Sh.esc, X = {};
+
+  /* ---------- 带高亮的文字 ---------- */
+  function parse(s) {
+    var t = '', r = [], i = 0, on = -1; s = String(s);
+    while (i < s.length) {
+      if (s[i] === '*' && s[i + 1] === '*') { if (on < 0) on = t.length; else { r.push([on, t.length]); on = -1; } i += 2; }
+      else t += s[i++];
+    }
+    return { t: t, r: r };
+  }
+  X.plain = function (s) { return parse(s).t; };
+  X.lines = function (s, w, size) { return Sh.wrap(parse(s).t, w / size); };
+  // 画多行文字，返回下一行基线 y；o:{size, lh, width, hl 高亮色, color, anchor, bold}
+  X.rich = function (g, x, y, s, o) {
+    o = o || {};
+    var p = parse(s), size = o.size || 14, lh = o.lh || Math.round(size * 1.45), ls = Sh.wrap(p.t, (o.width || 400) / size), pos = 0, hl = o.hl || C.amber;
+    ls.forEach(function (ln, i) {
+      var k = p.t.indexOf(ln, pos); if (k < 0) k = pos;
+      pos = k + ln.length;
+      var a = { x: x, y: y + i * lh, 'font-size': size };
+      if (o.anchor) a['text-anchor'] = o.anchor;
+      if (o.bold) a['font-weight'] = 700;
+      var t = S('text', a, g); if (o.color) t.style.fill = o.color;
+      var c = k, seg = p.r.filter(function (r) { return r[0] < k + ln.length && r[1] > k; });
+      if (!seg.length) { t.textContent = ln; return; }
+      function put(str, on) { if (!str) return; var sp = S('tspan', on ? { 'font-weight': 700 } : null, t); if (on) sp.style.fill = hl; sp.textContent = str; }
+      seg.forEach(function (r) { var a0 = Math.max(r[0], k), b0 = Math.min(r[1], k + ln.length); put(p.t.slice(c, a0)); put(p.t.slice(a0, b0), true); c = b0; });
+      put(p.t.slice(c, k + ln.length));
+    });
+    return y + ls.length * lh;
+  };
+
+  /* ---------- 自动排版的一栏卡片 ---------- */
+  var BG = 3;
+  function measure(cs, w, size, f) {
+    var lh = Math.round(size * f), ts = size + 1.5;
+    var hs = cs.map(function (c) {
+      var b = [].concat(c[1] || []), h = c[0] ? Math.round(ts * 1.62) + 5 : 7, m = b.length > 1 && !(c[3] && c[3].nobullet);
+      b.forEach(function (s, i) { h += X.lines((m ? '• ' : '') + s, w - 26, size).length * lh + (i < b.length - 1 ? BG : 0); });
+      return h + 8;
+    });
+    return { lh: lh, ts: ts, hs: hs, sum: hs.reduce(function (a, b) { return a + b; }, 0) };
+  }
+  function drawCard(g, x, y, w, h, c, size, m, pad) {
+    pad = pad || 0; h += pad;
+    var col = c[2] || C.blue, G = S('g', null, g), b = [].concat(c[1] || []), mk = b.length > 1 && !(c[3] && c[3].nobullet);
+    var r = S('rect', { x: x, y: y, width: w, height: h, rx: 11, fill: K.mix(col, 7), stroke: K.mix(col, 50), 'stroke-width': 1.3 }, G);
+    var ty; y += pad / 2;
+    if (c[0]) { var tt = T(G, x + 13, y + Math.round(m.ts * 1.42), X.plain(c[0]), { 'font-size': m.ts, 'font-weight': 700 }); tt.style.fill = col; ty = y + Math.round(m.ts * 1.62) + 5 + Math.round(size * .92); }
+    else ty = y + 7 + Math.round(size * .98);
+    ty += Math.round((m.lh - size * 1.3) / 2);
+    b.forEach(function (s, i) { ty = X.rich(G, x + 13, ty, (mk ? '• ' : '') + s, { size: size, lh: m.lh, width: w - 26, hl: col === C.amber ? C.acc : C.amber }) + (i < b.length - 1 ? BG : 0); });
+    y -= pad / 2; return { g: G, rect: r, x: x, y: y, w: w, h: h, bottom: y + h, color: col };
+  }
+  // o:{x,y,w,h, cards, max, min, t0, step}；返回 {cards, bottom, size, end}
+  X.stack = function (g, q, o) {
+    var cs = o.cards, n = cs.length, m, size, f, i, FS = [1.62, 1.55, 1.48, 1.42];
+    var G0 = o.gap || 8;
+    for (size = o.max || 15; size >= (o.min || 11.5); size -= .5) { m = measure(cs, o.w, size, 1.42); if (m.sum + (n - 1) * G0 <= o.h) break; }
+    if (size < (o.min || 11.5)) { size = o.min || 11.5; m = measure(cs, o.w, size, 1.42); if (window.console) console.warn('卡片放不下：' + X.plain(cs[0][0]) + ' 需要 ' + Math.round(m.sum + (n - 1) * G0) + ' 只有 ' + Math.round(o.h)); }
+    for (i = 0; i < FS.length; i++) { var m2 = measure(cs, o.w, size, FS[i]); if (m2.sum + (n - 1) * G0 <= o.h) { m = m2; break; } }
+    var gap = n > 1 ? Math.max(6, Math.min(o.maxGap || 14, (o.h - m.sum) / (n - 1))) : 0, y = o.y, out = [], t = o.t0 == null ? 700 : o.t0;
+    var left = Math.max(0, o.h - m.sum - gap * (n - 1)), pad = Math.min(o.maxPad == null ? 16 : o.maxPad, left / n);
+    cs.forEach(function (c, k) {
+      var cd = drawCard(g, o.x, y, o.w, m.hs[k], c, size, m, pad);
+      out.push(cd); if (q) { q.show(cd.g, t); t += o.step || 900; }
+      y += m.hs[k] + pad + gap;
+    });
+    return { cards: out, bottom: y - gap, size: size, end: t };
+  };
+  // 一排等高卡片：o:{x,y,w,h?, cards, gap}
+  X.row = function (g, q, o) {
+    var cs = o.cards, n = cs.length, gap = o.gap || 12, ws = o.ws || cs.map(function () { return (o.w - gap * (n - 1)) / n; }), size, ms, H, h = o.h || 200;
+    for (size = o.max || (o.fill ? 17 : 14.5); size >= (o.min || 11.5); size -= .5) { ms = cs.map(function (c, i) { return measure([c], ws[i], size, 1.45); }); H = Math.max.apply(null, ms.map(function (m) { return m.sum; })); if (H <= h) break; }
+    if (H > h && window.console) console.warn('横排卡片放不下：' + X.plain(cs[0][0]) + ' 需要 ' + Math.round(H) + ' 只有 ' + Math.round(h));
+    if (size < (o.min || 11.5)) size = o.min || 11.5;
+    var x = o.x, t = o.t0 == null ? 700 : o.t0, out = [];
+    cs.forEach(function (c, i) { var cd = drawCard(g, x, o.y, ws[i], o.fill ? h : H, c, size, ms[i]); out.push(cd); if (q) { q.show(cd.g, t); t += o.step || 900; } x += ws[i] + gap; });
+    return { cards: out, bottom: o.y + (o.fill ? h : H), size: size, end: t };
+  };
+
+  /* ---------- 题眼横条 ---------- */
+  X.bannerH = function (s, w, size) { size = size || 14; return X.lines(s, w - 78, size).length * Math.round(size * 1.45) + 15; };
+  X.banner = function (g, q, x, y, w, label, s, ms, o) {
+    o = o || {}; var c = o.color || C.acc, size = o.size || 14, h = X.bannerH(s, w, size), G = S('g', null, g);
+    S('rect', { x: x, y: y, width: w, height: h, rx: 10, fill: K.mix(c, 16), stroke: c, 'stroke-width': 1.8 }, G);
+    var a = T(G, x + 13, y + 7 + size, label, { 'font-size': size, 'font-weight': 700 }); a.style.fill = c;
+    X.rich(G, x + 13 + K.tw(label) * size + 12, y + 7 + size, s, { size: size, lh: Math.round(size * 1.45), width: w - 78, bold: true, hl: c });
+    if (q) q.show(G, ms || 0);
+    return { g: G, h: h, bottom: y + h };
+  };
+  X.title = function (g, s, ref, exam) {
+    var t = T(g, 24, 36, s, { 'font-size': 19, class: 't-b' });
+    if (exam && exam.length) { var x = 24 + K.tw(s) * 19 + 14; [].concat(exam).forEach(function (e) { var p = K.pill(g, x, 34, e, { color: C.acc, size: 12, solid: true }); x += p.w + 6; }); }
+    if (ref) T(g, 936, 36, '第 10 版 p' + ref, { 'font-size': 12.5, 'text-anchor': 'end', class: 't-mut' });
+    return t;
+  };
+
+  /* ---------- 左图右卡 ---------- */
+  X.split = function (g, q, o) {
+    X.title(g, o.title || o.name, o.ref, o.exam);
+    var fw = o.fw || 420, x0 = 20 + fw + 14, w = 940 - x0, kh = 0, t0 = o.t0 == null ? 800 : o.t0;
+    if (o.frame !== false) S('rect', { x: 20, y: 52, width: fw, height: 474, rx: 14, class: 'pc' }, g);
+    var F = S('g', { transform: 'translate(20,52)' }, g);
+    var full = o.keyWide, kw = full ? 920 : w, ksz = o.keySize || 13.5;
+    if (o.key) kh = X.bannerH(o.key, kw, ksz) + 9;
+    var r = X.stack(g, q, { x: x0, y: 52, w: w, h: 474 - (full ? 0 : kh), cards: o.cards, max: o.max, min: o.min, t0: t0, step: o.step || 900 });
+    if (o.key) X.banner(g, q, full ? 20 : x0, 526 - kh + 9, kw, o.keyLabel || '题眼', o.key, r.end, { size: ksz });
+    o.fig(F, q, fw, 474);
+    return r;
+  };
+
+  /* ---------- 要点文字（HTML） ---------- */
+  function fmt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
+  X.fmt = fmt;
+  X.ul = function (b) { b = [].concat(b); return b.length > 1 ? '<ul>' + b.map(function (s) { return '<li>' + fmt(s) + '</li>'; }).join('') + '</ul>' : '<p>' + fmt(b[0]) + '</p>'; };
+  X.table = function (head, rows) {
+    return '<div class="tw"><table><tr>' + head.map(function (h) { return '<th>' + fmt(h) + '</th>'; }).join('') + '</tr>' + rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return (i ? '<td>' : '<td><b>') + fmt(c) + (i ? '</td>' : '</b></td>'); }).join('') + '</tr>'; }).join('') + '</table></div>';
+  };
+  X.html = function (o) {
+    var h = '<h2>' + esc(o.name) + '</h2><p class="en">人卫第 10 版 p' + esc(o.ref || '') + '</p>';
+    if (o.exam) h += '<p>' + [].concat(o.exam).map(function (e) { return '<span class="tag exam">' + esc(e) + '</span>'; }).join('') + '</p>';
+    (o.cards || []).concat(o.extra || []).forEach(function (c) { h += (c[0] ? '<h3>' + fmt(c[0]) + '</h3>' : '') + X.ul(c[1]); });
+    if (o.grid) h += X.table(o.grid[0], o.grid[1]);
+    if (o.ans) h += '<h3>答题模板</h3><ol>' + o.ans.map(function (s) { return '<li>' + fmt(s) + '</li>'; }).join('') + '</ol>';
+    if (o.key) h += '<div class="box tip"><b class="t">' + esc(o.keyLabel || '题眼') + '</b>' + fmt(o.key) + '</div>';
+    if (o.warn) h += '<div class="box warn"><b class="t">易错</b>' + fmt(o.warn) + '</div>';
+    if (o.diff) h += '<div class="box warn"><b class="t">与笔记不同</b>' + fmt(o.diff) + '</div>';
+    return h + (o.more || '');
+  };
+  X.item = function (o) {
+    var n = (o.cards || []).length;
+    return {
+      id: o.id, name: o.name, short: o.short, group: o.group, cap: X.plain(o.cap || o.key || ''),
+      tourMs: o.tourMs || Math.max(11000, Math.round(((o.t0 == null ? 800 : o.t0) + n * (o.step || 900) + 1200) / 0.8 / 100) * 100),
+      draw: o.draw ? function (g, q) { Sh.clearControls(); if (o.titled !== false) X.title(g, o.title || o.name, o.ref, o.exam); o.draw(g, q); } : function (g, q) { Sh.clearControls(); X.split(g, q, o); },
+      html: X.html(o)
+    };
+  };
+  X.page = function (cfg) { cfg.items = cfg.items.map(function (o) { return o.draw && o.html ? o : X.item(o); }); K.page(cfg); };
+  X.cl = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  // 缓动的 0→1 进度：t 在 [a,b] 内
+  X.pr = function (t, a, b) { return Sh.ease((t - a) / (b - a)); };
+  // 标注线：从图上一点拉到文字
+  X.tag = function (g, px, py, lx, ly, s, o) {
+    o = o || {}; var G = S('g', null, g), c = o.color || C.ink, left = lx < px, size = o.size || 12.5;
+    if (o.anchor) left = o.anchor === 'end';
+    S('path', { d: 'M' + px + ',' + py + ' L' + (lx + (left ? 4 : -4)) + ',' + (ly - 4), fill: 'none', stroke: o.lc || 'var(--mut)', 'stroke-width': 1 }, G);
+    S('circle', { cx: px, cy: py, r: 2.2, fill: o.lc || c }, G);
+    String(s).split('\n').forEach(function (ln, i) { var t = T(G, lx, ly + i * Math.round(size * 1.3), ln, { 'font-size': i ? size - .5 : size, 'text-anchor': left ? 'end' : 'start', 'font-weight': i ? 400 : 700, class: i ? 't-mut halo' : 'halo' }); if (!i) t.style.fill = c; });
+    return G;
+  };
+  window.Sx = X;
+})();
+
+</script>
+<script>
+/* 外科学图解 · 解剖示意图库（window.Anat）。每个函数画进一个 <g>，返回带 set() / at() 的对象，方便逐帧改变形
+   图中方位按临床惯例：画面左侧 = 病人右侧 */
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, A = {}, uid = 0;
+  function f(v) { return (+v).toFixed(1); }
+  function grp(g, x, y, s) { return S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (s || 1) + ')' }, g); }
+  function P(g, d, fill, stroke, sw, more) { var a = { d: d, fill: fill || 'none', stroke: stroke || 'none', 'stroke-width': sw || 0, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }; for (var k in more || {}) a[k] = more[k]; return S('path', a, g); }
+  function clipOf(g, d) { var id = 'an' + (++uid), c = S('clipPath', { id: id }, g); S('path', { d: d }, c); return 'url(#' + id + ')'; }
+  function L(a, b, t) { return a + (b - a) * t; }
+
+  /* ---------- 心电图 ---------- */
+  // kind: normal hypoK hyperK hyperK2 hypoCa hyperCa vt vf asys brady
+  var ECG = {
+    normal: { p: [.12, .16, .035], q: [-.08, .27, .012], r: [1, .3, .016], s: [-.2, .335, .014], t: [.28, .55, .06], st: 0 },
+    hypoK: { p: [.18, .15, .035], q: [-.08, .27, .012], r: [.95, .3, .017], s: [-.22, .335, .014], t: [.07, .52, .07], u: [.2, .7, .055], st: -.12 },
+    hyperK: { p: [.05, .15, .04], q: [-.05, .265, .012], r: [.8, .3, .022], s: [-.3, .35, .02], t: [.85, .5, .034], st: 0 },
+    hyperK2: { p: [0, .15, .04], q: [0, .2, .012], r: [.62, .3, .06], s: [-.5, .45, .06], t: [.6, .63, .075], st: 0 },
+    hypoCa: { p: [.12, .14, .035], q: [-.08, .25, .012], r: [1, .28, .016], s: [-.2, .315, .014], t: [.26, .72, .055], st: 0 },
+    hyperCa: { p: [.12, .16, .035], q: [-.08, .27, .012], r: [1, .3, .016], s: [-.18, .335, .014], t: [.3, .45, .045], st: 0 }
+  };
+  function beat(k, u) {
+    var o = ECG[k], y = 0;
+    ['p', 'q', 'r', 's', 't', 'u'].forEach(function (w) { var a = o[w]; if (a) y += a[0] * Math.exp(-Math.pow((u - a[1]) / a[2], 2)); });
+    if (o.st) y += o.st * (1 / (1 + Math.exp(-(u - .345) / .008))) * (1 / (1 + Math.exp((u - .5) / .03)));
+    return y;
+  }
+  function wave(k, t) {
+    if (k === 'vf') return .42 * Math.sin(t * 27) * (.6 + .4 * Math.sin(t * 3.1)) + .25 * Math.sin(t * 41 + 1) + .16 * Math.sin(t * 17 + 2);
+    if (k === 'vt') { var v = (t * 2.7) % 1; return .95 * Math.exp(-Math.pow((v - .35) / .13, 2)) - .55 * Math.exp(-Math.pow((v - .72) / .15, 2)); }
+    if (k === 'asys') return .015 * Math.sin(t * 5);
+    var rate = k === 'brady' ? .55 : k === 'hyperK2' ? .8 : 1;
+    return beat(k === 'brady' ? 'normal' : k, (t * rate) % 1);
+  }
+  A.wave = wave;
+  // 画一条心电图：o:{beats, color, sw, paper, label}
+  A.ecg = function (g, x, y, w, h, kind, o) {
+    o = o || {}; var G = S('g', null, g), n = Math.round(w * 1.5), d = '', B = o.beats || w / 95, amp = h * .52, base = y + h * .7, i;
+    if (o.paper !== false) {
+      S('rect', { x: x, y: y, width: w, height: h, rx: 6, fill: 'color-mix(in srgb,var(--cb) 7%,var(--pan))', stroke: 'color-mix(in srgb,var(--cb) 30%,var(--pan))' }, G);
+      for (i = 1; i * 12 < w; i++) S('line', { x1: x + i * 12, y1: y, x2: x + i * 12, y2: y + h, stroke: 'color-mix(in srgb,var(--cb) ' + (i % 5 ? 10 : 22) + '%,var(--pan))', 'stroke-width': .8 }, G);
+      for (i = 1; i * 12 < h; i++) S('line', { x1: x, y1: y + i * 12, x2: x + w, y2: y + i * 12, stroke: 'color-mix(in srgb,var(--cb) ' + (i % 5 ? 10 : 22) + '%,var(--pan))', 'stroke-width': .8 }, G);
+    }
+    for (i = 0; i <= n; i++) { var u = i / n; d += (i ? ' L' : 'M') + f(x + u * w) + ',' + f(base - amp * wave(kind, u * B + (o.phase || 0))); }
+    var clip = 'an' + (++uid), c = S('clipPath', { id: clip }, G), r = S('rect', { x: x, y: y - 10, width: w, height: h + 20 }, c);
+    var p = P(G, d, 'none', o.color || 'var(--ink)', o.sw || 2, { 'clip-path': 'url(#' + clip + ')' });
+    var api = { g: G, path: p, base: base, amp: amp, X: function (b) { return x + b / B * w; }, Y: function (v) { return base - amp * v; } };
+    api.reveal = function (u) { r.setAttribute('width', f(Math.max(0, Math.min(1, u)) * w)); };
+    // 逐帧滚动
+    api.scroll = function (t) { var s = ''; for (var j = 0; j <= n; j++) { var q = j / n; s += (j ? ' L' : 'M') + f(x + q * w) + ',' + f(base - amp * wave(kind, q * B + t)); } p.setAttribute('d', s); };
+    return api;
+  };
+
+  /* ---------- 颅脑冠状面（局部坐标：中线 x=0，头顶 y=0，宽约 300，高约 335） ---------- */
+  // set({edh, sdh, shift, uncus, tonsil, mass, swell})，各为 0–1；病变画在画面右侧（病人左侧）
+  A.skull = function (g, x, y, s, o) {
+    o = o || {}; var G = grp(g, x, y, s), id;
+    var OUT = 'M0,0 C86,0 143,52 143,128 C143,176 130,212 106,234 C82,250 52,254 26,263 L26,335 L-26,335 L-26,263 C-52,254 -82,250 -106,234 C-130,212 -143,176 -143,128 C-143,52 -86,0 0,0 Z';
+    var INN = 'M0,10 C79,10 132,58 132,128 C132,172 120,204 99,224 C76,239 46,243 17,256 L17,335 L-17,335 L-17,256 C-46,243 -76,239 -99,224 C-120,204 -132,172 -132,128 C-132,58 -79,10 0,10 Z';
+    P(G, OUT, 'var(--bone)', 'var(--bone-edge)', 1.4);
+    P(G, INN, 'color-mix(in srgb,var(--csf) 85%,var(--pan))', 'var(--dura)', 1.6);
+    var cp = clipOf(G, INN), B = S('g', { 'clip-path': cp }, G), br = 'var(--brain)', be = 'var(--brain-edge)';
+    var cereb = P(B, '', br, be, 1.3), stem = P(B, '', 'color-mix(in srgb,var(--brain) 80%,var(--gm))', be, 1.3), hl = P(B, '', br, be, 1.5), hr = P(B, '', br, be, 1.5);
+    var gy = P(B, '', 'none', be, 1, { opacity: .75 }), vent = P(B, '', 'var(--csf)', 'var(--csf-edge)', 1), falx = P(B, '', 'none', 'var(--dura)', 2.4), tent = P(B, 'M-128,186 C-90,188 -58,176 -31,158 M128,186 C90,188 58,176 31,158', 'none', 'var(--dura)', 3);
+    var mass = P(B, '', 'color-mix(in srgb,var(--acc) 60%,var(--pan))', 'var(--acc)', 1.6), hem = P(B, '', 'var(--blood)', 'none', 0), sub = P(B, '', 'var(--blood)', 'none', 0), n3 = P(B, '', 'none', 'var(--nerve)', 3.2);
+    var api = { g: G, inner: B, st: { edh: 0, sdh: 0, shift: 0, uncus: 0, tonsil: 0, mass: 0, swell: 0 } };
+    api.set = function (v) {
+      var st = api.st, k; for (k in v) st[k] = v[k];
+      var sh = -20 * st.shift, e = st.edh * 46, c = st.sdh * 26, un = st.uncus, to = st.tonsil, sw = st.swell;
+      // 右侧半球外缘随血肿内移
+      var ox = function (yy, base) { var b = 0; if (e) b += e * Math.exp(-Math.pow((yy - 122) / 38, 2)); if (c) b += c * (yy > 40 ? 1 : .5); return base - b; };
+      hl.setAttribute('d', 'M' + f(-3 + sh * .5) + ',14 C-70,12 -128,60 -129,126 C-129,150 -127,168 -124,181 C-92,184 -60,172 ' + f(-34 + sh * .15) + ',154 C' + f(-22 + sh) + ',146 ' + f(-8 + sh) + ',134 ' + f(-3 + sh) + ',118 Z');
+      var tip = [L(34, 10, un), L(154, 178, un)];
+      hr.setAttribute('d', 'M' + f(3 + sh * .5) + ',14 C70,12 ' + f(ox(60, 124)) + ',58 ' + f(ox(122, 129)) + ',122 C' + f(ox(150, 130)) + ',150 ' + f(ox(168, 127)) + ',168 124,181 C92,184 ' + f(62 - 6 * un) + ',' + f(172 + 6 * un) + ' ' + f(tip[0] + 14 * un) + ',' + f(tip[1] + 4 * un) + ' C' + f(tip[0] - 2 * un) + ',' + f(tip[1] + 2 * un) + ' ' + f(tip[0] - 4 * un) + ',' + f(tip[1] - 14 * un) + ' ' + f(L(26, 18, un) + sh * .4) + ',' + f(L(148, 150, un)) + ' C' + f(18 + sh) + ',142 ' + f(8 + sh) + ',134 ' + f(3 + sh) + ',118 Z');
+      gy.setAttribute('d', 'M-60,30 q8,14 -4,28 M-98,66 q18,6 20,22 M-118,112 q22,0 28,14 M-104,152 q16,-8 30,0 M-30,26 q-4,16 6,26' + ' M' + f(60 - e * .1) + ',30 q-8,14 4,28 M' + f(98 - e * .5 - c) + ',66 q-18,6 -20,22 M' + f(116 - e * .9 - c) + ',112 q-22,0 -28,14 M' + f(104 - e * .4 - c * .6) + ',152 q-16,-8 -30,0 M30,26 q4,16 -6,26');
+      var vs = 1 - .55 * Math.max(st.shift, sw);
+      vent.setAttribute('d', 'M' + f(-6 + sh) + ',84 C' + f(-26 + sh) + ',70 ' + f(-40 + sh) + ',74 ' + f(-44 + sh) + ',84 C' + f(-34 + sh) + ',86 ' + f(-20 + sh) + ',94 ' + f(-6 + sh) + ',98 Z M' + f(6 + sh) + ',84 C' + f(6 + 20 * vs + sh) + ',70 ' + f(6 + 34 * vs + sh) + ',74 ' + f(6 + 38 * vs + sh) + ',84 C' + f(6 + 28 * vs + sh) + ',86 ' + f(6 + 14 * vs + sh) + ',94 ' + f(6 + sh) + ',98 Z M' + f(-2.5 + sh) + ',106 L' + f(2.5 + sh) + ',106 L' + f(2 + sh) + ',130 L' + f(-2 + sh) + ',130 Z');
+      falx.setAttribute('d', 'M0,10 C' + f(sh * .1) + ',40 ' + f(sh * .5) + ',62 ' + f(sh * .75) + ',78');
+      var bx = sh * .55 - 9 * un;
+      stem.setAttribute('d', 'M' + f(-21 + bx) + ',128 C' + f(-25 + bx) + ',148 ' + f(-19 + bx) + ',164 ' + f(-22 + bx * .8) + ',180 C-31,194 -29,212 -16,226 C-11,240 -11,254 -10,' + f(268) + ' L-10,335 L10,335 L10,268 C11,254 11,240 16,226 C29,212 31,194 ' + f(22 + bx * .8) + ',180 C' + f(19 + bx - 5 * un) + ',164 ' + f(24 + bx) + ',148 ' + f(20 + bx) + ',128 Z');
+      cereb.setAttribute('d', 'M-26,186 C-60,176 -104,186 -114,204 C-108,226 -74,236 -44,238 C-30,240 -24,' + f(244 + 10 * to) + ' ' + f(-20 + 4 * to) + ',' + f(250 + 34 * to) + ' C' + f(-13) + ',' + f(252 + 36 * to) + ' -12,' + f(242 + 14 * to) + ' -14,228 Z M26,186 C60,176 104,186 114,204 C108,226 74,236 44,238 C30,240 24,' + f(244 + 10 * to) + ' ' + f(20 - 4 * to) + ',' + f(250 + 34 * to) + ' C13,' + f(252 + 36 * to) + ' 12,' + f(242 + 14 * to) + ' 14,228 Z');
+      hem.setAttribute('d', e ? 'M126,70 C138,100 138,146 126,176 C' + f(126 - e * 1.15) + ',150 ' + f(126 - e * 1.15) + ',94 126,70 Z' : '');
+      sub.setAttribute('d', c ? 'M60,24 C110,42 134,84 133,128 C133,152 129,172 124,182 C' + f(122 - c * .8) + ',170 ' + f(128 - c) + ',150 ' + f(129 - c) + ',126 C' + f(128 - c) + ',86 ' + f(108 - c * .4) + ',48 60,24 Z' : '');
+      mass.setAttribute('d', st.mass ? Sh.smooth([[70, 96 - 22 * st.mass], [70 + 26 * st.mass, 90], [70 + 24 * st.mass, 112], [72, 100 + 24 * st.mass], [70 - 24 * st.mass, 110], [70 - 22 * st.mass, 88]], true) : '');
+      n3.setAttribute('d', 'M' + f(16 + bx) + ',160 C' + f(28 - 4 * un) + ',' + f(162 + 12 * un) + ' 40,' + f(156 + 8 * un) + ' 52,150');
+      return api;
+    };
+    if (o.nerve === false) n3.setAttribute('opacity', 0);
+    api.n3 = n3; api.set({});
+    api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    return api;
+  };
+
+  /* ---------- 头颅 CT 轴位（中心 0,0，半径约 100） ---------- */
+  // kind: normal edh sdh ich sah contusion dai swell
+  A.ct = function (g, x, y, s, kind, o) {
+    o = o || {}; var G = grp(g, x, y, s), sh = kind === 'edh' || kind === 'sdh' ? -9 : kind === 'ich' ? -6 : 0;
+    S('rect', { x: -98, y: -112, width: 196, height: 224, rx: 12, fill: '#050607' }, G);
+    S('ellipse', { cx: 0, cy: 0, rx: 84, ry: 102, fill: '#f1f1ee' }, G);
+    var inn = 'M0,-93 C46,-93 76,-52 76,0 C76,52 46,93 0,93 C-46,93 -76,52 -76,0 C-76,-52 -46,-93 0,-93 Z';
+    P(G, inn, '#6b7075'); var B = S('g', { 'clip-path': clipOf(G, inn) }, G);
+    [[-52, -48, 12], [-60, -14, -8], [-60, 28, 8], [-46, 58, -14], [52, -48, -12], [60, -14, 8], [60, 28, -8], [46, 58, 14], [-24, -74, 8], [24, -74, -8], [-22, 76, -8], [22, 76, 8]].forEach(function (a) { P(B, 'M' + a[0] + ',' + a[1] + ' q' + (a[0] < 0 ? 8 : -8) + ',' + (a[2] / 2) + ' ' + (a[0] < 0 ? 14 : -14) + ',' + a[2], 'none', kind === 'swell' ? '#666b70' : '#4d5257', 1.8); });
+    P(B, 'M0,-93 L0,-40 M0,44 L0,93', 'none', '#8a9095', 1.6);
+    var vs = kind === 'swell' ? .45 : 1, vc = '#22272b';
+    var vr = kind === 'edh' || kind === 'sdh' || kind === 'ich' ? .6 : 1;
+    P(B, 'M' + (-3 + sh) + ',-30 C' + (-10 + sh) + ',-44 ' + (-24 * vs + sh) + ',-46 ' + (-28 * vs + sh) + ',-38 C' + (-22 * vs + sh) + ',-28 ' + (-8 + sh) + ',-18 ' + (-3 + sh) + ',-12 Z M' + (3 + sh) + ',-30 C' + (10 + sh) + ',-44 ' + (24 * vs * vr + sh) + ',-46 ' + (28 * vs * vr + sh) + ',-38 C' + (22 * vs * vr + sh) + ',-28 ' + (8 + sh) + ',-18 ' + (3 + sh) + ',-12 Z', vc);
+    P(B, 'M' + (-7 + sh) + ',22 C' + (-20 * vs + sh) + ',26 ' + (-32 * vs + sh) + ',40 ' + (-30 * vs + sh) + ',52 C' + (-20 * vs + sh) + ',44 ' + (-12 + sh) + ',34 ' + (-7 + sh) + ',30 Z M' + (7 + sh) + ',22 C' + (20 * vs * vr + sh) + ',26 ' + (32 * vs * vr + sh) + ',40 ' + (30 * vs * vr + sh) + ',52 C' + (20 * vs * vr + sh) + ',44 ' + (12 + sh) + ',34 ' + (7 + sh) + ',30 Z', vc);
+    P(B, 'M' + (-2 + sh) + ',-8 L' + (2 + sh) + ',-8 L' + (2 + sh) + ',14 L' + (-2 + sh) + ',14 Z', vc);
+    var w = '#f4f2ec', les = S('g', null, B);
+    if (kind === 'edh') P(les, 'M70,-46 C82,-16 82,18 70,44 C40,30 38,-28 70,-46 Z', w);
+    if (kind === 'sdh') P(les, 'M22,-92 C62,-80 78,-40 77,2 C76,42 62,72 40,86 C56,64 62,36 62,2 C62,-36 48,-70 22,-92 Z', w);
+    if (kind === 'ich') { P(les, Sh.smooth([[24, -20], [42, -24], [52, -8], [48, 14], [32, 20], [22, 6]], true), '#3f4549', 'none', 0, { transform: 'translate(-3,-1) scale(1.18)', 'transform-origin': '37px -2px' }); P(les, Sh.smooth([[26, -16], [40, -20], [48, -6], [45, 11], [33, 16], [25, 4]], true), w); }
+    if (kind === 'sah') { P(les, 'M0,-26 L10,-10 L30,-14 L52,-24 L34,-4 L16,4 L10,20 L0,12 L-10,20 L-16,4 L-34,-4 L-52,-24 L-30,-14 L-10,-10 Z', w, w, 2); P(les, 'M0,-88 L0,-34 M52,-24 L70,-34 M-52,-24 L-70,-34', 'none', w, 3.4); }
+    if (kind === 'contusion') { P(les, Sh.smooth([[-34, -78], [-14, -74], [-12, -58], [-30, -52], [-46, -62]], true), '#4a4f53'); [[-32, -70, 5], [-22, -64, 4], [-38, -62, 3.4], [-26, -56, 3], [-18, -72, 2.6]].forEach(function (d) { S('circle', { cx: d[0], cy: d[1], r: d[2], fill: w }, les); }); P(les, Sh.smooth([[-70, -10], [-54, -16], [-46, -2], [-56, 12], [-70, 10]], true), '#4a4f53'); [[-62, -6, 4.4], [-56, 3, 3.4], [-65, 5, 2.8]].forEach(function (d) { S('circle', { cx: d[0], cy: d[1], r: d[2], fill: w }, les); }); }
+    if (kind === 'dai') [[-22, -40, 2.4], [16, -52, 2.2], [-6, 4, 2.6], [34, -30, 2], [-38, 20, 2.2], [8, 34, 2.4], [28, 22, 1.8]].forEach(function (d) { S('circle', { cx: d[0], cy: d[1], r: d[2], fill: w }, les); });
+    if (kind === 'csdh') P(les, 'M22,-92 C62,-80 78,-40 77,2 C76,42 62,72 40,86 C52,64 54,36 54,2 C54,-36 44,-70 22,-92 Z', '#54595e');
+    if (o.label !== false) { T(G, -90, -98, 'R', { 'font-size': 12, fill: '#cfd4d8' }); T(G, 82, -98, 'L', { 'font-size': 12, fill: '#cfd4d8' }); }
+    return { g: G, les: les };
+  };
+
+  /* ---------- 胸廓正面（中线 x=0，宽约 260，高约 262） ---------- */
+  // set({r 右肺萎陷 0–1, l 左肺萎陷, shift 纵隔移位 −1…1（正 = 移向画面右侧 = 病人左侧）, blood 右胸积血 0–1, bloodL, dia 右膈压低 0–1, breathe 呼吸幅度})
+  A.chest = function (g, x, y, s, o) {
+    o = o || {}; var G = grp(g, x, y, s), i;
+    P(G, 'M-24,-14 C-26,12 -52,20 -92,30 C-120,40 -130,62 -128,96 C-122,150 -116,206 -114,262 L114,262 C116,206 122,150 128,96 C130,62 120,40 92,30 C52,20 26,12 24,-14 Z', 'var(--skin)', 'var(--skin-edge)', 1.3);
+    var CR = 'M-20,38 C-52,30 -78,52 -90,104 C-98,146 -101,182 -98,226 C-78,196 -44,190 -14,206 C-16,160 -16,90 -20,38 Z', CL = 'M20,38 C52,30 78,52 90,104 C98,146 101,182 98,226 C78,200 50,196 26,210 C30,176 22,120 20,38 Z';
+    var cavR = P(G, CR, 'var(--air)', 'var(--dura)', 1.6), cavL = P(G, CL, 'var(--air)', 'var(--dura)', 1.6);
+    var BR = S('g', { 'clip-path': clipOf(G, CR) }, G), BL = S('g', { 'clip-path': clipOf(G, CL) }, G);
+    var bR = S('rect', { x: -110, y: 240, width: 110, height: 0, fill: 'var(--blood)', 'fill-opacity': .85 }, BR), bL = S('rect', { x: 0, y: 240, width: 110, height: 0, fill: 'var(--blood)', 'fill-opacity': .85 }, BL);
+    var LR = S('g', null, G), LL = S('g', null, G);
+    var pr = P(LR, 'M-21,42 C-51,34 -75,55 -87,105 C-95,146 -98,180 -95,220 C-76,194 -44,187 -17,202 C-18,160 -18,90 -21,42 Z', 'var(--lung)', 'var(--lung-edge)', 1.4); P(LR, 'M-88,118 C-66,112 -42,116 -18,124 M-92,176 C-72,150 -48,128 -20,108', 'none', 'var(--lung-edge)', 1, { opacity: .8 });
+    P(LL, 'M21,42 C51,34 75,55 87,105 C95,146 98,180 95,220 C77,197 52,192 29,205 C32,184 34,164 26,146 C20,120 20,90 21,42 Z', 'var(--lung)', 'var(--lung-edge)', 1.4); P(LL, 'M92,180 C72,150 48,124 22,100', 'none', 'var(--lung-edge)', 1, { opacity: .8 });
+    var M = S('g', null, G);
+    P(M, 'M-6,-14 L-6,72 L-26,96 M6,-14 L6,72 L26,96 M0,80 L-16,100 M0,80 L16,100', 'none', 'var(--mut)', 2.4);
+    P(M, 'M-6,-14 L6,-14 L6,72 L-6,72 Z', 'color-mix(in srgb,var(--air) 70%,var(--pan2))', 'var(--mut)', 1.4); for (i = 0; i < 8; i++) P(M, 'M-5.5,' + (-6 + i * 10) + ' L5.5,' + (-6 + i * 10), 'none', 'var(--mut)', 1.4);
+    P(M, 'M-15,112 C-26,132 -24,166 -10,184 C10,200 44,198 48,178 C50,156 34,126 12,110 C4,104 -8,104 -15,112 Z', 'color-mix(in srgb,var(--blood) 62%,var(--pan))', 'var(--blood)', 1.6); P(M, 'M2,110 C0,88 12,78 20,88 C28,98 26,110 24,118', 'none', 'color-mix(in srgb,var(--blood) 80%,var(--pan))', 7);
+    var ribs = S('g', { opacity: o.ribs == null ? .55 : o.ribs }, G), RB = [];
+    for (i = 0; i < 9; i++) { var yy = 34 + i * 21, wx = [52, 74, 86, 93, 98, 102, 104, 105, 104][i], pth = function (d) { return 'M' + d * 14 + ',' + (yy + (i > 5 ? 12 : 6)) + ' C' + d * (wx * .5) + ',' + (yy - 6) + ' ' + d * wx + ',' + (yy - 2) + ' ' + d * (wx + 3) + ',' + (yy + 15); }; RB.push([P(ribs, pth(-1), 'none', 'var(--bone-edge)', 4.6), P(ribs, pth(1), 'none', 'var(--bone-edge)', 4.6)]); }
+    P(ribs, 'M-6,40 L6,40 L7,150 L0,164 L-7,150 Z', 'var(--bone)', 'var(--bone-edge)', 1.4); P(ribs, 'M-6,34 C-40,24 -70,26 -98,36 M6,34 C40,24 70,26 98,36', 'none', 'var(--bone-edge)', 6);
+    var dR = P(G, '', 'none', 'var(--musc-edge)', 4), dL = P(G, '', 'none', 'var(--musc-edge)', 4);
+    if (o.sides !== false) { T(G, -122, 6, '右', { 'font-size': 13, class: 't-mut' }); T(G, 110, 6, '左', { 'font-size': 13, class: 't-mut' }); }
+    var api = { g: G, st: { r: 0, l: 0, shift: 0, blood: 0, bloodL: 0, dia: 0 }, ribs: RB, ribG: ribs, med: M, cavR: cavR, cavL: cavL, lungR: LR, lungL: LL, pr: pr };
+    api.set = function (v) {
+      var st = api.st, k; for (k in v) st[k] = v[k];
+      var kr = 1 - .68 * st.r, kl = 1 - .68 * st.l, m = 24 * st.shift;
+      LR.setAttribute('transform', 'translate(' + f(-24 + m * .8) + ',112) scale(' + f(kr * 100) / 100 + ') translate(24,-112)');
+      LL.setAttribute('transform', 'translate(' + f(24 + m * .9) + ',112) scale(' + f((kl - (m > 0 ? m / 24 * .22 : 0)) * 100) / 100 + ',' + f(kl * 100) / 100 + ') translate(-24,-112)');
+      M.setAttribute('transform', 'translate(' + f(m) + ',0)');
+      bR.setAttribute('y', f(240 - 190 * st.blood)); bR.setAttribute('height', f(190 * st.blood)); bL.setAttribute('y', f(240 - 190 * st.bloodL)); bL.setAttribute('height', f(190 * st.bloodL));
+      var d = 20 * st.dia; dR.setAttribute('d', 'M-99,230 C-80,' + f(192 + d) + ' -44,' + f(188 + d) + ' -12,208'); dL.setAttribute('d', 'M99,230 C80,200 50,196 24,212');
+      return api;
+    };
+    api.set({}); api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    return api;
+  };
+
+  /* ---------- 泌尿系正面（中线 x=0，宽约 220，高约 340） ---------- */
+  A.uro = function (g, x, y, s, o) {
+    o = o || {}; var G = grp(g, x, y, s), hy = [o.hydroR || 0, o.hydroL || 0];
+    P(G, 'M-8,0 L-8,150 L-34,196 M8,0 L8,150 L34,196', 'none', 'color-mix(in srgb,var(--blood) 45%,var(--pan))', 9, { opacity: .5 });
+    var KD = 'M-58,20 C-84,16 -98,42 -96,70 C-95,98 -80,118 -60,112 C-48,108 -46,96 -52,84 C-58,72 -56,60 -50,50 C-44,36 -46,24 -58,20 Z';
+    var kr = P(G, KD, 'var(--kid)', 'var(--kid-edge)', 1.8), kl = P(G, KD, 'var(--kid)', 'var(--kid-edge)', 1.8, { transform: 'scale(-1,1)' });
+    function pelvis(h) { var a = 6 + 9 * h; return 'M-42,72 C-50,' + f(66 - a * .4) + ' -56,' + f(62 - a) + ' -66,' + f(56 - a) + ' C' + f(-74 - a * .5) + ',' + f(60 - a * .3) + ' ' + f(-76 - a * .6) + ',' + f(76 + a * .3) + ' -66,' + f(84 + a) + ' C-56,' + f(82 + a * .6) + ' -48,' + f(82 + a * .3) + ' -40,82 Z'; }
+    var ur = 'M-42,77 C-34,96 -34,120 -36,150 C-38,186 -40,214 -18,238', col = 'var(--fat-edge)';
+    var uR = P(G, ur, 'none', col, 5 + 6 * hy[0]), uL = P(G, ur, 'none', col, 5 + 6 * hy[1], { transform: 'scale(-1,1)' });
+    var pR = P(G, pelvis(hy[0]), 'var(--fat)', col, 1.4), pL = P(G, pelvis(hy[1]), 'var(--fat)', col, 1.4, { transform: 'scale(-1,1)' });
+    var urine = o.urine || 'var(--fat)', bl = P(G, '', 'var(--blad)', 'var(--blad-edge)', 3.4), fill = P(G, '', urine, 'none', 0, { opacity: .85 });
+    var pro = P(G, 'M-17,294 C-20,304 -14,316 0,317 C14,316 20,304 17,294 C10,290 -10,290 -17,294 Z', 'color-mix(in srgb,var(--cn) 45%,var(--pan))', 'var(--cn)', 1.4), uth = P(G, 'M0,288 L0,340', 'none', col, 4.6);
+    var api = { g: G, kr: kr, kl: kl, uR: uR, uL: uL, pR: pR, pL: pL, bl: bl, fill: fill, pro: pro, uth: uth };
+    api.set = function (v) { var u = v.full == null ? .5 : v.full, h = 24 + 26 * u, w = 38 + 8 * u; bl.setAttribute('d', 'M0,290 C-' + f(w) + ',290 -' + f(w + 6) + ',' + f(290 - h) + ' -' + f(w * .55) + ',' + f(290 - h * 1.5) + ' C-10,' + f(288 - h * 1.72) + ' 10,' + f(288 - h * 1.72) + ' ' + f(w * .55) + ',' + f(290 - h * 1.5) + ' C' + f(w + 6) + ',' + f(290 - h) + ' ' + f(w) + ',290 0,290 Z'); fill.setAttribute('d', 'M0,286 C-' + f(w - 6) + ',286 -' + f(w) + ',' + f(290 - h * .9) + ' -' + f(w * .9) + ',' + f(290 - h * .95) + ' L' + f(w * .9) + ',' + f(290 - h * .95) + ' C' + f(w) + ',' + f(290 - h * .9) + ' ' + f(w - 6) + ',286 0,286 Z'); return api; };
+    api.hydro = function (r, l) { pR.setAttribute('d', pelvis(r)); uR.setAttribute('stroke-width', f(5 + 6 * r)); pL.setAttribute('d', pelvis(l)); uL.setAttribute('stroke-width', f(5 + 6 * l)); };
+    // 结石：side 'R'|'L'，u 为输尿管上的位置 0–1；或直接给坐标
+    api.stone = function (side, u, r) { var pt = typeof u === 'number' ? uR.getPointAtLength(uR.getTotalLength() * u) : { x: u[0], y: u[1] }, sx = side === 'L' && typeof u === 'number' ? -pt.x : pt.x, Q = S('g', { transform: 'translate(' + f(sx) + ',' + f(pt.y) + ')' }, G); r = r || 5; P(Q, Sh.smooth([[-r, -1], [-r * .3, -r], [r * .8, -r * .7], [r, r * .4], [r * .1, r], [-r * .8, r * .6]], true), '#e9e3d2', '#6b5b3a', 1.4); return Q; };
+    api.set({ full: o.full }); api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    if (o.sides !== false) { T(G, -104, 10, '右', { 'font-size': 13, class: 't-mut' }); T(G, 92, 10, '左', { 'font-size': 13, class: 't-mut' }); }
+    return api;
+  };
+
+  /* ---------- 四腔心示意（宽约 300，高约 300；画面左 = 右心） ---------- */
+  A.heart = function (g, x, y, s, o) {
+    o = o || {}; var G = grp(g, x, y, s), V = 'color-mix(in srgb,var(--vein) 34%,var(--pan))', R = 'color-mix(in srgb,var(--blood) 34%,var(--pan))', W = 'var(--musc)', E = 'var(--musc-edge)';
+    var api = { g: G };
+    // 大血管（先画，压在心腔后面）
+    api.svc = P(G, 'M-92,-150 L-92,-88', 'none', V, 26); P(G, 'M-105,-150 L-105,-80 M-79,-150 L-79,-84', 'none', 'var(--vein)', 1.6);
+    api.ivc = P(G, 'M-96,40 L-96,128', 'none', V, 26); P(G, 'M-109,30 L-109,128 M-83,40 L-83,128', 'none', 'var(--vein)', 1.6);
+    api.ao = P(G, 'M12,-20 C12,-70 6,-112 20,-128 C40,-146 78,-140 84,-108', 'none', R, 28); P(G, 'M-2,-24 C-2,-72 -10,-116 12,-138 C40,-162 96,-152 98,-108 M26,-24 C26,-70 22,-104 32,-116 C44,-128 66,-124 70,-108', 'none', 'var(--blood)', 1.6);
+    api.pa = P(G, 'M-24,-16 C-26,-56 -20,-84 14,-96 C34,-102 46,-98 60,-92', 'none', V, 24); P(G, 'M-36,-16 C-40,-66 -30,-96 10,-108 C36,-115 52,-110 66,-104 M-12,-18 C-14,-48 -8,-74 18,-84 C36,-90 46,-86 56,-80', 'none', 'var(--vein)', 1.6);
+    api.ra = P(G, 'M-48,-88 C-84,-100 -122,-78 -124,-36 C-124,-8 -108,8 -84,10 L-14,10 L-14,-76 C-24,-84 -36,-88 -48,-88 Z', V, 'var(--vein)', 3);
+    api.la = P(G, 'M36,-84 C74,-96 118,-74 118,-34 C118,-8 104,8 82,10 L14,10 L14,-72 C20,-80 28,-84 36,-84 Z', R, 'var(--blood)', 3);
+    api.rv = P(G, 'M-108,18 L-14,18 L-6,120 C-14,134 -30,138 -44,132 C-84,112 -108,70 -108,18 Z', V, W, 8);
+    api.lv = P(G, 'M14,18 L106,18 C112,76 82,128 34,150 C18,156 4,146 2,128 Z', R, W, 17);
+    api.sept = P(G, 'M0,18 L-2,126', 'none', W, 17); api.atr = P(G, 'M0,-74 L0,12', 'none', E, 7);
+    P(G, 'M-104,14 L-72,22 M-20,14 L-52,22', 'none', E, 4); P(G, 'M20,14 L50,24 M100,14 L70,24', 'none', E, 4);
+    api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    if (o.label !== false) [['右心房', -70, -34, 'var(--vein)'], ['左心房', 66, -34, 'var(--blood)'], ['右心室', -58, 62, 'var(--vein)'], ['左心室', 56, 70, 'var(--blood)']].forEach(function (l) { var t = T(G, l[1], l[2], l[0], { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle' }); t.style.fill = 'color-mix(in srgb,' + l[3] + ' 60%,var(--ink))'; });
+    // 缺损口
+    api.hole = function (px, py, w, h) { return S('rect', { x: px - w / 2, y: py - h / 2, width: w, height: h, rx: 3, fill: 'var(--pan)', stroke: 'var(--sym)', 'stroke-width': 2 }, G); };
+    return api;
+  };
+
+  /* ---------- 皮肤断面（宽 w，高约 150：表皮、乳头层、网状层、皮下脂肪、筋膜、肌肉） ---------- */
+  A.skin = function (g, x, y, w, o) {
+    o = o || {}; var G0 = grp(g, x, y, 1), H = o.h || 170, G = S('g', { 'clip-path': clipOf(G0, 'M-1,-40 L' + (w + 1) + ',-40 L' + (w + 1) + ',' + (H + 1) + ' L-1,' + (H + 1) + ' Z') }, G0), k = H / 170, i, ep = 14 * k, pa = 30 * k, de = 74 * k, fa = 132 * k, fs = 137 * k;
+    S('rect', { x: 0, y: fs, width: w, height: H - fs, fill: 'var(--musc)' }, G); S('rect', { x: 0, y: fa, width: w, height: 5 * k, fill: 'var(--dura)' }, G);
+    S('rect', { x: 0, y: de, width: w, height: fa - de, fill: 'var(--fat)' }, G); for (i = 0; i < w / 22; i++) for (var j = 0; j < 3; j++) S('ellipse', { cx: 11 + i * 22 + (j % 2) * 9, cy: de + (10 + j * 18) * k, rx: 11, ry: 8 * k, fill: 'none', stroke: 'var(--fat-edge)', 'stroke-width': .8 }, G);
+    var dm = 'M0,' + ep, n = Math.round(w / 26); for (i = 0; i < n; i++) { var a = i * w / n, b = w / n; dm += ' C' + f(a + b * .25) + ',' + f(ep + 9 * k) + ' ' + f(a + b * .4) + ',' + f(ep + 9 * k) + ' ' + f(a + b * .5) + ',' + f(ep + 2) + ' C' + f(a + b * .6) + ',' + f(ep - 2) + ' ' + f(a + b * .85) + ',' + f(ep - 2) + ' ' + f(a + b) + ',' + ep; }
+    P(G, 'M0,' + de + ' L0,' + ep + dm.slice(dm.indexOf(' ')) + ' L' + w + ',' + de + ' Z', 'color-mix(in srgb,var(--skin2) 78%,var(--blood))');
+    P(G, dm + ' L' + w + ',0 L0,0 Z', 'var(--skin)', 'var(--skin-edge)', 1);
+    S('line', { x1: 0, y1: pa, x2: w, y2: pa, stroke: 'var(--skin-edge)', 'stroke-dasharray': '4 4', 'stroke-width': 1 }, G);
+    var api = { g: G, y: { ep: ep, pa: pa, de: de, fa: fa, H: H }, w: w };
+    if (o.hair !== false) (o.hairs || [.22, .7]).forEach(function (u) { var hx = w * u; P(G, 'M' + (hx - 4) + ',0 C' + (hx - 5) + ',' + 40 * k + ' ' + (hx - 7) + ',' + 66 * k + ' ' + (hx - 6) + ',' + 80 * k + ' C' + (hx - 4) + ',' + 90 * k + ' ' + (hx + 4) + ',' + 90 * k + ' ' + (hx + 6) + ',' + 80 * k + ' C' + (hx + 7) + ',' + 66 * k + ' ' + (hx + 5) + ',' + 40 * k + ' ' + (hx + 4) + ',0 Z', 'color-mix(in srgb,var(--skin) 60%,var(--pan))', 'var(--skin-edge)', 1); P(G, 'M' + hx + ',' + 80 * k + ' C' + hx + ',' + 30 * k + ' ' + (hx + 2) + ',0 ' + (hx + 9) + ',' + (-24 * k), 'none', '#5b4638', 2.2); });
+    S('rect', { x: 0, y: 0, width: w, height: H, fill: 'none', stroke: 'var(--line)', rx: 2 }, G);
+    return api;
+  };
+
+  /* ---------- 体表分区（正、背面，用于九分法）。每人高 340，中线 x=0 ---------- */
+  // 返回 zones: [{id, el, name}]；id 前缀 f=前 b=后
+  A.body9 = function (g, x, y, s, side, o) {
+    o = o || {}; var G = grp(g, x, y, s), Z = {}, front = side === 'f', p = side;
+    function z(id, d, name) { var e = P(G, d, 'var(--skin)', 'var(--skin-edge)', 1.4); e.setAttribute('data-z', p + id); Z[p + id] = { el: e, name: name }; return e; }
+    function two(id, d, name) { z(id + 'R', d, (front ? '右' : '左') + name); var m = d.replace(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g, function (_, a, b) { return f(-a) + ',' + b; }); z(id + 'L', m, (front ? '左' : '右') + name); }
+    z('head', front ? 'M-23,26 C-26,4 -14,-4 0,-4 C14,-4 26,4 23,26 C16,16 -16,16 -23,26 Z' : 'M0,-4 C16,-4 27,8 26,28 C25,42 14,54 0,54 C-14,54 -25,42 -26,28 C-27,8 -16,-4 0,-4 Z', '头（发部）');
+    if (front) z('face', 'M-23,26 C-16,16 16,16 23,26 C25,42 14,56 0,56 C-14,56 -25,42 -23,26 Z', '面');
+    z('neck', 'M-10,53 L10,53 L12,70 L-12,70 Z', '颈');
+    z('trunk', front ? 'M-12,70 L12,70 C30,72 44,74 46,84 L41,112 C38,140 35,164 36,196 L-36,196 C-35,164 -38,140 -41,112 L-46,84 C-44,74 -30,72 -12,70 Z' : 'M-12,70 L12,70 C30,72 44,74 46,84 L41,112 C38,140 35,160 36,182 L-36,182 C-35,160 -38,140 -41,112 L-46,84 C-44,74 -30,72 -12,70 Z', front ? '躯干前面' : '躯干后面');
+    if (front) z('peri', 'M-10,196 L10,196 L4,212 L-4,212 Z', '会阴'); else two('butt', 'M-1,183 L-36,183 C-40,196 -40,208 -36,216 L-1,216 Z', '臀');
+    two('uarm', 'M-46,84 C-54,82 -60,92 -62,108 L-68,138 L-54,142 L-42,112 Z', '上臂'); two('farm', 'M-68,138 L-54,142 L-60,184 L-72,182 Z', '前臂'); two('hand', 'M-73,183 L-59,185 C-58,198 -60,210 -66,212 C-74,212 -77,198 -73,183 Z', '手');
+    two('thigh', front ? 'M-36,197 L-11,197 L-4,213 L-6,266 L-31,266 C-36,240 -38,216 -36,197 Z' : 'M-36,217 L-3,217 L-6,266 L-31,266 C-35,248 -37,232 -36,217 Z', '大腿'); two('leg', 'M-31,267 L-6,267 L-10,322 L-24,322 C-30,302 -33,284 -31,267 Z', '小腿'); two('foot', 'M-24,323 L-10,323 L-9,336 C-16,342 -30,342 -30,334 Z', '足');
+    if (front) { S('circle', { cx: -8, cy: 32, r: 1.8, fill: '#3b2c22' }, G); S('circle', { cx: 8, cy: 32, r: 1.8, fill: '#3b2c22' }, G); P(G, 'M-6,44 Q0,47 6,44', 'none', '#a2574c', 1.5); }
+    return { g: G, z: Z, paint: function (id, c, op) { var q = Z[id]; if (q) { q.el.setAttribute('fill', c || 'var(--skin)'); q.el.setAttribute('fill-opacity', op == null ? 1 : op); } } };
+  };
+  // 每个小区占成人体表的百分比（九分法拆到前、后各一半；女性臀 6、足 6）
+  A.pct = function (id, sex) {
+    var k = id.slice(1).replace(/[RL]$/, ''), female = sex === 'f';
+    return { head: 1.5, face: 3, neck: 1.5, trunk: 13, peri: 1, butt: female ? 3 : 2.5, uarm: 1.75, farm: 1.5, hand: 1.25, thigh: 5.25, leg: 3.25, foot: female ? 1.5 : 1.75 }[k];
+  };
+
+  // 可点选的烧伤面积图：正面、背面各一个人形，点一下算进、再点一下去掉。o:{sex, x1, x2, y, s, onChange(total, list)}
+  A.burnPick = function (g, o) {
+    var F = A.body9(g, o.x1, o.y, o.s, 'f'), B = A.body9(g, o.x2, o.y, o.s, 'b'), on = {}, api = { sex: o.sex || 'm', on: on };
+    function each(fn) { [F, B].forEach(function (b) { for (var k in b.z) fn(k, b.z[k], b); }); }
+    function upd() { var t = 0, l = []; each(function (k, z, b) { b.paint(k, on[k] ? '#e2574c' : 'var(--skin)'); if (on[k]) { t += A.pct(k, api.sex); l.push(z.name); } }); api.total = Math.round(t * 100) / 100; if (o.onChange) o.onChange(api.total, l); }
+    each(function (k, z) { z.el.style.cursor = 'pointer'; S('title', null, z.el).textContent = z.name; z.el.addEventListener('click', function () { api.user = true; on[k] = !on[k]; upd(); }); });
+    api.set = function (ids) { for (var k in on) delete on[k]; ids.forEach(function (i) { on[i] = true; }); upd(); };
+    api.setSex = function (s) { api.sex = s; upd(); };
+    K.text(g, o.x1, o.y + 340 * o.s + 20, '正面', { size: 13.5, anchor: 'middle', cls: 't-mut' }); K.text(g, o.x2, o.y + 340 * o.s + 20, '背面', { size: 13.5, anchor: 'middle', cls: 't-mut' });
+    upd(); return api;
+  };
+  A.both = function (p, list) { var r = []; list.forEach(function (n) { r.push(p + n + 'R', p + n + 'L'); }); return r; };
+
+  /* ---------- 颈前部与甲状腺（中线 x=0，宽约 260，高约 250） ---------- */
+  A.neck = function (g, x, y, s, o) {
+    o = o || {}; var G = grp(g, x, y, s), api = { g: G }, i;
+    P(G, 'M-66,-10 C-62,26 -66,70 -78,120 C-94,150 -124,164 -140,172 L-140,236 L140,236 L140,172 C124,164 94,150 78,120 C66,70 62,26 66,-10 Z', 'var(--skin)', 'var(--skin-edge)', 1.3);
+    [-1, 1].forEach(function (d) { P(G, 'M' + d * 46 + ',-6 C' + d * 44 + ',50 ' + d * 50 + ',120 ' + d * 34 + ',206', 'none', 'color-mix(in srgb,var(--blood) 75%,var(--pan))', 9); P(G, 'M' + d * 58 + ',-6 C' + d * 57 + ',50 ' + d * 62 + ',120 ' + d * 46 + ',206', 'none', 'color-mix(in srgb,var(--vein) 70%,var(--pan))', 11); });
+    P(G, 'M-15,70 L15,70 L15,232 L-15,232 Z', 'color-mix(in srgb,var(--air) 60%,var(--pan2))', 'var(--mut)', 1.4); for (i = 0; i < 13; i++) P(G, 'M-14,' + (78 + i * 12) + ' Q0,' + (82 + i * 12) + ' 14,' + (78 + i * 12), 'none', 'var(--mut)', 2.4);
+    api.thc = P(G, 'M-25,8 L-22,46 C-14,56 14,56 22,46 L25,8 C16,14 6,14 0,22 C-6,14 -16,14 -25,8 Z', 'color-mix(in srgb,var(--csf) 60%,var(--pan))', 'var(--csf-edge)', 1.6); api.cri = P(G, 'M-17,58 Q0,64 17,58 L17,69 Q0,74 -17,69 Z', 'color-mix(in srgb,var(--csf) 60%,var(--pan))', 'var(--csf-edge)', 1.6);
+    // 神经：喉返（虚线，在后方）、喉上神经外支
+    api.rln = [P(G, 'M-20,232 C-20,190 -21,150 -19,96 L-17,72', 'none', 'var(--nerve)', 3, { 'stroke-dasharray': '6 4' }), P(G, 'M20,232 C20,190 21,150 19,96 L17,72', 'none', 'var(--nerve)', 3, { 'stroke-dasharray': '6 4' })];
+    api.sln = [P(G, 'M-44,0 C-40,16 -34,28 -28,44 L-20,60', 'none', 'var(--sym)', 2.6), P(G, 'M44,0 C40,16 34,28 28,44 L20,60', 'none', 'var(--sym)', 2.6), P(G, 'M-42,6 C-36,8 -30,6 -26,4', 'none', 'var(--sym)', 2.6), P(G, 'M42,6 C36,8 30,6 26,4', 'none', 'var(--sym)', 2.6)];
+    var ga = S('g', null, G), LOBE = 'M-12,88 C-22,84 -26,70 -28,54 C-30,42 -40,42 -44,56 C-50,80 -52,112 -44,132 C-38,144 -24,140 -18,126 C-14,118 -12,110 -10,106 Z'; api.gland = ga;
+    api.lobeR = P(ga, LOBE, 'color-mix(in srgb,var(--blood) 48%,var(--skin))', 'var(--musc-edge)', 1.6, { 'fill-opacity': o.op || .92 }); api.lobeL = P(ga, LOBE, 'color-mix(in srgb,var(--blood) 48%,var(--skin))', 'var(--musc-edge)', 1.6, { transform: 'scale(-1,1)', 'fill-opacity': o.op || .92 }); api.isth = P(ga, 'M-14,88 C-6,92 6,92 14,88 L12,107 C6,110 -6,110 -12,107 Z', 'color-mix(in srgb,var(--blood) 48%,var(--skin))', 'var(--musc-edge)', 1.4, { 'fill-opacity': o.op || .92 });
+    api.pt = [[-35, 74], [-34, 122], [35, 74], [34, 122]].map(function (a) { return S('ellipse', { cx: a[0], cy: a[1], rx: 5, ry: 3.8, fill: '#e8b730', stroke: '#8a6a12', 'stroke-width': 1 }, G); });
+    api.sta = [P(G, 'M-46,18 C-40,30 -38,40 -37,50', 'none', 'var(--blood)', 3), P(G, 'M46,18 C40,30 38,40 37,50', 'none', 'var(--blood)', 3)]; api.ita = [P(G, 'M-47,146 C-40,140 -36,134 -30,128', 'none', 'var(--blood)', 3), P(G, 'M47,146 C40,140 36,134 30,128', 'none', 'var(--blood)', 3)];
+    api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    return api;
+  };
+
+  /* ---------- 腰椎矢状面与穿刺（皮肤在右侧；宽约 330，高约 240） ---------- */
+  A.lumbar = function (g, x, y, s, o) {
+    o = o || {}; var G0 = grp(g, x, y, s), i, H = 240, G = S('g', { 'clip-path': clipOf(G0, 'M0,0 L330,0 L330,240 L0,240 Z') }, G0), api = { g: G0 };
+    S('rect', { x: 0, y: 0, width: 330, height: H, fill: 'color-mix(in srgb,var(--musc) 35%,var(--pan))' }, G);
+    S('rect', { x: 284, y: 0, width: 30, height: H, fill: 'var(--fat)' }, G); S('rect', { x: 314, y: 0, width: 16, height: H, fill: 'var(--skin)', stroke: 'var(--skin-edge)' }, G);
+    S('rect', { x: 272, y: 0, width: 12, height: H, fill: 'color-mix(in srgb,var(--bone) 55%,var(--musc))' }, G);            // 棘上韧带
+    for (i = 0; i < 4; i++) { var yy = -38 + i * 78; P(G, 'M8,' + (yy + 6) + ' C14,' + (yy + 14) + ' 14,' + (yy + 46) + ' 8,' + (yy + 54) + ' L84,' + (yy + 54) + ' C78,' + (yy + 46) + ' 78,' + (yy + 14) + ' 84,' + (yy + 6) + ' Z', 'var(--bone)', 'var(--bone-edge)', 1.4); P(G, 'M12,' + (yy + 58) + ' L82,' + (yy + 58) + ' L82,' + (yy + 80) + ' L12,' + (yy + 80) + ' Z', 'color-mix(in srgb,var(--csf) 45%,var(--pan))', 'var(--csf-edge)', 1); }
+    S('rect', { x: 86, y: 0, width: 5, height: H, fill: 'var(--dura)', opacity: .6 }, G);
+    api.sas = S('rect', { x: 96, y: 0, width: 50, height: H, fill: 'var(--csf)' }, G); for (i = 0; i < 5; i++) P(G, 'M' + (102 + i * 9) + ',0 C' + (106 + i * 9) + ',80 ' + (100 + i * 9) + ',160 ' + (104 + i * 9) + ',240', 'none', 'var(--nerve)', 2.2, { opacity: .8 });
+    api.dura = P(G, 'M94,0 L94,240 M148,0 L148,240', 'none', 'var(--dura)', 3.4);
+    api.eds = S('rect', { x: 150, y: 0, width: 16, height: H, fill: 'color-mix(in srgb,var(--fat) 75%,var(--pan))' }, G);
+    api.lf = S('rect', { x: 166, y: 0, width: 9, height: H, fill: 'var(--sym)', 'fill-opacity': .85 }, G);
+    for (i = 0; i < 4; i++) { var y2 = -46 + i * 78; P(G, 'M175,' + (y2 + 20) + ' L196,' + (y2 + 18) + ' L268,' + (y2 + 34) + ' C276,' + (y2 + 40) + ' 276,' + (y2 + 58) + ' 266,' + (y2 + 62) + ' L200,' + (y2 + 50) + ' L166,' + (y2 + 52) + ' L166,' + (y2 + 22) + ' Z', 'var(--bone)', 'var(--bone-edge)', 1.4); }
+    api.gapY = o.gapY || 126; var nd = S('g', null, G0); api.needle = nd; S('line', { x1: 0, y1: 0, x2: 230, y2: 0, stroke: 'var(--ink)', 'stroke-width': 3.2 }, nd); S('rect', { x: 226, y: -7, width: 26, height: 14, rx: 3, fill: 'var(--acc)' }, nd); S('path', { d: 'M0,0 L10,-3 L10,3 Z', fill: 'var(--ink)' }, nd);
+    // 针尖所在的横坐标
+    api.tip = function (tx) { nd.setAttribute('transform', 'translate(' + f(tx) + ',' + api.gapY + ')'); return api; };
+    api.tip(340); api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    api.LAY = { skin: 322, sub: 299, supra: 278, inter: 222, lf: 170, epi: 158, dura: 148, sas: 122 };
+    return api;
+  };
+
+  /* ---------- 主动脉（中线 x=0，宽约 220，高约 340） ---------- */
+  // set({from, to, p})：假腔沿中心线从 from 到 to，p 为进度
+  A.aorta = function (g, x, y, s, o) {
+    o = o || {}; var G = grp(g, x, y, s), MAIN = 'M-22,118 C-32,84 -34,40 -14,20 C8,0 44,2 52,34 C58,64 50,110 46,160 C42,216 32,262 18,330', wall = 'var(--blood)', lum = 'color-mix(in srgb,var(--blood) 38%,var(--pan))';
+    P(G, 'M-62,122 C-74,150 -60,196 -22,206 C20,208 32,176 24,146 C18,126 2,112 -20,112 C-42,110 -56,112 -62,122 Z', 'color-mix(in srgb,var(--musc) 70%,var(--pan))', 'var(--musc-edge)', 1.6);
+    [['M-14,22 C-20,2 -28,-12 -34,-26', 13], ['M10,8 C10,-8 8,-18 8,-30', 9.5], ['M32,10 C38,-4 42,-14 46,-26', 9.5]].forEach(function (b) { P(G, b[0], 'none', wall, b[1] + 3); P(G, b[0], 'none', lum, b[1]); });
+    P(G, 'M-26,104 C-44,104 -52,116 -56,130 M-14,108 C2,112 8,126 10,140', 'none', wall, 3.4);
+    [[36, 240, 1], [32, 262, -1], [30, 262, 1]].forEach(function (b) { P(G, 'M' + b[0] + ',' + b[1] + ' l' + b[2] * 34 + ',10', 'none', wall, 8); P(G, 'M' + b[0] + ',' + b[1] + ' l' + b[2] * 34 + ',10', 'none', lum, 5); });
+    var ow = P(G, MAIN, 'none', wall, 33), lm = P(G, MAIN, 'none', lum, 28); P(G, 'M18,330 L-6,344 M18,330 L38,344', 'none', wall, 15); P(G, 'M18,330 L-6,344 M18,330 L38,344', 'none', lum, 11);
+    P(G, 'M-78,212 C-40,196 60,196 104,214', 'none', 'var(--musc-edge)', 3.4, { 'stroke-dasharray': '8 5' });
+    var fl = P(G, MAIN, 'none', 'color-mix(in srgb,var(--deep) 72%,#000)', 11, { opacity: 0 }), len = lm.getTotalLength(), off = 7.5;
+    // 假腔沿外侧壁：把中心线整体外移
+    function shifted(a, b) { var d = '', n = 60; for (var i = 0; i <= n; i++) { var u = L(a, b, i / n) * len, p = lm.getPointAtLength(u), q = lm.getPointAtLength(Math.min(len, u + 1)), dx = q.x - p.x, dy = q.y - p.y, m = Math.sqrt(dx * dx + dy * dy) || 1; d += (i ? ' L' : 'M') + f(p.x + dy / m * off) + ',' + f(p.y - dx / m * off); } return d; }
+    var api = { g: G, main: lm, wall: ow, fl: fl };
+    api.set = function (a, b, p) { if (p <= 0.01) { fl.setAttribute('opacity', 0); return api; } fl.setAttribute('d', shifted(a, L(a, b, p))); fl.setAttribute('opacity', 1); return api; };
+    api.pt = function (u) { var p = lm.getPointAtLength(len * u); return [p.x, p.y]; }; api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    api.tear = function (u) { var p = api.pt(u); return P(G, 'M' + f(p[0] - 5) + ',' + f(p[1] - 5) + ' l10,10 M' + f(p[0] + 5) + ',' + f(p[1] - 5) + ' l-10,10', 'none', 'var(--sym)', 4); };
+    return api;
+  };
+
+  /* ---------- 乳房矢状断面（宽约 230，高约 250；乳头朝左） ---------- */
+  A.breast = function (g, x, y, s, o) {
+    o = o || {}; var G = grp(g, x, y, s), api = { g: G }, i;
+    S('rect', { x: 170, y: 0, width: 16, height: 250, fill: 'var(--musc)', stroke: 'var(--musc-edge)' }, G); S('rect', { x: 187, y: 14, width: 10, height: 100, fill: 'color-mix(in srgb,var(--musc) 75%,var(--pan))', stroke: 'var(--musc-edge)' }, G);
+    for (i = 0; i < 4; i++) S('ellipse', { cx: 212, cy: 30 + i * 62, rx: 11, ry: 17, fill: 'var(--bone)', stroke: 'var(--bone-edge)' }, G);
+    var SK = 'M168,8 C130,30 70,70 34,118 C26,126 22,130 14,132 C10,136 10,146 16,148 C24,150 28,152 34,160 C64,206 120,226 168,232 Z'; P(G, SK, 'var(--fat)', 'var(--skin-edge)', 3);
+    api.coop = [[78, 82, 150, 62], [58, 104, 152, 92], [62, 186, 150, 176], [96, 206, 152, 204]].map(function (c) { return P(G, 'M' + c[0] + ',' + c[1] + ' Q' + (c[0] + c[2]) / 2 + ',' + ((c[1] + c[3]) / 2 + 5) + ' ' + c[2] + ',' + c[3], 'none', 'var(--bone-edge)', 2.4); });
+    api.lob = [[118, 84], [130, 112], [132, 140], [126, 168], [112, 192]].map(function (c) { P(G, 'M' + c[0] + ',' + c[1] + ' C' + (c[0] - 40) + ',' + c[1] + ' 60,138 20,140', 'none', 'var(--cb)', 2.6); var q = S('g', null, G);[[0, 0], [10, -6], [10, 7], [19, 0]].forEach(function (e) { S('circle', { cx: c[0] + e[0], cy: c[1] + e[1], r: 7, fill: 'color-mix(in srgb,var(--cb) 45%,var(--pan))', stroke: 'var(--cb)' }, q); }); return q; });
+    P(G, 'M34,118 C26,126 22,130 14,132 C10,136 10,146 16,148 C24,150 28,152 34,160', 'color-mix(in srgb,var(--cb) 50%,var(--skin))', 'var(--skin-edge)', 2.4);
+    api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    return api;
+  };
+
+  /* ---------- 监护仪小条：数值 + 名称 ---------- */
+  A.vital = function (g, x, y, w, name, val, unit, c) {
+    var G = S('g', null, g); S('rect', { x: x, y: y, width: w, height: 44, rx: 8, fill: 'color-mix(in srgb,' + c + ' 9%,var(--pan))', stroke: 'color-mix(in srgb,' + c + ' 45%,var(--pan))' }, G);
+    T(G, x + 9, y + 15, name, { 'font-size': 11, class: 't-mut' }); var t = T(G, x + 9, y + 36, val, { 'font-size': 19, 'font-weight': 700 }); t.style.fill = c; T(G, x + w - 8, y + 36, unit || '', { 'font-size': 10.5, 'text-anchor': 'end', class: 't-mut' });
+    return { g: G, set: function (v) { t.textContent = v; } };
+  };
+  /* ---------- 头颈矢状面（脸朝左；约 230 × 330） ---------- */
+  A.head = function (g, x, y, s) {
+    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g), api = { g: G };
+    P(G, 'M70,330 C74,280 74,250 66,232 C52,232 44,226 42,216 C38,212 36,206 40,202 C32,200 30,194 38,190 C32,186 34,180 40,176 C26,176 12,172 14,164 C22,148 36,132 40,112 C36,84 44,52 78,32 C130,6 196,22 214,84 C226,134 214,176 198,206 C190,240 196,290 204,330 Z', 'var(--skin)', 'var(--skin-edge)', 2);
+    P(G, 'M58,74 C78,40 150,30 184,66 C206,96 204,146 176,160 C150,170 120,150 96,150 C66,148 50,110 58,74 Z', 'color-mix(in srgb,var(--brain) 70%,var(--skin))', 'var(--skin-edge)', 1.4);
+    api.nose = P(G, 'M36,172 C50,160 96,152 134,158 C146,162 154,172 156,186 L156,248 C156,258 150,262 146,256 L142,236 C142,214 138,196 126,186 C104,178 60,180 40,178 Z', 'var(--air)', 'var(--mut)', 1.2);
+    P(G, 'M38,194 C62,190 104,190 128,196 C136,206 140,220 140,236 L128,240 C120,214 96,202 40,202 Z', 'var(--air)', 'none');
+    P(G, 'M44,184 C70,180 108,180 124,188 C134,196 138,206 136,212 C130,206 122,196 110,194 C88,190 62,190 44,191 Z', '#d58d8d', 'var(--skin-edge)', 1);
+    api.tr = P(G, 'M126,248 L146,250 C144,280 138,300 134,330 L108,330 C114,300 122,276 126,248 Z', 'var(--air)', 'var(--csf-edge)', 2.4);
+    P(G, 'M150,256 C152,284 150,306 148,330 L158,330 C162,300 162,280 160,252 Z', 'color-mix(in srgb,var(--musc) 60%,var(--skin))', 'var(--musc-edge)', 1.2);
+    api.ton = P(G, '', '#c96b6f', '#8e3f47', 1.8);
+    api.epi = P(G, 'M126,244 C124,232 130,222 138,220 C140,230 138,240 134,246 Z', '#e9b3a8', '#8e3f47', 1.4);
+    api.vc = P(G, '', 'none', '#f7efe6', 4.4);
+    api.set = function (o) {
+      var b = o.tongue || 0, v = o.spasm || 0; api.ton.setAttribute('d', 'M50,214 C54,204 ' + (84 + 10 * b) + ',198 ' + (112 + 18 * b) + ',' + (206 + 2 * b) + ' C' + (126 + 24 * b) + ',' + (212 + 2 * b) + ' ' + (128 + 28 * b) + ',' + (226 + 6 * b) + ' ' + (124 + 28 * b) + ',' + (240 + 2 * b) + ' C' + (112 + 20 * b) + ',248 90,238 74,234 C60,230 48,226 50,214 Z');
+      api.vc.setAttribute('d', 'M125,262 L' + (131 + 4 * v) + ',' + (266 - 2 * v) + ' M146,264 L' + (140 - 4 * v) + ',' + (267 - 2 * v)); return api;
+    };
+    api.set({}); api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    return api;
+  };
+  A.tube = function (H, col) { var G = H.g; P(G, 'M6,196 C44,192 92,190 122,206 C140,218 140,240 137,262 C134,284 128,300 124,322', 'none', '#fff', 11, { opacity: .9 }); P(G, 'M6,196 C44,192 92,190 122,206 C140,218 140,240 137,262 C134,284 128,300 124,322', 'none', col || '#3f7fb5', 7.5); var c = S('ellipse', { cx: 129, cy: 300, rx: 12, ry: 13, fill: 'var(--air)', stroke: '#3f7fb5', 'stroke-width': 2, transform: 'rotate(12 129 300)', 'fill-opacity': .8 }, G); return c; };
+
+  /* ---------- 男性盆腔矢状面（腹侧在左；约 380 × 345） ---------- */
+  // set({full 膀胱充盈 0–1, bph 前列腺增大 0–1})；seg(a,b,色,宽) 取尿道一段：前列腺部 0–.13，膜部 .13–.19，球部 .19–.42，阴茎部 .42–1
+  A.pelvis = function (g, x, y, s, o) {
+    o = o || {}; var G = grp(g, x, y, s), api = { g: G };
+    P(G, 'M36,0 C28,60 24,112 42,152 C50,174 46,192 38,208 C24,240 14,300 18,332 C22,350 44,352 52,336 C62,300 74,264 84,250 C78,278 74,312 90,330 C106,348 134,342 142,320 C150,300 146,278 150,264 C182,270 218,274 248,278 C268,304 340,300 380,258 L380,0 Z', 'var(--skin)', 'var(--skin-edge)', 1.8);
+    api.rect = P(G, 'M300,0 C286,40 256,80 246,124 C240,160 246,196 262,226 C266,240 262,262 256,276', 'none', 'var(--musc)', 34, { opacity: .85 }); P(G, 'M300,0 C286,40 256,80 246,124 C240,160 246,196 262,226 C266,240 262,262 256,276', 'none', 'color-mix(in srgb,var(--musc) 40%,var(--pan))', 20);
+    P(G, 'M330,40 C318,80 312,120 322,160 C328,186 322,204 314,216', 'none', 'var(--bone)', 22); P(G, 'M330,40 C318,80 312,120 322,160 C328,186 322,204 314,216', 'none', 'var(--bone-edge)', 1.4);
+    api.pub = S('ellipse', { cx: 94, cy: 152, rx: 20, ry: 34, fill: 'var(--bone)', stroke: 'var(--bone-edge)', 'stroke-width': 2, transform: 'rotate(24 94 152)' }, G);
+    api.ugd = P(G, 'M112,190 C140,200 200,206 238,212', 'none', 'var(--musc-edge)', 9);
+    api.scr = P(G, 'M92,288 C88,318 100,330 116,328 C130,326 134,308 128,290 C120,276 98,274 92,288 Z', 'color-mix(in srgb,var(--fat) 40%,var(--bone))', 'var(--bone-edge)', 1.6); P(G, 'M126,284 C140,292 138,320 122,330', 'none', 'color-mix(in srgb,var(--musc) 60%,var(--fat))', 7);
+    api.bl = P(G, '', 'var(--blad)', 'var(--blad-edge)', 6); api.ur = P(G, '', 'var(--fat)', 'none', 0, { opacity: .9 });
+    api.pro = P(G, '', 'color-mix(in srgb,var(--cn) 48%,var(--pan))', 'var(--cn)', 2);
+    var UP = 'M178,150 C179,164 177,182 174,202 C170,218 150,232 126,232 C100,232 80,220 68,238 C54,262 44,300 36,336';
+    P(G, UP, 'none', 'color-mix(in srgb,var(--musc) 55%,var(--skin))', 21, { opacity: .55 }); api.uw = P(G, UP, 'none', 'var(--fat-edge)', 9); api.uth = P(G, UP, 'none', 'color-mix(in srgb,var(--fat) 70%,var(--pan))', 5.5); api.pin = P(G, '', 'none', 'color-mix(in srgb,var(--cn) 48%,var(--pan))', 5);
+    var n = api.uth.getTotalLength();
+    api.pt = function (u) { var p = api.uth.getPointAtLength(n * u); return [p.x, p.y]; };
+    api.seg = function (a, b, c, w, m) { var d = '', i, p; for (i = 0; i <= 30; i++) { p = api.pt(L(a, b, i / 30)); d += (i ? ' L' : 'M') + f(p[0]) + ',' + f(p[1]); } return P(G, d, 'none', c, w, m || {}); };
+    api.set = function (v) {
+      var u = v.full == null ? .4 : v.full, b = v.bph || 0, w = 34 + 34 * u, h = 40 + 74 * u, cy = 146 - 10 * b;
+      api.bl.setAttribute('d', 'M178,' + f(cy + 4) + ' C' + f(178 - w) + ',' + f(cy) + ' ' + f(178 - w * 1.25) + ',' + f(cy - h) + ' ' + f(172 - w * .3) + ',' + f(cy - h) + ' C' + f(178 + w * .9) + ',' + f(cy - h * 1.02) + ' ' + f(178 + w * 1.1) + ',' + f(cy - 6) + ' 178,' + f(cy + 4) + ' Z');
+      api.ur.setAttribute('d', 'M178,' + f(cy - 2) + ' C' + f(182 - w) + ',' + f(cy - 6) + ' ' + f(184 - w * 1.2) + ',' + f(cy - h * .82) + ' ' + f(172 - w * .3) + ',' + f(cy - h * .84) + ' C' + f(178 + w * .84) + ',' + f(cy - h * .86) + ' ' + f(178 + w * .98) + ',' + f(cy - 12) + ' 178,' + f(cy - 2) + ' Z');
+      var r = 21 + 15 * b, q = 19 + 13 * b; api.pro.setAttribute('d', 'M' + f(178 - r) + ',' + f(172) + ' C' + f(178 - r) + ',' + f(172 - q * 1.25) + ' ' + f(178 + r * 1.1) + ',' + f(172 - q * 1.25) + ' ' + f(178 + r * 1.1) + ',172 C' + f(178 + r * 1.1) + ',' + f(172 + q) + ' ' + f(178 - r) + ',' + f(172 + q) + ' ' + f(178 - r) + ',172 Z');
+      api.pin.setAttribute('d', b > .05 ? 'M173.5,152 V192 M182.5,152 V192' : ''); api.pin.setAttribute('stroke-width', f(5.2 * b)); return api;
+    };
+    api.set({ full: o.full, bph: o.bph }); api.at = function (px, py) { return [x + px * s, y + py * s]; };
+    return api;
+  };
+
+  A.P = P; A.grp = grp; A.clipOf = clipOf; A.f = f; A.lerp = L;
+  window.Anat = A;
+})();
+
+</script>
+<script>
+/* 创伤与烧伤图解：按人卫《外科学》第 10 版第九章（p64–71）、第十章（p72–85）整理 */
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, X = window.Sx, A = window.Anat, C = K.C, cl = X.cl, pr = X.pr, both = A.both;
+  var RED = '#e2574c';
+
+  /* ---------- 九分法（可点选） ---------- */
+  function drawNine(g, q) {
+    S('rect', { x: 20, y: 52, width: 400, height: 474, rx: 14, class: 'pc' }, g);
+    var big = K.text(g, 220, 508, '', { size: 22, bold: true, anchor: 'middle', color: C.red });
+    var P = A.burnPick(g, { x1: 124, x2: 316, y: 76, s: 1.12, onChange: function (t) { if (big) big.textContent = '合计 ' + t + '%'; } });
+    var DEMO = [['fhead', 'bhead', 'fface', 'fneck', 'bneck'], both('f', ['uarm', 'farm', 'hand']).concat(both('b', ['uarm', 'farm', 'hand'])), ['ftrunk', 'btrunk', 'fperi'], both('b', ['butt', 'thigh', 'leg', 'foot']).concat(both('f', ['thigh', 'leg', 'foot'])), ['btrunk'].concat(both('b', ['butt', 'thigh', 'leg']))], NM = ['头面颈 1×9', '双上肢 2×9', '躯干加会阴 3×9', '双下肢含臀 5×9+1', '2026.01 真题'], cap = K.text(g, 220, 482, '', { size: 14.5, bold: true, anchor: 'middle' }), last = -1;
+    var gr = K.grid(g, { x: 434, y: 54, cols: [112, 298, 96], rh: 58, hh: 32, size: 14, head: ['部位', '拆开', '合计'], rows: [['头面颈', '发部 3 + 面部 3 + 颈部 3', '9%'], ['双上肢', '双手 5 + 双前臂 6 + 双上臂 7', '18%'], ['躯干、会阴', '前 13 + 后 13 + 会阴 1', '27%'], ['双下肢、臀', '双臀 5 + 双大腿 21 + 双小腿 13 + 双足 7（女：臀 6、足 6）', '46%']], boldCell: function (r, c) { return c === 2; }, color: function (r, c) { return c === 2 ? C.amber : null; } });
+    q.show(gr.g, 200);
+    var r = X.stack(g, q, { x: 434, y: 330, w: 506, h: 196, t0: 5200, step: 1400, cards: [['口诀', ['三三三，五六七，**十三十三会阴一**，五（臀）七（足）十三（小腿）二十一（大腿）'], C.amber], ['2026.01 真题', ['后背 13 + 双臀 5 + 双大腿后面 10.5 + 双小腿后面 6.5 = **35%**', '四肢只伤一面，按该部位的**一半**算'], C.red]] });
+    if (Sh.mode !== 'shot') { Sh.addCtrlLabel('点人形的部位来累加：'); ['男', '女'].forEach(function (s, i) { Sh.addControl(s).addEventListener('click', function () { P.user = true; P.setSex(i ? 'f' : 'm'); }); }); Sh.addControl('清空').addEventListener('click', function () { P.user = true; P.set([]); cap.textContent = '点选部位'; }); }
+    q.tick = function (t) { if (P.user) { if (cap.textContent.indexOf('×9') > 0 || cap.textContent.indexOf('真题') > 0) cap.textContent = '你选的面积'; return; } var k = Math.min(4, Math.floor(t / 1700)); if (k === last) return; last = k; P.set(DEMO[k]); cap.textContent = NM[k]; gr.hlRow(k < 4 ? k : -1); };
+  }
+  function figChild(F, q) {
+    // 大人与小孩头身比例
+    K.person(F, 128, 60, .98, {}); var G = S('g', null, F), P = K.person(G, 296, 178, .62, {}); S('circle', { cx: 296, cy: 192, r: 28, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.3 }, G); S('path', { d: 'M268,190 C266,164 284,160 296,160 C308,160 326,164 324,190 C316,176 276,176 268,190 Z', fill: '#5b4638' }, G); S('circle', { cx: 286, cy: 194, r: 2, fill: '#3b2c22' }, G); S('circle', { cx: 306, cy: 194, r: 2, fill: '#3b2c22' }, G);
+    K.text(F, 128, 420, '成人', { size: 15, bold: true, anchor: 'middle' }); K.text(F, 296, 420, '小儿：头大腿短', { size: 15, bold: true, anchor: 'middle' });
+    q.show(X.tag(F, 318, 178, 336, 128, '9 +（12 − 年龄）', { color: C.red, size: 14, anchor: 'end' }), 1200); q.show(X.tag(F, 310, 340, 392, 446, '46 −（12 − 年龄）', { color: C.blue, size: 14, anchor: 'end' }), 2400);
+  }
+
+  /* ---------- 三度四分法 ---------- */
+  function drawDepth(g, q) {
+    var D = [['Ⅰ度', C.amber, 12, '红斑，烧灼感'], ['浅Ⅱ度', C.orange, 34, '大水疱，剧痛，基底红润'], ['深Ⅱ度', C.red, 62, '小水疱，痛觉迟钝，红白相间'], ['Ⅲ度', C.purple, 118, '焦痂如皮革，无痛，栓塞血管网']], y0 = 128;
+    D.forEach(function (d, i) {
+      var x = 20 + i * 233, G = S('g', null, g); A.skin(G, x, y0, 218, { h: 170, hairs: [.2, .8] }); K.text(G, x + 109, 80, d[0], { size: 20, bold: true, anchor: 'middle', color: d[1] });
+      var L = S('g', null, G), dep = S('rect', { x: x, y: y0, width: 218, height: 0, fill: i === 3 ? '#2a1712' : RED, 'fill-opacity': i === 3 ? .78 : .5 }, L);
+      if (i === 1) S('path', { d: 'M' + (x + 34) + ',' + (y0 + 14) + ' C' + (x + 40) + ',' + (y0 - 38) + ' ' + (x + 178) + ',' + (y0 - 38) + ' ' + (x + 184) + ',' + (y0 + 14) + ' Z', fill: '#f0d98a', 'fill-opacity': .85, stroke: '#c9a13b', 'stroke-width': 1.6 }, L);
+      if (i === 2) [[50, 13], [106, 15], [160, 12]].forEach(function (b) { S('path', { d: 'M' + (x + b[0] - b[1]) + ',' + (y0 + 12) + ' C' + (x + b[0] - b[1]) + ',' + (y0 - 12) + ' ' + (x + b[0] + b[1]) + ',' + (y0 - 12) + ' ' + (x + b[0] + b[1]) + ',' + (y0 + 12) + ' Z', fill: '#f0d98a', 'fill-opacity': .85, stroke: '#c9a13b' }, L); });
+      if (i === 3) S('path', { d: 'M' + (x + 40) + ',' + (y0 + 90) + ' C' + (x + 80) + ',' + (y0 + 60) + ' ' + (x + 120) + ',' + (y0 + 64) + ' ' + (x + 180) + ',' + (y0 + 30) + ' M' + (x + 90) + ',' + (y0 + 66) + ' L' + (x + 82) + ',' + (y0 + 26) + ' M' + (x + 128) + ',' + (y0 + 60) + ' L' + (x + 150) + ',' + (y0 + 88), fill: 'none', stroke: '#c0303a', 'stroke-width': 3.4 }, L);
+      K.text(G, x + 109, y0 + 194, d[3], { size: 13.5, bold: true, anchor: 'middle' }); q.show(G, 100); L.setAttribute('opacity', 0); q.show(L, 700 + i * 1500); D[i].dep = dep;
+    });
+    var gr = K.grid(g, { x: 20, y: 336, cols: [84, 209, 209, 209, 209], rh: 38, hh: 28, size: 13.5, head: ['', 'Ⅰ度', '浅Ⅱ度', '深Ⅱ度', 'Ⅲ度'], hcolor: function (i) { return [null, C.amber, C.orange, C.red, C.purple][i]; }, rows: [['伤到', '表皮浅层，生发层健在', '生发层、真皮乳头层', '真皮网状层', '皮肤全层，可达肌肉骨骼'], ['愈合', '3 天左右脱屑', '10 天至 2 周', '3–4 周', '小于 3 cm 才能自愈，多需植皮'], ['瘢痕', '无', '无，可有色素改变', '明显瘢痕', '瘢痕挛缩'], ['面积', '不计入', '计入', '计入', '计入']], boldCell: function (r, c) { return r === 1 || r === 3 && c === 1; }, color: function (r, c) { return r === 3 && c === 1 ? C.acc : null; } });
+    q.show(gr.g, 1200); [0, 1, 2, 3].forEach(function (i) { q.at(900 + i * 1500, function () { gr.hlCol(i + 1); }); }); q.at(7200, function () { gr.hlCol(-1); });
+    q.tick = function (t) { D.forEach(function (d, i) { d.dep.setAttribute('height', (d[2] * pr(t, 700 + i * 1500, 1700 + i * 1500)).toFixed(1)); }); };
+  }
+
+  /* ---------- 补液计算器 ---------- */
+  function drawFluid(g, q) {
+    var st = { kg: 60, area: 40, user: false }, L = {}; S('rect', { x: 20, y: 52, width: 520, height: 474, rx: 14, class: 'pc' }, g);
+    L.in = K.text(g, 40, 84, '', { size: 17, bold: true }); L.f1 = K.text(g, 40, 112, '', { size: 14.5 });
+    var X0 = 80, W = 430, Y0 = 330, H = 170; S('line', { x1: X0, x2: X0 + W, y1: Y0, y2: Y0, stroke: 'var(--mut)', 'stroke-width': 1.4 }, g); [0, 8, 24].forEach(function (h) { var xx = X0 + W * h / 24; S('line', { x1: xx, x2: xx, y1: Y0, y2: Y0 + 6, stroke: 'var(--mut)' }, g); T(g, xx, Y0 + 22, h === 0 ? '受伤时' : h + ' h', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' }); });
+    var a = S('rect', { fill: K.mix(C.red, 55), stroke: C.red }, g), b = S('rect', { fill: K.mix(C.orange, 50), stroke: C.orange }, g), w = S('rect', { fill: K.mix(C.blue, 45), stroke: C.blue }, g); L.a = K.text(g, X0 + W / 6, 0, '', { size: 15, bold: true, anchor: 'middle' }); L.b = K.text(g, X0 + W * 2 / 3, 0, '', { size: 15, bold: true, anchor: 'middle' }); L.w = K.text(g, X0 + W / 2, 0, '', { size: 13, anchor: 'middle' });
+    K.text(g, X0 - 10, 176, '速度', { size: 12.5, anchor: 'end', cls: 't-mut' });
+    var R = [['第 1 个 24 h 总量', C.acc], ['其中前 8 h 补失液量', C.red], ['晶体 : 胶体', C.purple], ['第 2 个 24 h', C.blue]].map(function (r, i) { var y = 372 + i * 38; K.text(g, 40, y + 20, r[0], { size: 14.5 }); return K.text(g, 520, y + 20, '', { size: 17, bold: true, anchor: 'end', color: r[1] }); });
+    function show() {
+      var loss = st.kg * st.area * 1.5, half = loss / 2, rate = half / 8, k = H / Math.max(rate * 1.18, 1), bh = Math.min(30, 2000 / 24 * k), h1 = rate * k * .78, h2 = half / 16 * k * .78;
+      L.in.textContent = '体重 ' + st.kg + ' kg，Ⅱ、Ⅲ度面积 ' + st.area + '%'; L.f1.textContent = '失液量 = ' + st.kg + ' × ' + st.area + ' × 1.5 = ' + Math.round(loss) + ' ml';
+      w.setAttribute('x', X0); w.setAttribute('width', W); w.setAttribute('y', Y0 - bh); w.setAttribute('height', bh); a.setAttribute('x', X0); a.setAttribute('width', W / 3); a.setAttribute('y', Y0 - bh - h1); a.setAttribute('height', h1); b.setAttribute('x', X0 + W / 3); b.setAttribute('width', W * 2 / 3); b.setAttribute('y', Y0 - bh - h2); b.setAttribute('height', h2);
+      L.w.setAttribute('y', Y0 - bh / 2 + 5); L.w.textContent = '基础水分 2000 ml，24 小时匀着输'; L.a.setAttribute('y', Y0 - bh - h1 / 2 + 5); L.a.textContent = '前 8 h：' + Math.round(half); L.b.setAttribute('y', Y0 - bh - h2 / 2 + 5); L.b.textContent = '后 16 h：' + Math.round(half);
+      R[0].textContent = Math.round(loss) + ' + 2000 = ' + Math.round(loss + 2000) + ' ml'; R[1].textContent = Math.round(half) + ' ml'; R[2].textContent = Math.round(loss * 2 / 3) + ' : ' + Math.round(loss / 3) + ' ml'; R[3].textContent = Math.round(half) + ' + 2000 = ' + Math.round(half + 2000) + ' ml';
+    }
+    show();
+    X.stack(g, q, { x: 554, y: 52, w: 386, h: 474, t0: 700, step: 1300, cards: [
+      ['成人公式（第三军医大学）', ['第 1 个 24 h：体重 × Ⅱ、Ⅲ度面积 × **1.5 ml**（平衡盐 1、胶体 0.5）+ 基础水分 **2000 ml**', '**前 8 h 补失液量的一半**，后 16 h 补另一半'], C.red],
+      ['第 2 个 24 h', ['平衡盐和胶体减半、匀着输，基础水分仍 2000 ml'], C.blue],
+      ['小儿', ['2 岁以下 ×**2**，2 岁以上 ×**1.75**；晶体、胶体 1 : 1', '基础量：第一个 10 kg 100 ml/kg，第二个 10 kg 50，之后 20'], C.purple],
+      ['看尿量调速度', ['成人 **0.5–1.0** ml/(kg·h)，小儿 **1.0–1.5** ml/(kg·h)', '每 1–2 小时评估，按 10%–20% 加减'], C.green]] });
+    if (Sh.mode !== 'shot') [['体重', 'kg', 30, 100, 1], ['面积', 'area', 5, 95, 1]].forEach(function (d) { Sh.addCtrlLabel(d[0]); var e = Sh.E('input', { type: 'range', min: d[2], max: d[3], step: d[4], value: st[d[1]], 'aria-label': d[0] }, Sh.ui.extra); e.addEventListener('input', function () { st.user = true; st[d[1]] = +e.value; show(); }); });
+    var last = -1, EX = [[60, 40], [60, 24], [70, 50], [50, 30]]; q.tick = function (t) { if (st.user) return; var k = Math.floor(t / 3000) % EX.length; if (k === last) return; last = k; st.kg = EX[k][0]; st.area = EX[k][1]; show(); };
+  }
+  function drawPhase(g, q) {
+    var ch = K.chart(g, { x: 60, y: 96, w: 860, h: 170, x0: 0, x1: 40, y0: 0, y1: 10, noY: true, xticks: [[0, '受伤'], [3, '2–3 h'], [7, '6–8 h'], [12, '48 h'], [17, '7 天'], [22, '14 天'], [31, '3–4 周']], bands: [{ from: 0, to: 12, color: C.red, label: '体液渗出与回吸收期' }, { from: 12, to: 24, color: C.amber, label: '急性感染期' }, { from: 24, to: 32, color: C.green, label: '创面修复期' }, { from: 32, to: 40, color: C.blue, label: '康复期' }], series: [{ pts: [[0, .4], [3, 6.2], [7, 9.2], [10, 5], [12, 2.6], [15, .8], [18, .3]], color: C.red, width: 3.6, fill: .15 }, { pts: [[8, .3], [14, 2.6], [17, 6.6], [20, 7.4], [22, 6.4], [27, 2.4], [33, .6]], color: C.amber, width: 3.6 }] });
+    q.show(K.legend(g, 70, 308, [[C.red, '体液渗出'], [C.amber, '感染风险']], { size: 13.5 }), 300);
+    X.row(g, q, { x: 20, y: 328, w: 920, h: 198, fill: true, t0: 1000, step: 1500, cards: [['渗出期', ['渗出 **2–3 小时最急剧，6–8 小时达高峰**，持续 24–48 小时', '主要矛盾：**低血容量性休克**，及时补液'], C.red], ['急性感染期', ['**7–14 天**是早期感染高发期', '感染是烧伤**最常见的并发症和主要死因**', '尽早切痂，封闭创面'], C.amber], ['修复期', ['浅Ⅱ、深Ⅱ度多能自愈', '**Ⅲ度和严重感染的深Ⅱ度**要植皮'], C.green], ['康复期', ['伤后早期就开始康复', '瘢痕、挛缩、心理'], C.blue]] });
+    q.tick = function (t) { ch.to(40 * pr(t, 300, 6500)); };
+  }
+  function drawFirst(g, q) {
+    var D = [['脱', '迅速脱离热源，脱掉或剪开热液浸湿的衣物', '👕', C.red], ['冲', '立即冷疗：流动冷水冲或泡 0.5–1 小时以上，到不剧痛', '🚿', C.blue], ['查', '看气道、大出血、气胸、中毒，再估面积深度', '🔍', C.purple], ['盖', '干净敷料或被单包好创面', '🩹', C.green], ['送', '建静脉通道补液；没条件口服含盐饮料；大面积送专科', '🚑', C.orange]];
+    D.forEach(function (d, i) { var x = 20 + i * 186, G = S('g', null, g); S('rect', { x: x, y: 60, width: 176, height: 206, rx: 14, fill: K.mix(d[3], 8), stroke: K.mix(d[3], 55), 'stroke-width': 1.5 }, G); K.icon(G, x + 128, 100, d[2], 34); K.text(G, x + 16, 112, d[0], { size: 34, bold: true, color: d[3] }); X.rich(G, x + 14, 152, d[1], { size: 14.5, width: 150, lh: 22 }); q.show(G, 300 + i * 1100); if (i) q.show(K.arrow(g, x - 11, 164, x + 1, 164, { color: C.mut, w: 3, hl: 8 }), 300 + i * 1100); });
+    X.row(g, q, { x: 20, y: 282, w: 920, h: 244, fill: true, t0: 6000, step: 1100, cards: [['不能做的事（常考错误选项）', ['涂**龙胆紫、红药水、酱油、牙膏**：掩盖创面深度，增加感染', '着火时**奔跑、呼喊**：助燃，加重吸入性损伤', '强行剥下粘住的衣物', '单纯大量喝白开水：可致水中毒'], C.red], ['冷疗的好处', ['阻止热力继续加深创面', '减轻疼痛，减少渗出和水肿', '越早越好，是伤后即刻**最重要的救护措施**'], C.blue], ['水疱怎么处理', ['完整水疱：抽液，**保留疱皮**', '已污染、破碎的疱皮清除', '常规注射破伤风抗毒素'], C.green]] });
+  }
+  function figInhal(F, q) {
+    var P = K.person(F, 130, 40, 1.12, {}), m = [P.mark('mouth', 'ring', { r: 12, color: C.red }), P.mark('neck', 'ring', { r: 9, color: C.red })], sm = [], i; for (i = 0; i < 10; i++) sm.push(S('circle', { r: 5 + i % 4 * 2, fill: '#7a8288', opacity: 0 }, F));
+    q.seq(m, 600, 400); var L = ['密闭空间火灾', '面颈部深度烧伤、鼻毛烧焦', '声音嘶哑、刺激性咳嗽', '咳炭末痰、呼吸困难']; L.forEach(function (s, k) { var y = 84 + k * 66, G = S('g', null, F); S('rect', { x: 226, y: y, width: 182, height: 52, rx: 10, fill: K.mix(C.red, 9), stroke: K.mix(C.red, 45) }, G); X.rich(G, 238, y + (X.lines(s, 160, 14).length > 1 ? 22 : 32), s, { size: 14, width: 160, lh: 20, bold: true }); q.show(G, 900 + k * 800); });
+    q.show(K.text(F, 210, 446, '尽早气管插管或切开', { size: 16.5, bold: true, anchor: 'middle', color: C.acc }), 4600);
+    q.tick = function (t) { sm.forEach(function (c, k) { var u = (t / 3400 + k / 10) % 1; c.setAttribute('cx', 130 + Math.sin(k * 2 + t / 600) * (10 + 26 * u) + (k % 2 ? 26 : -26) * u); c.setAttribute('cy', 94 - 66 * u); c.setAttribute('opacity', (.5 * Math.min(1, Math.min(u, 1 - u) * 6)).toFixed(2)); }); };
+  }
+  function drawWound(g, q) {
+    X.stack(g, q, { x: 20, y: 54, w: 452, h: 472, t0: 300, step: 1300, cards: [['治疗原则（答题六条）', ['迅速终止损伤，**保持呼吸道通畅**，冷疗', '及时抗应激、抗炎，**液体复苏**抗休克', '**尽快修复创面**', '防治创面和全身感染，合理用抗感染药', '维持内环境和脏器功能，加强营养', '重视形态、功能和心理康复'], C.red], ['焦痂切开减张', ['环形、缩窄性焦痂或痂下张力高：**及时切开减张**，防肢体坏死、呼吸受限'], C.orange]] });
+    X.stack(g, q, { x: 488, y: 54, w: 452, h: 472, t0: 2900, step: 1200, cards: [['创面怎么处理', ['浅度（Ⅰ、浅Ⅱ、深Ⅱ）：早期**包扎**', '会阴等不便包扎：半暴露或暴露', 'Ⅲ度：涂**碘酊后暴露**，等手术'], C.blue], ['什么时候切痂植皮', ['深度烧伤 10%–30%、血流动力学稳：尽早一次切（削）痂', '50%–80%：休克期或平稳度过后', '>80%：平稳度过休克期后尽早'], C.green], ['抗生素', ['小面积浅度**一般不全身用**；大面积深度早期也不建议预防性全身用', '大面积溶痂、围手术期、怀疑感染时用'], C.purple], ['消化道应激性溃疡', ['补足血容量，用抑酸药预防；黑便、不明贫血要想到'], C.amber]] });
+  }
+  function drawTriage(g, q) {
+    var D = [['红', '第一优先', '危重但能救活：气道阻塞、活动性大出血、休克、昏迷', '#e0434a'], ['黄', '第二优先', '重伤但暂时稳定：无意识障碍的头伤、无呼吸衰竭的胸伤、脊柱伤（颈椎除外）', '#e0b030'], ['绿', '第三优先', '能自己走：软组织挫伤、轻度烧伤', '#3fa66a'], ['黑', '第四优先', '死亡或濒死：呼吸心跳停止超过 12 分钟未施救', '#5b6670']];
+    D.forEach(function (d, i) { var x = 20 + i * 233, G = S('g', null, g); S('rect', { x: x, y: 56, width: 221, height: 148, rx: 12, fill: K.mix(d[3], 14), stroke: d[3], 'stroke-width': 2 }, G); S('rect', { x: x, y: 56, width: 50, height: 148, rx: 12, fill: d[3] }, G); var t = K.text(G, x + 25, 140, d[0], { size: 27, bold: true, anchor: 'middle' }); t.style.fill = '#fff'; K.text(G, x + 62, 84, d[1], { size: 15.5, bold: true }); X.rich(G, x + 62, 110, d[2], { size: 13, width: 152, lh: 19 }); q.show(G, 200 + i * 800); });
+    var E = [['A', '气道', '清除异物、抬下颌、插管；**保护颈椎**'], ['B', '呼吸', '张力性气胸**先穿刺减压**；开放性先封闭'], ['C', '循环', '止血；至少两条大口径静脉通路，先 1–2 L 晶体'], ['D', '神经', '意识（GCS）、瞳孔'], ['E', '暴露', '脱衣全面检查，注意保温']];
+    K.text(g, 20, 234, '初次评估 ABCDE：2–5 分钟内完成，边查边救', { size: 16, bold: true, color: C.acc });
+    E.forEach(function (e, i) { var y = 246 + i * 57, G = S('g', null, g), c = [C.red, C.orange, C.pink, C.purple, C.blue][i]; S('rect', { x: 20, y: y, width: 540, height: 50, rx: 10, fill: K.mix(c, 9), stroke: K.mix(c, 50) }, G); K.text(G, 40, y + 35, e[0], { size: 27, bold: true, color: c }); K.text(G, 78, y + 32, e[1], { size: 16, bold: true }); X.rich(G, 132, y + 32, e[2], { size: 14, width: 420 }); q.show(G, 3400 + i * 800); });
+    X.stack(g, q, { x: 574, y: 246, w: 366, h: 280, t0: 7000, step: 900, cards: [['二次评估', ['病史按 **AMPLE**：过敏、用药、既往史、上一餐、受伤经过', '查体按 **CRASHPLAN**'], C.green], ['别忽视安静的人', ['批量伤员中**异常安静**的，可能已窒息、休克或昏迷'], C.red], ['检查别耽误抢救', ['严重创伤先稳定生命体征，再做 CT'], C.amber]] });
+  }
+  function figDeb(F, q) {
+    var sk = A.skin(F, 20, 44, 380, { h: 190, hairs: [.1, .9] }); S('path', { d: 'M150,44 L172,96 L150,130 L188,170 L230,150 L244,110 L232,84 L262,44 Z', fill: 'var(--pan)', stroke: RED, 'stroke-width': 3 }, F); [[176, 84], [214, 112], [190, 142], [226, 72]].forEach(function (p) { S('path', { d: Sh.smooth([[p[0] - 6, p[1]], [p[0], p[1] - 5], [p[0] + 6, p[1] + 1], [p[0], p[1] + 5]], true), fill: '#5b4638' }, F); });
+    var cut = S('path', { d: 'M138,44 L158,98 L138,130 L186,184 L242,160 L258,112 L246,86 L274,44', fill: 'none', stroke: C.green, 'stroke-width': 3, 'stroke-dasharray': '8 5' }, F); q.show(cut, 900); q.show(K.text(F, 210, 262, '切除创缘皮肤 1–2 mm 和失活组织', { size: 15, bold: true, anchor: 'middle', color: C.green }), 1200);
+    var L = [['伤后 6–8 小时内清创', '一般可一期缝合、一期愈合', C.green], ['污染重、时间长', '延期缝合', C.amber], ['火器伤', '清创后不一期缝合，引流 3–5 天再延期缝合', C.red]]; L.forEach(function (l, i) { var y = 282 + i * 60, G = S('g', null, F); S('rect', { x: 20, y: y, width: 380, height: 52, rx: 10, fill: K.mix(l[2], 10), stroke: K.mix(l[2], 55) }, G); K.text(G, 34, y + 22, l[0], { size: 15.5, bold: true, color: l[2] }); K.text(G, 34, y + 42, l[1], { size: 13.5 }); q.show(G, 2400 + i * 1000); });
+  }
+
+  X.page({
+    title: '创伤与烧伤图解', sub: '第九、十章：可点选的九分法体表图、三度四分法、补液计算器、现场急救、检伤分类与清创',
+    items: [
+      { id: 'nine', name: '烧伤面积：九分法', short: '九分法', group: '烧伤判断', ref: '72–73', exam: ['2026.01 计算', '2025.01 单选'], tourMs: 12500, draw: drawNine, title: '中国九分法：点一下部位，面积自动加', cap: '头面颈 9，双上肢 18，躯干会阴 27，双下肢含臀 46',
+        grid: [['部位', '拆分', '合计'], [['头面颈', '发部 3、面部 3、颈部 3', '9'], ['双上肢', '双手 5、双前臂 6、双上臂 7', '18'], ['躯干', '前 13、后 13、会阴 1', '27'], ['双下肢', '双臀 5（女 6）、双大腿 21、双小腿 13、双足 7（女 6）', '46']]],
+        cards: [['口诀', ['三三三，五六七，**十三十三会阴一**，五七十三二十一'], C.amber], ['真题怎么算', ['2026.01：后背 13 + 双臀 5 + 双大腿后 10.5 + 双小腿后 6.5 = **35%**', '2025.01：成年女性双臀、大腿、小腿、双足 = 6 + 21 + 13 + 6 = **46%**'], C.red]], key: '四肢只伤一面按一半算；Ⅰ度不计入面积', warn: '2026.01 那道题题干疑似把“双臀”印成“双臂”，怎么算都对不上。遇到这种题 30 秒选最接近的，先往下做。' },
+      { id: 'child', name: '小儿面积与手掌法', short: '小儿与手掌法', group: '烧伤判断', ref: '72–73', fig: figChild, title: '小儿：头大腿短，要换算', cap: '头面颈 9+(12−年龄)，双下肢 46−(12−年龄)；一个掌面 1%', cards: [
+        ['小儿公式', ['头面颈 = [**9 +（12 − 年龄）**]%', '双下肢（含臀）= [**46 −（12 − 年龄）**]%', '例：4 岁，头面颈 17%，双下肢 38%'], C.red],
+        ['手掌法', ['本人**五指并拢，一个掌面 = 1%**，大人小孩都适用'], C.blue],
+        ['一整只手', ['掌面 + 掌背 + 指缝 = **2.5%**；两只手 5%'], C.amber]], key: '问“成人右手占多少”选 2.5%；问“一个手掌面”选 1%' },
+      { id: 'depth', name: '烧伤深度：三度四分法', short: '三度四分法', group: '烧伤判断', ref: '73–75', exam: ['历年高频简答'], tourMs: 11500, draw: drawDepth, title: '三度四分法：越深越不痛', cap: 'Ⅰ度红斑，浅Ⅱ大水疱剧痛，深Ⅱ小水疱迟钝，Ⅲ度焦痂无痛',
+        grid: [['', 'Ⅰ度', '浅Ⅱ度', '深Ⅱ度', 'Ⅲ度'], [['层次', '表皮浅层', '生发层、乳头层', '网状层', '全层'], ['表现', '红斑、烧灼感', '**大水疱、剧痛**、基底红润', '**小水疱、痛觉迟钝**、红白相间', '**焦痂、无痛**、树枝状栓塞血管'], ['愈合', '3 天左右', '10 天–2 周', '3–4 周', '需植皮'], ['瘢痕', '无', '无', '明显', '有']]], key: '浅Ⅱ靠生发层长，深Ⅱ靠残存的皮肤附件长，Ⅲ度全没了只能植皮', warn: '深度会随时间加深，伤后 72 小时左右要重新评估。', diff: '真题笔记写Ⅰ度 3–7 天愈合，第 10 版 p74 是“3 天左右脱屑愈合”。' },
+      { id: 'phase', name: '烧伤的四个临床期', short: '临床分期', group: '烧伤判断', ref: '75–76', tourMs: 11500, draw: drawPhase, title: '四个期：先防休克，再防感染', cap: '渗出 6–8 小时达高峰；7–14 天感染高发',
+        cards: [['体液渗出与回吸收期', ['伤后 **2–3 小时最急剧，6–8 小时达高峰**，持续 24–48 小时；易**低血容量性休克**'], C.red], ['急性感染期', ['**7–14 天**高发；感染是最常见并发症和最主要死因'], C.amber], ['创面修复期 / 康复期', ['Ⅲ度和感染的深Ⅱ度要植皮；早期就开始康复'], C.green]], key: '48 小时内死于休克，之后死于感染', warn: '早期烦躁不安，首先想到血容量不足，不是疼痛（2025.01 单选）。' },
+      { id: 'fluid', name: '烧伤补液计算', short: '补液计算器', group: '烧伤治疗', ref: '77–78', exam: ['2026.01 计算', '押题：病例'], tourMs: 13000, draw: drawFluid, title: '补液：体重 × 面积 × 1.5 + 2000，前 8 小时给一半', cap: '成人 1.5，小儿 2 岁以下 2.0、2 岁以上 1.75；看尿量调',
+        cards: [['成人', ['第 1 个 24 h：体重 × Ⅱ、Ⅲ度面积 × **1.5** + **2000 ml**；晶体 : 胶体 = 2 : 1', '前 8 h 补失液量一半，后 16 h 另一半', '第 2 个 24 h：失液量减半，基础水分不变'], C.red], ['小儿', ['2 岁以下 ×2，2 岁以上 ×1.75；晶体 : 胶体 = 1 : 1'], C.purple], ['监测', ['尿量：成人 0.5–1.0，小儿 1.0–1.5 ml/(kg·h)；神志、心率、血压、乳酸'], C.green]], key: '例：60 kg、40%：60×40×1.5 = 3600，加 2000 共 5600 ml，前 8 小时补失液量 1800 ml', warn: '“前 8 小时”从**受伤时**算，不是从入院算。面积只算Ⅱ、Ⅲ度。', diff: '背诵包写成人尿量 30–50 ml/h，第 10 版 p78 写 0.5–1.0 ml/(kg·h)，60 kg 就是 30–60 ml/h，两者基本一致。', more: '<p>网页上可以拖动体重和面积，看液体怎样分配。</p>' },
+      { id: 'first', name: '现场急救', short: '现场急救', group: '烧伤治疗', ref: '76–77', exam: ['2026.01 单选'], tourMs: 12500, draw: drawFirst, title: '现场急救：脱、冲、查、盖、送', cap: '脱去衣物加冷疗；不涂有色药物', cards: [['五步', ['脱离热源、脱衣 → **冷疗 0.5–1 小时以上** → 查危及生命的伤 → 包盖创面 → 补液转运'], C.blue], ['不能做', ['涂龙胆紫等有色药；奔跑呼喊；强行剥衣；大量喝白水'], C.red]], key: '5 岁男孩热油烫伤：脱去衣物 + 冷疗' },
+      { id: 'inhal', name: '吸入性、电与化学烧伤', short: '特殊烧伤', group: '烧伤治疗', ref: '75、82–83', fig: figInhal, title: '三种特殊情况：呛、电、药水', cap: '吸入性损伤保气道；电烧伤防肾衰；化学烧伤冲水 30 分钟', cards: [
+        ['吸入性损伤', ['密闭空间火灾：热空气、一氧化碳、毒烟', '**烧伤早期最主要的死因之一**', '必要时纤维支气管镜检查'], C.red],
+        ['电烧伤', ['有**入口**（重）和**出口**；体表小、里面深', '急救先**断电**，心跳停了立即按压', '大量肌红蛋白 → **急性肾衰竭**：多补液、碱化尿液、利尿', '焦痂和深筋膜切开减张；备止血带防迟发大出血'], C.amber],
+        ['化学烧伤', ['脱衣，大量**清水冲洗不少于 30 分钟**；眼睛优先', '能中和的中和，尽早切除坏死组织'], C.blue]], key: '电烧伤补液量要比按体表面积算的多' },
+      { id: 'wound', name: '治疗原则与创面处理', short: '治疗原则', group: '烧伤治疗', ref: '76–81', exam: ['历年高频简答'], tourMs: 12500, draw: drawWound, title: '烧伤治疗原则：六条', cap: '终止损伤、抗休克、修复创面、防感染、护脏器、重康复',
+        ans: ['迅速终止损伤，确保呼吸道通畅，冷疗', '及时抗应激、抗炎、液体复苏', '尽快修复创面：深度烧伤尽早切（削）痂植皮', '防治创面及全身感染，合理使用抗感染药物', '维持内环境稳定与脏器功能，加强营养与对症治疗', '重视形态、功能与心理的恢复'], cards: [['创面', ['浅度早期包扎；会阴半暴露；Ⅲ度涂碘酊暴露', '**环形焦痂切开减张**'], C.blue], ['抗生素', ['小面积浅度一般不全身用；大面积深度早期也不建议预防性全身用'], C.purple]], key: '创面是最重要的感染源，早切早盖' },
+      { id: 'triage', name: '检伤分类与 ABCDE', short: '创伤评估', group: '创伤', ref: '66–69', tourMs: 13000, draw: drawTriage, title: '批量伤员：先分颜色，再按 ABCDE', cap: '红黄绿黑四类；初次评估 2–5 分钟，边查边救',
+        cards: [['检伤分类', ['**红**：危重能救；**黄**：重但稳定；**绿**：能走；**黑**：死亡或濒死'], C.red], ['ABCDE', ['气道（护颈椎）、呼吸、循环、神经、暴露'], C.blue], ['止血带', ['用于四肢大出血、加压包扎无效；放在**靠近伤口的最近端**', '每 **1 小时**放松 **1–2 分钟**，一般不超过 **4 小时**，注明时间', '松开前先补足血容量'], C.amber]], key: '张力性气胸、气道梗阻、大出血这三样，先处理再检查' },
+      { id: 'deb', name: '伤口处理与清创', short: '清创', group: '创伤', ref: '69–71', fig: figDeb, title: '清创：越早越好，6–8 小时内能一期愈合', cap: '清洁伤口直接缝，污染伤口先清创，感染伤口先引流', cards: [
+        ['三种伤口', ['清洁：直接缝合', '污染：清创后直接或延期缝合', '感染：先**引流**'], C.blue],
+        ['清创步骤', ['盖住伤口，刷洗周围皮肤', '取出异物，生理盐水反复冲', '消毒铺巾，切除创缘 **1–2 mm**', '由浅入深切除失活组织、彻底止血', '四肢沿**纵轴**延长，过关节作 **S 形**'], C.green],
+        ['火器伤', ['挫伤区、震荡区交错，界限不清', '尽早清创，**不宜一期缝合**，引流 3–5 天后延期缝合'], C.red],
+        ['冲击伤', ['伤含气器官：肺、听器、胃肠道', '特点：**外轻内重**'], C.purple]], key: '骨折端或内脏外露，现场不要还纳，盖好再包扎' }
+    ],
+    tableName: '烧伤速查',
+    table: X.table(['项目', '数字'], [['成人补液', '体重 × 面积 × 1.5 + 2000 ml，前 8 h 一半'], ['小儿补液', '<2 岁 ×2，≥2 岁 ×1.75'], ['尿量', '成人 0.5–1.0，小儿 1.0–1.5 ml/(kg·h)'], ['渗出高峰', '6–8 小时'], ['感染高发', '7–14 天'], ['冷疗', '0.5–1 小时以上'], ['化学烧伤冲洗', '≥30 分钟'], ['清创', '6–8 小时内'], ['止血带', '每小时放 1–2 分钟，≤4 小时'], ['手掌法', '一个掌面 1%，整只手 2.5%'], ['小儿头面颈', '9 + (12 − 年龄)'], ['小儿双下肢', '46 − (12 − 年龄)']]),
+    quiz: [
+      { id: 'nine', q: '后背、双臀、双大腿后面、双小腿后面Ⅱ度烧伤，成年男性，面积为', o: ['30%', '33%', '35%', '41%'], a: 2, why: '13 + 5 + 10.5 + 6.5 = 35%。2026.01 实考。' },
+      { id: 'nine', q: '成年女性双下肢（含双臀、双足）全部烧伤，面积为', o: ['45%', '46%', '48%', '50%'], a: 1, why: '6 + 21 + 13 + 6 = 46%。男性 5 + 21 + 13 + 7 也是 46%。' },
+      { id: 'child', q: '成人右手占体表面积的', o: ['1%', '2.5%', '3%', '5%'], a: 1, why: '一整只手含掌、背、指缝 2.5%；一个掌面 1%。2025.01 原题。' },
+      { id: 'child', q: '6 岁儿童头面颈部面积为', o: ['9%', '12%', '15%', '18%'], a: 2, why: '9 +（12 − 6）= 15%。' },
+      { id: 'depth', q: '创面有小水疱，痛觉迟钝，基底红白相间，属于', o: ['Ⅰ度', '浅Ⅱ度', '深Ⅱ度', 'Ⅲ度'], a: 2, why: '深Ⅱ度伤至真皮网状层，痛觉迟钝，3–4 周愈合留瘢痕。' },
+      { id: 'depth', q: '计算烧伤补液时不计入面积的是', o: ['Ⅰ度', '浅Ⅱ度', '深Ⅱ度', 'Ⅲ度'], a: 0, why: 'Ⅰ度损伤轻，不计入烧伤总面积。' },
+      { id: 'phase', q: '严重烧伤后体液渗出达高峰的时间是伤后', o: ['1–2 小时', '6–8 小时', '24 小时', '48 小时'], a: 1, why: '2–3 小时最急剧，6–8 小时达高峰，持续 24–48 小时。' },
+      { id: 'phase', q: '严重烧伤病人早期烦躁不安，首先考虑', o: ['疼痛刺激', '血容量不足', '感染', '精神紧张'], a: 1, why: '2025.01 原题。烦躁是休克早期脑灌注不足的表现。' },
+      { id: 'fluid', q: '60 kg 成人，Ⅱ、Ⅲ度烧伤 40%，第 1 个 24 小时补液总量', o: ['3600 ml', '4600 ml', '5600 ml', '7600 ml'], a: 2, why: '60×40×1.5 + 2000 = 5600 ml。' },
+      { id: 'fluid', q: '上题前 8 小时应补失液量', o: ['1200 ml', '1800 ml', '2400 ml', '3600 ml'], a: 1, why: '失液量 3600 ml 的一半。' },
+      { id: 'fluid', q: '面颈部和双上肢Ⅱ度烫伤，成人，面积为', o: ['18%', '21%', '24%', '27%'], a: 2, why: '面 3 + 颈 3 + 双上肢 18 = 24%。2026.01 实考。' },
+      { id: 'first', q: '5 岁男孩被热油烫伤，送医前现场应', o: ['不动患儿，等救护车', '脱去衣物，涂龙胆紫', '脱去衣物，立即冷疗', '涂牙膏后包扎'], a: 2, why: '2026.01 实考。龙胆紫会掩盖创面深度。' },
+      { id: 'inhal', q: '电烧伤后尿呈酱油色，最需警惕', o: ['膀胱损伤', '急性肾衰竭', '尿路感染', '肝衰竭'], a: 1, why: '肌红蛋白、血红蛋白尿堵塞肾小管，要多补液、碱化尿液。' },
+      { id: 'inhal', q: '强酸溅到面部和眼睛，首先应', o: ['用碳酸氢钠中和', '大量清水冲洗，眼睛优先', '涂烫伤膏', '立即包扎'], a: 1, why: '冲洗不少于 30 分钟，角膜和五官优先。' },
+      { id: 'wound', q: '胸部环形Ⅲ度焦痂，呼吸受限，应立即', o: ['气管插管即可', '焦痂切开减张', '等 2 周后植皮', '加压包扎'], a: 1, why: '环形缩窄焦痂要及时切开减张。' },
+      { id: 'triage', q: '批量伤员中最应优先处理的是', o: ['大声呻吟的小腿骨折', '能行走的头皮挫伤', '面色发绀、呼吸困难的胸部伤', '呼吸心跳停止 20 分钟者'], a: 2, why: '危及生命但能救活者为红色第一优先。' },
+      { id: 'triage', q: '使用止血带，错误的是', o: ['放在靠近伤口的最近端', '每 1 小时放松 1–2 分钟', '使用时间一般不超过 4 小时', '直接松开，不必先补液'], a: 3, why: '松开前应先补充血容量，准备好止血用具。' },
+      { id: 'deb', q: '火器伤清创后应', o: ['一期缝合', '开放引流，3–5 天后延期缝合', '加压包扎即可', '立即植皮'], a: 1, why: '挫伤区与震荡区界限不清，早期难判断失活范围。' }
+    ]
+  });
+})();
+
+</script>
+</body>
+</html>
