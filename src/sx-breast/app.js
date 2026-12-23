@@ -48,7 +48,7 @@
   /* ---------- 急性乳腺炎 ---------- */
   function figMasti(F, q) {
     S('circle', { cx: 210, cy: 214, r: 146, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 2.6 }, F); for (var i = 0; i < 18; i++) { var a = i / 18 * 6.283; P(F, 'M210,214 L' + (210 + 120 * Math.cos(a)) + ',' + (214 + 120 * Math.sin(a)), 'none', 'var(--cb)', 1.6, { opacity: .45 }); } S('circle', { cx: 210, cy: 214, r: 34, fill: '#b06a5a' }, F); S('circle', { cx: 210, cy: 214, r: 12, fill: '#8a4438' }, F);
-    var AB = S('g', null, F); S('ellipse', { cx: 292, cy: 160, rx: 34, ry: 28, fill: '#e2574c', opacity: .5 }, AB); S('ellipse', { cx: 292, cy: 160, rx: 20, ry: 16, fill: '#efe7a8' }, AB);
+    var AB = S('g', null, F); S('ellipse', { cx: 292, cy: 160, rx: 34, ry: 28, fill: 'var(--lesion)', opacity: .5 }, AB); S('ellipse', { cx: 292, cy: 160, rx: 20, ry: 16, fill: '#efe7a8' }, AB);
     var L = [['M262,180 L330,134', C.green, '放射状切口', 322, 92, 292, 160], ['M181,238 A38,38 0 0 0 239,238', C.blue, '乳晕缘弧形切口', 24, 400, 206, 254], ['M96,316 A150,150 0 0 0 324,316', C.purple, '乳房下缘弧形切口', 396, 436, 300, 340]]; L.forEach(function (l, k) { var p = P(F, l[0], 'none', l[1], 6, { 'stroke-linecap': 'round' }), n = p.getTotalLength(); p.setAttribute('stroke-dasharray', n); L[k].p = p; L[k].n = n; q.show(X.tag(F, l[5], l[6], l[3], l[4], l[2], { color: l[1], size: 14.5, anchor: k === 2 ? 'end' : 'start' }), 1600 + k * 1500); });
     K.text(F, 210, 36, '顺着乳管切，不切断乳管', { size: 16, bold: true, anchor: 'middle' });
     q.tick = function (t) { L.forEach(function (l, k) { l.p.setAttribute('stroke-dashoffset', (l.n * (1 - pr(t, 1200 + k * 1500, 2200 + k * 1500))).toFixed(1)); }); AB.setAttribute('opacity', (.75 + .25 * Math.sin(t / 300)).toFixed(2)); };

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, X = window.Sx, A = window.Anat, C = K.C, cl = X.cl, pr = X.pr, both = A.both;
-  var RED = '#e2574c';
+  var RED = 'var(--lesion)';
 
   /* ---------- 九分法（可点选） ---------- */
   function drawNine(g, q) {
@@ -18,7 +18,7 @@
   }
   function figChild(F, q) {
     // 大人与小孩头身比例
-    K.person(F, 128, 60, .98, {}); var G = S('g', null, F), P = K.person(G, 296, 178, .62, {}); S('circle', { cx: 296, cy: 192, r: 28, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.3 }, G); S('path', { d: 'M268,190 C266,164 284,160 296,160 C308,160 326,164 324,190 C316,176 276,176 268,190 Z', fill: '#5b4638' }, G); S('circle', { cx: 286, cy: 194, r: 2, fill: '#3b2c22' }, G); S('circle', { cx: 306, cy: 194, r: 2, fill: '#3b2c22' }, G);
+    K.person(F, 128, 60, .98, {}); var G = S('g', null, F), P = K.person(G, 296, 178, .62, {}); S('circle', { cx: 296, cy: 192, r: 28, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.3 }, G); S('path', { d: 'M268,190 C266,164 284,160 296,160 C308,160 326,164 324,190 C316,176 276,176 268,190 Z', fill: 'url(#g-hair)' }, G); S('circle', { cx: 286, cy: 194, r: 2, fill: '#3b2c22' }, G); S('circle', { cx: 306, cy: 194, r: 2, fill: '#3b2c22' }, G);
     K.text(F, 128, 420, '成人', { size: 15, bold: true, anchor: 'middle' }); K.text(F, 296, 420, '小儿：头大腿短', { size: 15, bold: true, anchor: 'middle' });
     q.show(X.tag(F, 318, 178, 336, 128, '9 +（12 − 年龄）', { color: C.red, size: 14, anchor: 'end' }), 1200); q.show(X.tag(F, 310, 340, 392, 446, '46 −（12 − 年龄）', { color: C.blue, size: 14, anchor: 'end' }), 2400);
   }
@@ -85,7 +85,7 @@
     X.stack(g, q, { x: 488, y: 54, w: 452, h: 472, t0: 2900, step: 1200, cards: [['创面怎么处理', ['浅度（Ⅰ、浅Ⅱ、深Ⅱ）：早期**包扎**', '会阴等不便包扎：半暴露或暴露', 'Ⅲ度：涂**碘酊后暴露**，等手术'], C.blue], ['什么时候切痂植皮', ['深度烧伤 10%–30%、血流动力学稳：尽早一次切（削）痂', '50%–80%：休克期或平稳度过后', '>80%：平稳度过休克期后尽早'], C.green], ['抗生素', ['小面积浅度**一般不全身用**；大面积深度早期也不建议预防性全身用', '大面积溶痂、围手术期、怀疑感染时用'], C.purple], ['消化道应激性溃疡', ['补足血容量，用抑酸药预防；黑便、不明贫血要想到'], C.amber]] });
   }
   function drawTriage(g, q) {
-    var D = [['红', '第一优先', '危重但能救活：气道阻塞、活动性大出血、休克、昏迷', '#e0434a'], ['黄', '第二优先', '重伤但暂时稳定：无意识障碍的头伤、无呼吸衰竭的胸伤、脊柱伤（颈椎除外）', '#e0b030'], ['绿', '第三优先', '能自己走：软组织挫伤、轻度烧伤', '#3fa66a'], ['黑', '第四优先', '死亡或濒死：呼吸心跳停止超过 12 分钟未施救', '#5b6670']];
+    var D = [['红', '第一优先', '危重但能救活：气道阻塞、活动性大出血、休克、昏迷', 'var(--lesion)'], ['黄', '第二优先', '重伤但暂时稳定：无意识障碍的头伤、无呼吸衰竭的胸伤、脊柱伤（颈椎除外）', '#e0b030'], ['绿', '第三优先', '能自己走：软组织挫伤、轻度烧伤', '#3fa66a'], ['黑', '第四优先', '死亡或濒死：呼吸心跳停止超过 12 分钟未施救', '#5b6670']];
     D.forEach(function (d, i) { var x = 20 + i * 233, G = S('g', null, g); S('rect', { x: x, y: 56, width: 221, height: 148, rx: 12, fill: K.mix(d[3], 14), stroke: d[3], 'stroke-width': 2 }, G); S('rect', { x: x, y: 56, width: 50, height: 148, rx: 12, fill: d[3] }, G); var t = K.text(G, x + 25, 140, d[0], { size: 27, bold: true, anchor: 'middle' }); t.style.fill = '#fff'; K.text(G, x + 62, 84, d[1], { size: 15.5, bold: true }); X.rich(G, x + 62, 110, d[2], { size: 13, width: 152, lh: 19 }); q.show(G, 200 + i * 800); });
     var E = [['A', '气道', '清除异物、抬下颌、插管；**保护颈椎**'], ['B', '呼吸', '张力性气胸**先穿刺减压**；开放性先封闭'], ['C', '循环', '止血；至少两条大口径静脉通路，先 1–2 L 晶体'], ['D', '神经', '意识（GCS）、瞳孔'], ['E', '暴露', '脱衣全面检查，注意保温']];
     K.text(g, 20, 234, '初次评估 ABCDE：2–5 分钟内完成，边查边救', { size: 16, bold: true, color: C.acc });
@@ -93,7 +93,7 @@
     X.stack(g, q, { x: 574, y: 246, w: 366, h: 280, t0: 7000, step: 900, cards: [['二次评估', ['病史按 **AMPLE**：过敏、用药、既往史、上一餐、受伤经过', '查体按 **CRASHPLAN**'], C.green], ['别忽视安静的人', ['批量伤员中**异常安静**的，可能已窒息、休克或昏迷'], C.red], ['检查别耽误抢救', ['严重创伤先稳定生命体征，再做 CT'], C.amber]] });
   }
   function figDeb(F, q) {
-    var sk = A.skin(F, 20, 44, 380, { h: 190, hairs: [.1, .9] }); S('path', { d: 'M150,44 L172,96 L150,130 L188,170 L230,150 L244,110 L232,84 L262,44 Z', fill: 'var(--pan)', stroke: RED, 'stroke-width': 3 }, F); [[176, 84], [214, 112], [190, 142], [226, 72]].forEach(function (p) { S('path', { d: Sh.smooth([[p[0] - 6, p[1]], [p[0], p[1] - 5], [p[0] + 6, p[1] + 1], [p[0], p[1] + 5]], true), fill: '#5b4638' }, F); });
+    var sk = A.skin(F, 20, 44, 380, { h: 190, hairs: [.1, .9] }); S('path', { d: 'M150,44 L172,96 L150,130 L188,170 L230,150 L244,110 L232,84 L262,44 Z', fill: 'var(--pan)', stroke: RED, 'stroke-width': 3 }, F); [[176, 84], [214, 112], [190, 142], [226, 72]].forEach(function (p) { S('path', { d: Sh.smooth([[p[0] - 6, p[1]], [p[0], p[1] - 5], [p[0] + 6, p[1] + 1], [p[0], p[1] + 5]], true), fill: 'url(#g-hair)' }, F); });
     var cut = S('path', { d: 'M138,44 L158,98 L138,130 L186,184 L242,160 L258,112 L246,86 L274,44', fill: 'none', stroke: C.green, 'stroke-width': 3, 'stroke-dasharray': '8 5' }, F); q.show(cut, 900); q.show(K.text(F, 210, 262, '切除创缘皮肤 1–2 mm 和失活组织', { size: 15, bold: true, anchor: 'middle', color: C.green }), 1200);
     var L = [['伤后 6–8 小时内清创', '一般可一期缝合、一期愈合', C.green], ['污染重、时间长', '延期缝合', C.amber], ['火器伤', '清创后不一期缝合，引流 3–5 天再延期缝合', C.red]]; L.forEach(function (l, i) { var y = 282 + i * 60, G = S('g', null, F); S('rect', { x: 20, y: y, width: 380, height: 52, rx: 10, fill: K.mix(l[2], 10), stroke: K.mix(l[2], 55) }, G); K.text(G, 34, y + 22, l[0], { size: 15.5, bold: true, color: l[2] }); K.text(G, 34, y + 42, l[1], { size: 13.5 }); q.show(G, 2400 + i * 1000); });
   }

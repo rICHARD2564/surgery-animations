@@ -80,7 +80,7 @@
     // 胃与幽门梗阻
     var G = S('g', { transform: 'translate(20,26)' }, F); A.P(G, 'M92,0 C96,40 96,62 82,92 C58,146 88,220 168,226 C230,230 262,196 270,170 C258,160 240,164 224,166 C182,170 176,128 184,92 C190,62 150,44 124,52 C120,34 120,18 120,0 Z', 'color-mix(in srgb,var(--musc) 45%,var(--pan))', 'var(--musc-edge)', 3);
     A.P(G, 'M116,120 C104,150 112,196 168,204 C214,208 236,190 244,180 C216,184 176,188 164,150 C160,136 162,126 164,116 C150,110 130,108 116,120 Z', K.mix(C.amber, 38)); A.P(G, 'M262,158 l16,26 M280,156 l-20,28', 'none', C.red, 5); K.text(G, 300, 176, '幽门梗阻', { size: 14.5, bold: true, color: C.red });
-    var ions = ['H⁺', 'Cl⁻', 'K⁺', 'H⁺', 'Cl⁻', 'H⁺'].map(function (s, i) { var E = S('g', null, G), c = [C.red, C.green, C.amber][['H⁺', 'Cl⁻', 'K⁺'].indexOf(s)]; S('circle', { r: 13, fill: K.mix(c, 60), stroke: c }, E); T(E, 0, 5, s, { 'font-size': 12, 'text-anchor': 'middle', 'font-weight': 700 }); return E; });
+    var ions = ['H⁺', 'Cl⁻', 'K⁺', 'H⁺', 'Cl⁻', 'H⁺'].map(function (s, i) { var E = S('g', null, G), c = [C.red, C.green, C.amber][['H⁺', 'Cl⁻', 'K⁺'].indexOf(s)]; S('circle', { r: 13, fill: K.mix(c, 60), stroke: c }, E); T(E, 0, 5, s, { 'font-size': 12, 'text-anchor': 'middle', 'font-weight': 700, fill: '#10162e' }); return E; });
     K.text(G, 168, 22, '呕吐丢 H⁺、Cl⁻、K⁺', { size: 14.5, bold: true }); K.text(G, 168, 42, '没有 HCO₃⁻ 一起丢', { size: 13, cls: 't-mut' });
     var e = eq(F, 210, 352); q.show(e.g, 2600); var tx = K.text(F, 210, 446, 'HCO₃⁻ 相对增多，pH 升高', { size: 14.5, bold: true, anchor: 'middle', color: C.blue }); q.show(tx, 3600);
     q.tick = function (t) { ions.forEach(function (E, i) { var u = (t / 4200 + i / 6) % 1, x = u < .5 ? 160 - u * 2 * 54 : 106, y = u < .5 ? 160 - u * 2 * 60 : 100 - (u - .5) * 2 * 116; E.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')'); E.setAttribute('opacity', cl(Math.min(u, 1 - u) * 8, 0, 1)); }); e.set(-pr(t, 2800, 4600)); };
@@ -92,7 +92,7 @@
     P.forEach(function (p, i) {
       var x = 20 + i * 466, G = S('g', null, g); S('rect', { x: x, y: 54, width: 454, height: 330, rx: 14, class: 'pc' }, G);
       K.text(G, x + 227, 80, p[0], { size: 16.5, bold: true, anchor: 'middle', color: p[2] });
-      S('rect', { x: x + 14, y: 94, width: 116, height: 276, rx: 8, fill: K.mix(C.amber, i ? 30 : 16) }, G); S('rect', { x: x + 324, y: 94, width: 116, height: 276, rx: 8, fill: K.mix('#e0434a', 22) }, G); S('rect', { x: x + 138, y: 94, width: 178, height: 276, rx: 16, fill: 'color-mix(in srgb,var(--kid) 40%,var(--pan))', stroke: 'var(--kid-edge)', 'stroke-width': 2 }, G);
+      S('rect', { x: x + 14, y: 94, width: 116, height: 276, rx: 8, fill: K.mix(C.amber, i ? 30 : 16) }, G); S('rect', { x: x + 324, y: 94, width: 116, height: 276, rx: 8, fill: K.mix('var(--lesion)', 22) }, G); S('rect', { x: x + 138, y: 94, width: 178, height: 276, rx: 16, fill: 'color-mix(in srgb,var(--kid) 40%,var(--pan))', stroke: 'var(--kid-edge)', 'stroke-width': 2 }, G);
       K.text(G, x + 72, 114, '尿液', { size: 13.5, bold: true, anchor: 'middle' }); K.text(G, x + 227, 114, '远端肾小管细胞', { size: 13.5, bold: true, anchor: 'middle' }); K.text(G, x + 382, 114, '血液', { size: 13.5, bold: true, anchor: 'middle' });
       var ex = [['K⁺', C.amber, 150, i ? 1 : 3], ['H⁺', C.red, 226, i ? 4 : 1]];
       ex.forEach(function (e) {
@@ -103,7 +103,7 @@
       K.text(G, x + 72, 356, i ? '尿呈酸性' : '尿呈碱性', { size: 16, bold: true, anchor: 'middle', color: p[2] }); K.text(G, x + 227, 356, i ? '细胞里缺 K⁺' : '', { size: 14, bold: true, anchor: 'middle', color: C.red });
       q.show(G, i * 3000);
     });
-    function dot(G, s, c, x1, x2, y, off, r) { var E = S('g', null, G); S('circle', { r: r || 11, fill: K.mix(c, 65), stroke: c }, E); T(E, 0, 4, s, { 'font-size': s.length > 3 ? 9.5 : 10, 'text-anchor': 'middle', 'font-weight': 700 }); return { E: E, x1: x1, x2: x2, y: y, o: off }; }
+    function dot(G, s, c, x1, x2, y, off, r) { var E = S('g', null, G); S('circle', { r: r || 11, fill: K.mix(c, 65), stroke: c }, E); T(E, 0, 4, s, { 'font-size': s.length > 3 ? 9.5 : 10, 'text-anchor': 'middle', 'font-weight': 700, fill: '#10162e' }); return { E: E, x1: x1, x2: x2, y: y, o: off }; }
     X.row(g, q, { x: 20, y: 398, w: 920, h: 126, fill: true, max: 16.5, t0: 5400, step: 900, cards: [
       ['第一步', ['低钾：细胞内 K⁺ 外移，细胞外 **H⁺ 内移** → 血变碱'], C.amber],
       ['第二步', ['肾小管细胞内缺 K⁺ → **K⁺–Na⁺ 交换减少**，H⁺–Na⁺ 交换增加'], C.red],

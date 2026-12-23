@@ -208,7 +208,7 @@
     P(G, dm + ' L' + w + ',0 L0,0 Z', 'var(--skin)', 'var(--skin-edge)', 1);
     S('line', { x1: 0, y1: pa, x2: w, y2: pa, stroke: 'var(--skin-edge)', 'stroke-dasharray': '4 4', 'stroke-width': 1 }, G);
     var api = { g: G, y: { ep: ep, pa: pa, de: de, fa: fa, H: H }, w: w };
-    if (o.hair !== false) (o.hairs || [.22, .7]).forEach(function (u) { var hx = w * u; P(G, 'M' + (hx - 4) + ',0 C' + (hx - 5) + ',' + 40 * k + ' ' + (hx - 7) + ',' + 66 * k + ' ' + (hx - 6) + ',' + 80 * k + ' C' + (hx - 4) + ',' + 90 * k + ' ' + (hx + 4) + ',' + 90 * k + ' ' + (hx + 6) + ',' + 80 * k + ' C' + (hx + 7) + ',' + 66 * k + ' ' + (hx + 5) + ',' + 40 * k + ' ' + (hx + 4) + ',0 Z', 'color-mix(in srgb,var(--skin) 60%,var(--pan))', 'var(--skin-edge)', 1); P(G, 'M' + hx + ',' + 80 * k + ' C' + hx + ',' + 30 * k + ' ' + (hx + 2) + ',0 ' + (hx + 9) + ',' + (-24 * k), 'none', '#5b4638', 2.2); });
+    if (o.hair !== false) (o.hairs || [.22, .7]).forEach(function (u) { var hx = w * u; P(G, 'M' + (hx - 4) + ',0 C' + (hx - 5) + ',' + 40 * k + ' ' + (hx - 7) + ',' + 66 * k + ' ' + (hx - 6) + ',' + 80 * k + ' C' + (hx - 4) + ',' + 90 * k + ' ' + (hx + 4) + ',' + 90 * k + ' ' + (hx + 6) + ',' + 80 * k + ' C' + (hx + 7) + ',' + 66 * k + ' ' + (hx + 5) + ',' + 40 * k + ' ' + (hx + 4) + ',0 Z', 'color-mix(in srgb,var(--skin) 60%,var(--pan))', 'var(--skin-edge)', 1); P(G, 'M' + hx + ',' + 80 * k + ' C' + hx + ',' + 30 * k + ' ' + (hx + 2) + ',0 ' + (hx + 9) + ',' + (-24 * k), 'none', '#4a3238', 2.2); });
     S('rect', { x: 0, y: 0, width: w, height: H, fill: 'none', stroke: 'var(--line)', rx: 2 }, G);
     return api;
   };
@@ -239,7 +239,7 @@
   A.burnPick = function (g, o) {
     var F = A.body9(g, o.x1, o.y, o.s, 'f'), B = A.body9(g, o.x2, o.y, o.s, 'b'), on = {}, api = { sex: o.sex || 'm', on: on };
     function each(fn) { [F, B].forEach(function (b) { for (var k in b.z) fn(k, b.z[k], b); }); }
-    function upd() { var t = 0, l = []; each(function (k, z, b) { b.paint(k, on[k] ? '#e2574c' : 'var(--skin)'); if (on[k]) { t += A.pct(k, api.sex); l.push(z.name); } }); api.total = Math.round(t * 100) / 100; if (o.onChange) o.onChange(api.total, l); }
+    function upd() { var t = 0, l = []; each(function (k, z, b) { b.paint(k, on[k] ? 'var(--lesion)' : 'var(--skin)'); if (on[k]) { t += A.pct(k, api.sex); l.push(z.name); } }); api.total = Math.round(t * 100) / 100; if (o.onChange) o.onChange(api.total, l); }
     each(function (k, z) { z.el.style.cursor = 'pointer'; S('title', null, z.el).textContent = z.name; z.el.addEventListener('click', function () { api.user = true; on[k] = !on[k]; upd(); }); });
     api.set = function (ids) { for (var k in on) delete on[k]; ids.forEach(function (i) { on[i] = true; }); upd(); };
     api.setSex = function (s) { api.sex = s; upd(); };

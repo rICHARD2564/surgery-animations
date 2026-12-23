@@ -42,8 +42,9 @@
 
   /* ---------- 文字、卡片、方框 ---------- */
   K.title = function (g, s, sub) {
-    T(g, 24, 36, s, { 'font-size': 19, class: 't-b' });
-    if (sub) T(g, 936, 36, sub, { 'font-size': 12.5, 'text-anchor': 'end', class: 't-mut' });
+    S('rect', { x: 24, y: 20, width: 4.5, height: 20, rx: 2.2, fill: 'url(#g-brand)' }, g);
+    T(g, 37, 36.5, s, { 'font-size': 19, class: 't-b' });
+    if (sub) T(g, 936, 36, sub, { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
   };
   K.text = function (g, x, y, s, o) {
     o = o || {};
@@ -67,19 +68,27 @@
     if (o.color) [].forEach.call(G.childNodes, function (t) { t.style.fill = o.color; });
     return { g: G, y: ny };
   };
+  // 带圆点的一条：圆点单独画，折行后文字对齐（悬挂缩进）；会因此多出一行时退回普通排法
+  function bullet(G, x, y, str, o, c) {
+    var size = o.size, ind = 12, a = Sh.wrap('• ' + str, o.width / size).length, b = Sh.wrap(str, (o.width - ind) / size).length, hang = b <= a;
+    S('circle', { cx: x + 3.4, cy: y - size * .35, r: Math.max(2, size * .17), fill: c, 'fill-opacity': .9 }, G);
+    if (hang) return Sh.block(G, x + ind, y, str, { size: size, lh: o.lh, width: o.width - ind, attrs: o.attrs });
+    var tb = tw('• ');
+    return Sh.block(G, x, y, str, { size: size, lh: o.lh, width: o.width, first: o.width / size - tb, indent: tb * size, attrs: o.attrs });
+  }
+  K.bullet = bullet;
   // 圆角卡片：标题条 + 正文（字符串或数组，数组每项一行带圆点）
   K.card = function (g, x, y, w, h, title, body, o) {
     o = o || {};
     var c = o.color || 'var(--stt)', G = S('g', null, g);
-    var r = S('rect', { x: x, y: y, width: w, height: h || 40, rx: 12, fill: o.fill || mix(c, 7), stroke: mix(c, 55), 'stroke-width': 1.4 }, G);
+    var r = S('rect', { x: x, y: y, width: w, height: h || 40, rx: 14, fill: o.fill || mix(c, 7), stroke: mix(c, 55), 'stroke-width': 1.2 }, G);
     var size = o.size || 13.5, lh = o.lh || Math.round(size * 1.48), ts = o.tsize || 15, ty = y + Math.round(ts * 1.45) + 2;
     if (title) { var tt = T(G, x + 14, ty, title, { 'font-size': ts, 'font-weight': 700 }); tt.style.fill = c; ty += Math.round(size * 1.35) + 6; }
     else ty = y + Math.round(size * 1.5) + 4;
     var lines = [].concat(body || []);
     lines.forEach(function (ln, i) {
-      var bullet = lines.length > 1 && !o.nobullet;
-      var str = bullet ? '• ' + ln : ln;
-      ty = Sh.block(G, x + 14, ty, str, { size: size, lh: lh, width: w - 26, attrs: o.mut ? { class: 't-mut' } : {} }) + (i < lines.length - 1 ? (o.gap || 3) : 0);
+      var opt = { size: size, lh: lh, width: w - 26, attrs: o.mut ? { class: 't-mut' } : {} };
+      ty = (lines.length > 1 && !o.nobullet ? bullet(G, x + 14, ty, ln, opt, c) : Sh.block(G, x + 14, ty, ln, opt)) + (i < lines.length - 1 ? (o.gap || 3) : 0);
     });
     if (!h) r.setAttribute('height', Math.round(ty - lh + size * 0.55 + 14 - y));   // h=0：按内容自动定高
     return { g: G, rect: r, y: ty, bottom: !h ? y + Math.round(ty - lh + size * 0.55 + 14 - y) : y + h };
@@ -88,7 +97,7 @@
   K.box = function (g, x, y, w, h, s, o) {
     o = o || {};
     var c = o.color || 'var(--mut)', G = S('g', null, g);
-    var r = S('rect', { x: x, y: y, width: w, height: h, rx: o.r == null ? 10 : o.r, fill: o.fill || mix(c, o.solid ? 85 : 10), stroke: o.stroke || mix(c, 60), 'stroke-width': o.sw || 1.4 }, G);
+    var r = S('rect', { x: x, y: y, width: w, height: h, rx: o.r == null ? 12 : o.r, fill: o.fill || mix(c, o.solid ? 85 : 10), stroke: o.stroke || mix(c, 60), 'stroke-width': o.sw || 1.4 }, G);
     var size = o.size || 14, lines = String(s).split('\n'), wr = [];
     lines.forEach(function (ln) { wr = wr.concat(Sh.wrap(ln, (w - 12) / size)); });
     var lh = Math.round(size * 1.3), y0 = y + h / 2 - (wr.length - 1) * lh / 2 + size * 0.36;
@@ -132,22 +141,21 @@
   /* ---------- 箭头（箭头尖自绘，不依赖 marker） ---------- */
   K.arrow = function (g, x1, y1, x2, y2, o) {
     o = o || {};
-    var c = o.color || 'var(--mut)', w = o.w || 2.2, G = S('g', null, g), d, ex, ey;
+    var c = o.color || 'var(--mut)', w = o.w || 2.2, G = S('g', null, g), d, ex, ey, hl = o.hl || 9 + w, hw = o.hw || 4.5 + w * 0.8;
+    var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy) || 1, t = o.head === false ? 1 : Math.max(.35, 1 - hl * .7 / L), n = function (v) { return v.toFixed(1); };   // 线只画到箭头尾部，尖端不发钝
     if (o.bend) {
-      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy) || 1;
-      var cx = mx - dy / L * o.bend, cy = my + dx / L * o.bend;
-      d = 'M' + x1 + ',' + y1 + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + x2 + ',' + y2; ex = x2 - cx; ey = y2 - cy;
-    } else { d = 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2; ex = x2 - x1; ey = y2 - y1; }
+      var cx = (x1 + x2) / 2 - dy / L * o.bend, cy = (y1 + y2) / 2 + dx / L * o.bend, u = 1 - t;
+      d = 'M' + x1 + ',' + y1 + ' Q' + n(x1 + (cx - x1) * t) + ',' + n(y1 + (cy - y1) * t) + ' ' + n(u * u * x1 + 2 * u * t * cx + t * t * x2) + ',' + n(u * u * y1 + 2 * u * t * cy + t * t * y2); ex = x2 - cx; ey = y2 - cy;
+    } else { d = 'M' + x1 + ',' + y1 + ' L' + n(x1 + dx * t) + ',' + n(y1 + dy * t); ex = dx; ey = dy; }
     var p = S('path', { d: d, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, G);
     if (o.dash) p.setAttribute('stroke-dasharray', o.dash);
-    if (o.head !== false) {
-      var a = Math.atan2(ey, ex), hl = o.hl || 9 + w, hw = o.hw || 4.5 + w * 0.8;
-      var bx = x2 - Math.cos(a) * hl, by = y2 - Math.sin(a) * hl;
-      S('path', { d: 'M' + x2 + ',' + y2 + ' L' + (bx - Math.sin(a) * hw).toFixed(1) + ',' + (by + Math.cos(a) * hw).toFixed(1) + ' L' + (bx + Math.sin(a) * hw).toFixed(1) + ',' + (by - Math.cos(a) * hw).toFixed(1) + ' Z', fill: c }, G);
+    if (o.head !== false) {   // 带缺口的圆角箭头
+      var a = Math.atan2(ey, ex), ca = Math.cos(a), sa = Math.sin(a), bx = x2 - ca * hl, by = y2 - sa * hl, qx = x2 - ca * hl * .72, qy = y2 - sa * hl * .72;
+      S('path', { d: 'M' + x2 + ',' + y2 + ' L' + n(bx - sa * hw) + ',' + n(by + ca * hw) + ' L' + n(qx) + ',' + n(qy) + ' L' + n(bx + sa * hw) + ',' + n(by - ca * hw) + ' Z', fill: c, stroke: c, 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, G);
     }
     if (o.label) {
       var lx = (x1 + x2) / 2 + (o.lx || 0), ly = (y1 + y2) / 2 + (o.ly || -6);
-      var t = T(G, lx, ly, o.label, { 'font-size': o.lsize || 12, 'text-anchor': 'middle', class: 'halo' }); t.style.fill = o.lcolor || c;
+      var lt = T(G, lx, ly, o.label, { 'font-size': o.lsize || 12, 'text-anchor': 'middle', class: 'halo' }); lt.style.fill = o.lcolor || c;
     }
     G.path = p;
     return G;
@@ -187,8 +195,8 @@
       BG.r = r; BG.t = bt; BG.from = b.from; BG.to = b.to; BG.color = c;
       return BG;
     });
-    S('line', { x1: x, y1: y + h, x2: x + w, y2: y + h, stroke: 'var(--mut)', 'stroke-width': 1.2 }, G);
-    if (!o.noY) S('line', { x1: x, y1: y, x2: x, y2: y + h, stroke: 'var(--mut)', 'stroke-width': 1.2 }, G);
+    S('line', { x1: x, y1: y + h, x2: x + w, y2: y + h, stroke: 'var(--mut)', 'stroke-width': 1.2, 'stroke-opacity': .6 }, G);
+    if (!o.noY) S('line', { x1: x, y1: y, x2: x, y2: y + h, stroke: 'var(--mut)', 'stroke-width': 1.2, 'stroke-opacity': .6 }, G);
     (o.xticks || []).forEach(function (tk) { var xx = X(tk[0]); S('line', { x1: xx, y1: y + h, x2: xx, y2: y + h + 4, stroke: 'var(--mut)' }, G); T(G, xx, y + h + 17, tk[1], { 'font-size': o.tsize || 11.5, 'text-anchor': 'middle', class: 't-mut' }); });
     (o.yticks || []).forEach(function (tk) { var yy = Y(tk[0]); S('line', { x1: x - 4, y1: yy, x2: x, y2: yy, stroke: 'var(--mut)' }, G); if (o.grid) S('line', { x1: x, y1: yy, x2: x + w, y2: yy, stroke: 'var(--line)', 'stroke-dasharray': '3 4' }, G); T(G, x - 7, yy + 4, tk[1], { 'font-size': o.tsize || 11.5, 'text-anchor': 'end', class: 't-mut' }); });
     if (o.xlabel) T(G, x + w, y + h + 33, o.xlabel, { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
@@ -201,9 +209,9 @@
       if (s.step) { d = 'M' + pts[0][0] + ',' + pts[0][1]; for (var i = 1; i < pts.length; i++) d += ' L' + pts[i][0] + ',' + pts[i - 1][1] + ' L' + pts[i][0] + ',' + pts[i][1]; }
       else if (s.lin) d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L');
       else d = mono(pts);
-      var p = S('path', { d: d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, SG);
+      var p = S('path', { d: d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 var(--glow) color-mix(in srgb,' + s.color + ' 62%,transparent))' }, SG);
       if (s.dash) p.setAttribute('stroke-dasharray', s.dash);
-      if (s.fill) { var f = S('path', { d: d + ' L' + pts[pts.length - 1][0] + ',' + (y + h) + ' L' + pts[0][0] + ',' + (y + h) + ' Z', fill: s.color, 'fill-opacity': s.fill, stroke: 'none' }, SG); SG.insertBefore(f, p); }
+      if (s.fill) { var gid = 'kf' + (++uid), lg = S('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, G); S('stop', { offset: 0, style: 'stop-color:' + s.color + ';stop-opacity:' + Math.min(.6, s.fill * 2.4) }, lg); S('stop', { offset: 1, style: 'stop-color:' + s.color + ';stop-opacity:' + s.fill * .25 }, lg); var f = S('path', { d: d + ' L' + pts[pts.length - 1][0] + ',' + (y + h) + ' L' + pts[0][0] + ',' + (y + h) + ' Z', fill: 'url(#' + gid + ')', stroke: 'none' }, SG); SG.insertBefore(f, p); }
       if (s.label) { var lp = s.lpos || pts[pts.length - 1]; var lt = T(SG, (s.lpos ? X(s.lpos[0]) : lp[0] + 6), (s.lpos ? Y(s.lpos[1]) : lp[1] + 4), s.label, { 'font-size': s.lsize || 12.5, 'font-weight': 700, class: 'halo', 'text-anchor': s.lanchor || 'start' }); lt.style.fill = s.color; }
       return p;
     });
@@ -242,15 +250,15 @@
   /* ---------- 对照表（SVG） ---------- */
   // o: {x, y, cols:[宽...], rh 行高, hh 表头高, head:[...], rows:[[...]], size, color(ri,ci,text)→颜色或 null}
   K.grid = function (g, o) {
-    var G = S('g', null, g), x0 = o.x, y0 = o.y, rh = o.rh || 30, hh = o.hh || rh, size = o.size || 13, colG = [], rowG = [], cx = [], acc = x0;
+    var G = S('g', { class: 'kgrid' }, g), x0 = o.x, y0 = o.y, rh = o.rh || 30, hh = o.hh || rh, size = o.size || 13, colG = [], rowG = [], cx = [], acc = x0;
     o.cols.forEach(function (w) { cx.push(acc); acc += w; });
-    var W = acc - x0, H = hh + rh * o.rows.length;
-    S('rect', { x: x0, y: y0, width: W, height: H, rx: 10, fill: 'var(--pan)', stroke: 'var(--line)' }, G);
-    S('rect', { x: x0, y: y0, width: W, height: hh, rx: 10, fill: 'var(--pan2)' }, G);
-    S('rect', { x: x0, y: y0 + hh - 10, width: W, height: 10, fill: 'var(--pan2)' }, G);
+    var W = acc - x0, H = hh + rh * o.rows.length, R = Math.min(13, hh / 2);
+    S('rect', { x: x0, y: y0, width: W, height: H, rx: R, fill: 'var(--pan)', stroke: 'var(--line)' }, G);
+    S('path', { d: 'M' + x0 + ',' + (y0 + hh) + ' V' + (y0 + R) + ' Q' + x0 + ',' + y0 + ' ' + (x0 + R) + ',' + y0 + ' H' + (x0 + W - R) + ' Q' + (x0 + W) + ',' + y0 + ' ' + (x0 + W) + ',' + (y0 + R) + ' V' + (y0 + hh) + ' Z', class: 'gh' }, G);
+    o.rows.forEach(function (r, ri) { if (ri % 2) S('rect', { x: x0 + 1, y: y0 + hh + ri * rh, width: W - 2, height: ri === o.rows.length - 1 ? rh - R : rh, class: 'gz' }, G); });
     o.cols.forEach(function (w, ci) { colG.push(S('g', null, G)); });
-    var hl = S('rect', { x: x0, y: y0, width: 0, height: H, rx: 8, fill: 'var(--acc)', 'fill-opacity': 0.08, stroke: 'var(--acc)', 'stroke-width': 1.5, opacity: 0 }, G);
-    var rhl = S('rect', { x: x0, y: y0, width: W, height: rh, fill: 'var(--acc)', 'fill-opacity': 0.08, opacity: 0 }, G);
+    var hl = S('rect', { x: x0, y: y0, width: 0, height: H, rx: 10, fill: 'var(--acc)', 'fill-opacity': 0.09, stroke: 'var(--acc)', 'stroke-width': 1.7, opacity: 0, class: 'glide' }, G);
+    var rhl = S('rect', { x: x0, y: y0, width: W, height: rh, fill: 'var(--acc)', 'fill-opacity': 0.12, opacity: 0, class: 'glide' }, G);
     function cell(parent, ci, yy, h, txt, bold, color, hsz) {
       var w = o.cols[ci], sz = hsz || size, lines = Sh.wrap(String(txt), (w - 12) / sz);
       if (lines.length * sz * 1.25 > h - 4 && sz > 10.5) { sz = Math.max(10.5, sz - 1.5); lines = Sh.wrap(String(txt), (w - 10) / sz); }
@@ -261,7 +269,7 @@
     o.head.forEach(function (h, ci) { cell(colG[ci], ci, y0, hh, h, true, o.hcolor ? o.hcolor(ci) : null, o.hsize); });
     o.rows.forEach(function (r, ri) {
       var yy = y0 + hh + ri * rh, RG = S('g', null, G);
-      S('line', { x1: x0, y1: yy, x2: x0 + W, y2: yy, stroke: 'var(--line)' }, RG);
+      if (ri) S('line', { x1: x0 + 8, y1: yy, x2: x0 + W - 8, y2: yy, stroke: 'var(--line)', 'stroke-opacity': .7 }, RG);
       r.forEach(function (txt, ci) { var col = o.color ? o.color(ri, ci, txt) : null; cell(ci === 0 ? RG : colG[ci], ci, yy, rh, txt, ci === 0 || (o.boldCell && o.boldCell(ri, ci, txt)), col); });
       rowG.push(RG);
     });
@@ -280,33 +288,48 @@
     armR: [-57, 140], armL: [57, 140], handR: [-64, 211], handL: [64, 211], footR: [-27, 333], footL: [27, 333], back: [0, 175]
   };
   function rnd(seed) { var s = seed || 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  // 正面人形的右半轮廓（画面右侧，x>0），从颈到会阴；左半由镜像得到
+  var HALF = [
+    [8.5, 52], [8.5, 62, 9, 67, 13, 70], [20, 74, 31, 74, 39, 77], [48, 80, 52.5, 88, 54.5, 97], [59, 113, 64.5, 131, 67.5, 148], [70, 166, 71, 182, 71.5, 198],
+    [74.5, 204, 74.5, 213, 71, 221], [69, 226, 63, 227, 60.5, 222], [57.5, 215, 58, 206, 58.5, 199], [57.5, 184, 55, 168, 51.5, 152], [48, 136, 43.5, 121, 39.5, 108],
+    [40, 124, 38, 140, 35.5, 155], [33.5, 168, 33, 176, 34.5, 186], [36.5, 197, 40.5, 206, 41, 218], [41.5, 240, 37.5, 262, 35, 280], [35.5, 296, 34, 312, 31.5, 323],
+    [33.5, 329, 38, 333, 38, 337.5], [38, 341, 33, 342, 27, 342], [21, 342, 18, 340, 18.5, 335], [19.5, 331, 20, 328, 20, 324], [18, 308, 15, 294, 15.5, 280], [13, 262, 7, 242, 2.5, 224]
+  ];
+  function silhouette(half) {
+    var d = 'M' + half[0].join(','), i, p = half[0].slice(0, 2), back = [];
+    for (i = 1; i < half.length; i++) { var c = half[i]; d += ' C' + c[0] + ',' + c[1] + ' ' + c[2] + ',' + c[3] + ' ' + c[4] + ',' + c[5]; back.push([p, c]); p = [c[4], c[5]]; }
+    d += ' L' + -p[0] + ',' + p[1];
+    for (i = back.length - 1; i >= 0; i--) { var a = back[i][0], q = back[i][1]; d += ' C' + -q[2] + ',' + q[3] + ' ' + -q[0] + ',' + q[1] + ' ' + -a[0] + ',' + a[1]; }
+    return d + ' Z';
+  }
+  var BODY = silhouette(HALF), FACE = 'M0,7.5 C15.5,7.5 24.5,17 24.5,31.5 C24.5,41 21,50 14,56 C9.5,60 5,61.5 0,61.5 C-5,61.5 -9.5,60 -14,56 C-21,50 -24.5,41 -24.5,31.5 C-24.5,17 -15.5,7.5 0,7.5 Z';
+  var SHORTS = 'M-36,196 C-20,200 20,200 36,196 C39.5,204 41,211 41,220 L39,246 C31,250 17,250 9,246 L1.5,226 L-1.5,226 L-9,246 C-17,250 -31,250 -39,246 L-41,220 C-41,211 -39.5,204 -36,196 Z';
+  var SHIRT = 'M-14,70.5 C-6,79 6,79 14,70.5 C24,73.5 33,74 40,77.5 C49,81 53,89 55,98 L58.5,111 C52.5,116 46.5,118 41.5,117 L39.7,108 C40.5,130 36.5,150 35.3,160 C34,172 35,184 37.5,198 C20,204 -20,204 -37.5,198 C-35,184 -34,172 -35.3,160 C-36.5,150 -40.5,130 -39.7,108 L-41.5,117 C-46.5,118 -52.5,116 -58.5,111 L-55,98 C-53,89 -49,81 -40,77.5 C-33,74 -24,73.5 -14,70.5 Z';
   K.person = function (g, cx, top, sc, o) {
     o = o || {};
     var G = S('g', { transform: 'translate(' + cx + ',' + top + ') scale(' + sc + ')' }, g);
-    var skin = o.skin || 'var(--skin)', edge = 'var(--skin-edge)';
-    function limb(d, w) { S('path', { d: d, fill: 'none', stroke: edge, 'stroke-width': w + 2.6, 'stroke-linecap': 'round' }, G); S('path', { d: d, fill: 'none', stroke: skin, 'stroke-width': w, 'stroke-linecap': 'round' }, G); }
-    var LEG = ['M-20,218 C-22,258 -24,292 -25,328', 'M20,218 C22,258 24,292 25,328'];
-    var ARM = ['M-43,82 C-55,110 -60,142 -62,170 C-63,186 -64,198 -64,206', 'M43,82 C55,110 60,142 62,170 C63,186 64,198 64,206'];
-    LEG.forEach(function (d) { limb(d, 21); });
-    S('ellipse', { cx: -28, cy: 333, rx: 11, ry: 6, fill: skin, stroke: edge, 'stroke-width': 1.2 }, G);
-    S('ellipse', { cx: 28, cy: 333, rx: 11, ry: 6, fill: skin, stroke: edge, 'stroke-width': 1.2 }, G);
-    ARM.forEach(function (d) { limb(d, 15); });
-    S('circle', { cx: -64, cy: 212, r: 8, fill: skin, stroke: edge, 'stroke-width': 1.2 }, G);
-    S('circle', { cx: 64, cy: 212, r: 8, fill: skin, stroke: edge, 'stroke-width': 1.2 }, G);
-    var TORSO = 'M-46,82 C-46,75 -40,72 -30,72 L30,72 C40,72 46,75 46,82 L42,110 C38,140 34,168 33,190 C36,200 40,208 40,218 L0,228 L-40,218 C-40,208 -36,200 -33,190 C-34,168 -38,140 -42,110 Z';
-    S('path', { d: TORSO, fill: o.shirt || skin, stroke: edge, 'stroke-width': 1.3 }, G);
-    S('path', { d: 'M-40,214 L0,226 L40,214 L40,222 C30,228 12,232 0,232 C-12,232 -30,228 -40,222 Z', fill: o.shorts || '#5d7fa8', opacity: o.shorts === 'none' ? 0 : 0.85 }, G);
-    S('rect', { x: -8, y: 56, width: 16, height: 18, fill: skin, stroke: edge, 'stroke-width': 1.1 }, G);
-    S('circle', { cx: 0, cy: 34, r: 26, fill: skin, stroke: edge, 'stroke-width': 1.3 }, G);
-    S('path', { d: 'M-26,32 C-27,12 -14,6 0,6 C14,6 27,12 26,32 C22,22 14,17 0,17 C-14,17 -22,22 -26,32 Z', fill: '#5b4638' }, G);
-    var eyes = [-10, 10].map(function (ex) { return S('ellipse', { cx: ex, cy: 33, rx: 4.6, ry: 3, fill: '#fff', stroke: edge, 'stroke-width': .8 }, G); });
-    [-10, 10].forEach(function (ex) { S('circle', { cx: ex, cy: 33, r: 1.8, fill: '#3b2c22' }, G); });
-    var mouth = S('path', { d: 'M-7,47 Q0,51 7,47', fill: 'none', stroke: '#a2574c', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, G);
-    S('path', { d: 'M-2,40 L-3,43 L1,43', fill: 'none', stroke: edge, 'stroke-width': 1 }, G);
+    var skin = o.skin || 'var(--skin)', edge = 'var(--skin-edge)', ink = 'color-mix(in srgb,var(--skin) 42%,#4a2020)';
+    function line(d, w, op) { return S('path', { d: d, fill: 'none', stroke: ink, 'stroke-width': w || 1, 'stroke-linecap': 'round', opacity: op == null ? .5 : op }, G); }
+    S('path', { d: BODY, fill: skin, stroke: edge, 'stroke-width': 1.1, 'stroke-linejoin': 'round' }, G);
+    // 颈影、锁骨、胸廓、脐、膝：只给一点起伏
+    S('path', { d: 'M-8.5,55 C-5,64 5,64 8.5,55 L8.8,63 C4,70 -4,70 -8.8,63 Z', fill: ink, 'fill-opacity': .3 }, G);
+    if (!o.shirt) { line('M-6,77.5 C-13,75.5 -22,76.5 -29,80', 1, .42); line('M6,77.5 C13,75.5 22,76.5 29,80', 1, .42); line('M-31,113 C-25,119 -13,119 -5,114', .9, .28); line('M31,113 C25,119 13,119 5,114', .9, .28); S('ellipse', { cx: 0, cy: 177, rx: 1.5, ry: 2.3, fill: ink, 'fill-opacity': .5 }, G); }
+    line('M-29,281 C-26,284 -22,284 -19,281', .9, .32); line('M29,281 C26,284 22,284 19,281', .9, .32);
+    if (o.shorts !== 'none') S('path', { d: SHORTS, fill: o.shorts || 'url(#g-cloth)' }, G);
+    if (o.shirt) S('path', { d: SHIRT, fill: o.shirt, stroke: 'color-mix(in srgb,' + o.shirt + ' 70%,#fff)', 'stroke-width': .8, 'stroke-opacity': .5 }, G);
+    // 头
+    [-1, 1].forEach(function (s) { S('path', { d: 'M' + s * 23.5 + ',30 C' + s * 30 + ',27 ' + s * 30.5 + ',40 ' + s * 24 + ',43 Z', fill: skin, stroke: edge, 'stroke-width': .9 }, G); });
+    S('path', { d: FACE, fill: skin, stroke: edge, 'stroke-width': 1.1 }, G);
+    [-14, 14].forEach(function (x) { S('ellipse', { cx: x, cy: 43, rx: 5.2, ry: 3.2, fill: '#ff6f7d', 'fill-opacity': .2 }, G); });
+    S('path', { d: 'M-25.2,34 C-30,13 -17,1.5 1,1.5 C18,1.5 29,13 25.2,34 C24,27.5 21.5,23 16.5,19 C9,23.5 -5,24 -13.5,17.5 C-20,21 -23.5,27 -25.2,34 Z', fill: 'url(#g-hair)' }, G);
+    line('M-15,26.5 Q-10,23.8 -5.5,26', 1.5, .8); line('M15,26.5 Q10,23.8 5.5,26', 1.5, .8);
+    var eyes = [-10, 10].map(function (ex) { return S('ellipse', { cx: ex, cy: 33, rx: 4.6, ry: 3.1, fill: '#fff', stroke: ink, 'stroke-width': .7 }, G); });
+    [-10, 10].forEach(function (ex) { S('circle', { cx: ex, cy: 33.2, r: 2.2, fill: '#3a2622' }, G); S('circle', { cx: ex + .8, cy: 32.3, r: .65, fill: '#fff' }, G); });
+    var mouth = S('path', { d: 'M-7,48.5 Q0,52.5 7,48.5', fill: 'none', stroke: '#b4525a', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, G);
+    line('M.5,36 C.5,39 2.8,40.5 2.6,42 C2.4,43.6 .4,43.8 -1.4,43', 1, .55);
     // 叠加层：黄疸、潮红、标记
     var tint = S('g', { opacity: 0 }, G);
-    S('path', { d: TORSO, fill: '#e8c21c' }, tint); S('circle', { cx: 0, cy: 34, r: 26, fill: '#e8c21c' }, tint);
-    LEG.concat(ARM).forEach(function (d) { S('path', { d: d, fill: 'none', stroke: '#e8c21c', 'stroke-width': 15, 'stroke-linecap': 'round' }, tint); });
+    S('path', { d: BODY, fill: '#e8c21c' }, tint); S('path', { d: FACE, fill: '#e8c21c' }, tint);
     tint.setAttribute('fill-opacity', 1); tint.style.mixBlendMode = 'multiply';
     var marks = S('g', null, G);
     var api = { g: G, eyes: eyes, mouth: mouth, tint: tint, marks: marks };
@@ -327,13 +350,13 @@
           else S('path', { d: Sh.smooth([[px - 4, py], [px - 1, py - 3.5 - R() * 2], [px + 4, py - 1], [px + 3, py + 3], [px - 2, py + 3.5]], true), fill: '#6d2b6b', 'fill-opacity': .7 }, M);
         }
       } else if (kind === 'flush') {
-        S('ellipse', { cx: a[0], cy: a[1], rx: (m.rx || 16), ry: (m.ry || 10), fill: '#e2384f', 'fill-opacity': m.op || .35 }, M);
+        S('ellipse', { cx: a[0], cy: a[1], rx: (m.rx || 16), ry: (m.ry || 10), fill: 'var(--lesion)', 'fill-opacity': m.op || .35 }, M);
       } else if (kind === 'eschar') {
-        S('ellipse', { cx: a[0], cy: a[1], rx: 6.5, ry: 5, fill: '#e2384f', 'fill-opacity': .45 }, M);
+        S('ellipse', { cx: a[0], cy: a[1], rx: 6.5, ry: 5, fill: 'var(--lesion)', 'fill-opacity': .45 }, M);
         S('ellipse', { cx: a[0], cy: a[1], rx: 3.6, ry: 2.8, fill: '#231a17' }, M);
       } else if (kind === 'pain') {
-        for (k = 0; k < 6; k++) { var an = k / 6 * 6.283 + .3; S('line', { x1: a[0] + Math.cos(an) * 6, y1: a[1] + Math.sin(an) * 6, x2: a[0] + Math.cos(an) * 12, y2: a[1] + Math.sin(an) * 12, stroke: '#e2384f', 'stroke-width': 2, 'stroke-linecap': 'round' }, M); }
-        S('circle', { cx: a[0], cy: a[1], r: 4, fill: '#e2384f' }, M);
+        for (k = 0; k < 6; k++) { var an = k / 6 * 6.283 + .3; S('line', { x1: a[0] + Math.cos(an) * 6, y1: a[1] + Math.sin(an) * 6, x2: a[0] + Math.cos(an) * 12, y2: a[1] + Math.sin(an) * 12, stroke: 'var(--lesion)', 'stroke-width': 2, 'stroke-linecap': 'round' }, M); }
+        S('circle', { cx: a[0], cy: a[1], r: 4, fill: 'var(--lesion)' }, M);
       } else if (kind === 'node') {
         [[-4, -3], [4, 2], [-1, 6]].forEach(function (d) { S('ellipse', { cx: a[0] + d[0], cy: a[1] + d[1], rx: 3.6, ry: 2.8, fill: '#c98a5a', stroke: '#8a5530', 'stroke-width': .9 }, M); });
       } else if (kind === 'organ') {
@@ -356,18 +379,20 @@
   /* ---------- 流动的点：沿路径循环移动 ---------- */
   K.flow = function (g, d, n, o) {
     o = o || {};
-    var p = S('path', { d: d, fill: 'none', stroke: o.track ? (o.trackColor || 'var(--line)') : 'none', 'stroke-width': o.track || 0, 'stroke-dasharray': o.trackDash || null }, g);
+    if (o.under) { var U = S('g', null); g.insertBefore(U, g.firstChild); g = U; }   // 从方框后面穿过，不压住文字
+    var p = S('path', { d: d, fill: 'none', stroke: o.track ? (o.trackColor || 'var(--line)') : 'none', 'stroke-width': o.track || 0, 'stroke-dasharray': o.trackDash || null, 'stroke-linecap': 'round' }, g);
     var len = 100; try { len = p.getTotalLength(); } catch (e) { }
-    var dots = [];
-    for (var i = 0; i < n; i++) dots.push(S('circle', { r: o.r || 4, fill: o.color || 'var(--acc)', opacity: 0 }, g));
+    var dots = [], glow = [], r = o.r || 4, c = o.color || 'var(--acc)';
+    for (var i = 0; i < n; i++) glow.push(S('circle', { r: (r * 2.1).toFixed(1), fill: c, 'fill-opacity': .2, opacity: 0 }, g));
+    for (i = 0; i < n; i++) dots.push(S('circle', { r: r, fill: c, opacity: 0 }, g));
     var api = { path: p, dots: dots, on: true };
     api.tick = function (t) {
       dots.forEach(function (dot, i) {
         var u = ((t / (o.period || 4000)) + i / n) % 1;
         if (o.stop != null && u > o.stop) u = o.stop - (i % 4) * 0.01;
-        var pt = p.getPointAtLength(len * u);
-        dot.setAttribute('cx', pt.x.toFixed(1)); dot.setAttribute('cy', pt.y.toFixed(1));
-        dot.setAttribute('opacity', api.on ? (o.fade ? Math.min(1, Math.min(u, 1 - u) * 8) : 1) : 0);
+        var pt = p.getPointAtLength(len * u), op = api.on ? (o.fade ? Math.min(1, Math.min(u, 1 - u) * 8) : 1) : 0;
+        if (o.limit && u > o.limit(t)) op = 0;   // 只在已经画出来的那一段上流动
+        [dot, glow[i]].forEach(function (e) { e.setAttribute('cx', pt.x.toFixed(1)); e.setAttribute('cy', pt.y.toFixed(1)); e.setAttribute('opacity', op); });
       });
     };
     return api;
@@ -395,15 +420,19 @@
   /* ---------- 小图标：病原体、细胞 ---------- */
   K.bug = function (g, x, y, kind, o) {
     o = o || {};
-    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (o.s || 1) + ')' }, g), c = o.color || '#8e63d6';
-    if (kind === 'rod') { S('rect', { x: -10, y: -4, width: 20, height: 8, rx: 4, fill: c, stroke: '#3c2a63', 'stroke-width': .8 }, G); if (o.flag) S('path', { d: 'M10,0 q5,-5 9,0 t9,0', fill: 'none', stroke: c, 'stroke-width': 1.2 }, G); }
-    else if (kind === 'comma') S('path', { d: 'M-9,4 C-8,-6 4,-8 9,-3 C4,-4 -3,-2 -5,6 Z', fill: c, stroke: '#3c2a63', 'stroke-width': .8 }, G);
-    else if (kind === 'diplo') { S('path', { d: 'M-1,-6 C-9,-6 -9,6 -1,6 Z', fill: c }, G); S('path', { d: 'M1,-6 C9,-6 9,6 1,6 Z', fill: c }, G); }
-    else if (kind === 'spiro') S('path', { d: 'M-16,0 q2,-4 4,0 t4,0 t4,0 t4,0 t4,0 t4,0 t4,0 t4,0', fill: 'none', stroke: c, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, G);
-    else if (kind === 'coccus') S('circle', { r: 5, fill: c, stroke: '#3c2a63', 'stroke-width': .8 }, G);
+    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (o.s || 1) + ')' }, g), c = o.color || '#a07cf0', dk = 'color-mix(in srgb,' + c + ' 55%,#1a1038)', lt = 'color-mix(in srgb,' + c + ' 45%,#fff)';
+    function shine(cx, cy, rx, ry) { S('ellipse', { cx: cx, cy: cy, rx: rx, ry: ry, fill: '#fff', 'fill-opacity': .42 }, G); }
+    if (kind === 'rod') {
+      if (o.flag) S('path', { d: 'M9,0 q5,-6 9,0 t9,0 M9,2 q5,6 8,1', fill: 'none', stroke: c, 'stroke-width': 1.2, 'stroke-linecap': 'round' }, G);
+      S('rect', { x: -10, y: -4.4, width: 20, height: 8.8, rx: 4.4, fill: c, stroke: dk, 'stroke-width': .9 }, G); shine(-2, -1.9, 5.5, 1.1);
+    } else if (kind === 'comma') { S('path', { d: 'M-9.5,4.5 C-9,-7 5,-9 9.5,-3 C10,-.5 7,-.4 5,-1.6 C1,-3.4 -3,-1 -5,5.5 C-6,8 -9.5,7.5 -9.5,4.5 Z', fill: c, stroke: dk, 'stroke-width': .9 }, G); shine(-3, -3.2, 3, 1); }
+    else if (kind === 'diplo') { S('path', { d: 'M-1,-6.5 C-10,-6.5 -10,6.5 -1,6.5 C.2,4 .2,-4 -1,-6.5 Z', fill: c, stroke: dk, 'stroke-width': .8 }, G); S('path', { d: 'M1,-6.5 C10,-6.5 10,6.5 1,6.5 C-.2,4 -.2,-4 1,-6.5 Z', fill: c, stroke: dk, 'stroke-width': .8 }, G); shine(-4.5, -2.6, 1.7, 1.2); shine(4, -2.6, 1.7, 1.2); }
+    else if (kind === 'spiro') { S('path', { d: 'M-16,0 q2,-5 4,0 t4,0 t4,0 t4,0 t4,0 t4,0 t4,0 t4,0', fill: 'none', stroke: dk, 'stroke-width': 3, 'stroke-linecap': 'round' }, G); S('path', { d: 'M-16,0 q2,-5 4,0 t4,0 t4,0 t4,0 t4,0 t4,0 t4,0 t4,0', fill: 'none', stroke: c, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, G); }
+    else if (kind === 'coccus') { S('circle', { r: 5.4, fill: c, stroke: dk, 'stroke-width': .9 }, G); shine(-1.6, -2, 1.8, 1.2); }
     else { // virus
-      for (var k = 0; k < 10; k++) { var a = k / 10 * 6.283; S('line', { x1: Math.cos(a) * 7, y1: Math.sin(a) * 7, x2: Math.cos(a) * 11, y2: Math.sin(a) * 11, stroke: c, 'stroke-width': 1.6 }, G); S('circle', { cx: Math.cos(a) * 11.5, cy: Math.sin(a) * 11.5, r: 1.6, fill: c }, G); }
-      S('circle', { r: 7.5, fill: K.mix(c, 35), stroke: c, 'stroke-width': 1.6 }, G);
+      for (var k = 0; k < 10; k++) { var a = k / 10 * 6.283; S('line', { x1: Math.cos(a) * 7, y1: Math.sin(a) * 7, x2: Math.cos(a) * 11, y2: Math.sin(a) * 11, stroke: c, 'stroke-width': 1.5 }, G); S('circle', { cx: Math.cos(a) * 11.6, cy: Math.sin(a) * 11.6, r: 1.9, fill: lt }, G); }
+      S('circle', { r: 7.8, fill: c, 'fill-opacity': .85, stroke: lt, 'stroke-width': 1.1 }, G);
+      [[-2, 2.6, 1.7], [3, .6, 1.3], [.6, -3.2, 1.2]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: q[2], fill: dk, 'fill-opacity': .55 }, G); }); shine(-2.6, -3.4, 2, 1.3);
     }
     return G;
   };

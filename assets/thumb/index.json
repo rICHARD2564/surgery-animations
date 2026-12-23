@@ -1,0 +1,122 @@
+{
+ "sx-a2": {
+  "scene": "strad",
+  "n": 53,
+  "num": true
+ },
+ "sx-acid": {
+  "scene": "ralk",
+  "n": 9
+ },
+ "sx-aorta": {
+  "scene": "patho",
+  "n": 11
+ },
+ "sx-base": {
+  "scene": "heal",
+  "n": 11
+ },
+ "sx-bph": {
+  "scene": "path",
+  "n": 15
+ },
+ "sx-breast": {
+  "scene": "anat",
+  "n": 10
+ },
+ "sx-burn": {
+  "scene": "child",
+  "n": 10
+ },
+ "sx-calc": {
+  "scene": "gcs",
+  "n": 12
+ },
+ "sx-cases": {
+  "scene": "ureth",
+  "n": 13
+ },
+ "sx-chest": {
+  "scene": "three",
+  "n": 12
+ },
+ "sx-cpr": {
+  "scene": "defib",
+  "n": 11
+ },
+ "sx-cva": {
+  "scene": "avm",
+  "n": 10
+ },
+ "sx-fluid": {
+  "scene": "iso",
+  "n": 10
+ },
+ "sx-ga": {
+  "scene": "air",
+  "n": 12
+ },
+ "sx-head": {
+  "scene": "edh",
+  "n": 11
+ },
+ "sx-heart": {
+  "scene": "shunt",
+  "n": 15
+ },
+ "sx-icp": {
+  "scene": "fora",
+  "n": 10
+ },
+ "sx-infect": {
+  "scene": "gas",
+  "n": 11
+ },
+ "sx-la": {
+  "scene": "pdph",
+  "n": 13
+ },
+ "sx-lung": {
+  "scene": "type",
+  "n": 15
+ },
+ "sx-mock": {},
+ "sx-neck": {
+  "scene": "goiter",
+  "n": 14
+ },
+ "sx-qa": {
+  "scene": "prep",
+  "n": 34
+ },
+ "sx-recall1": {
+  "scene": "hand",
+  "n": 27,
+  "num": true
+ },
+ "sx-recall2": {
+  "scene": "pelv",
+  "n": 52,
+  "num": true
+ },
+ "sx-shock": {
+  "scene": "test",
+  "n": 11
+ },
+ "sx-tumor": {
+  "scene": "tnm",
+  "n": 11
+ },
+ "sx-uro": {
+  "scene": "pain",
+  "n": 14
+ },
+ "sx-urotrauma": {
+  "scene": "cmp",
+  "n": 11
+ },
+ "sx-urotumor": {
+  "scene": "penile",
+  "n": 13
+ }
+}

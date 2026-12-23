@@ -6,7 +6,7 @@
   /* ---------- 微循环 ---------- */
   function drawMicro(g, q) {
     S('rect', { x: 20, y: 52, width: 920, height: 250, rx: 14, class: 'pc' }, g);
-    var art = '#e0434a', vei = '#5f8fe0';
+    var art = 'var(--lesion)', vei = '#5f8fe0';
     A.P(g, 'M40,178 L236,178', 'none', K.mix(art, 45), 34); A.P(g, 'M724,178 L920,178', 'none', K.mix(vei, 45), 34);
     var NET = [[92, -70], [130, -34], [150, 0], [130, 34], [92, 70]].map(function (a) { return 'M236,178 C' + (236 + a[0]) + ',' + (178 + a[1] * 1.25) + ' ' + (724 - a[0]) + ',' + (178 + a[1] * 1.25) + ' 724,178'; });
     var net = NET.map(function (d) { return A.P(g, d, 'none', K.mix(art, 30), 11); });
@@ -15,7 +15,7 @@
     function sph(x) { var G = S('g', null, g), a = S('path', { fill: C.amber }, G), b = S('path', { fill: C.amber }, G); return function (c) { var e = 18 - 17 * c; a.setAttribute('d', 'M' + (x - 11) + ',150 L' + (x + 11) + ',150 L' + x + ',' + (178 - e) + ' Z'); b.setAttribute('d', 'M' + (x - 11) + ',206 L' + (x + 11) + ',206 L' + x + ',' + (178 + e) + ' Z'); }; }
     var pre = sph(236), post = sph(724); K.text(g, 236, 236, '前括约肌', { size: 13, bold: true, anchor: 'middle', color: C.amber }); K.text(g, 724, 236, '后括约肌', { size: 13, bold: true, anchor: 'middle', color: C.amber });
     var fl = NET.map(function (d, i) { return K.flow(g, d, 9, { color: art, r: 4.4, period: 3600 + i * 260 }); }), fs = K.flow(g, 'M50,172 L170,164 C190,64 770,64 790,164 L910,172', 14, { color: '#c98cff', r: 4, period: 4200 }), fa = K.flow(g, 'M44,184 L232,184', 5, { color: art, r: 4.4, period: 2600 });
-    var clot = S('g', { opacity: 0 }, g); [[360, 118], [420, 152], [500, 178], [580, 206], [540, 122], [450, 232], [620, 160], [390, 196]].forEach(function (p) { S('path', { d: Sh.smooth([[p[0] - 11, p[1] - 3], [p[0] - 2, p[1] - 9], [p[0] + 11, p[1] - 3], [p[0] + 8, p[1] + 8], [p[0] - 7, p[1] + 8]], true), fill: '#7d1624', stroke: '#e0434a' }, clot); });
+    var clot = S('g', { opacity: 0 }, g); [[360, 118], [420, 152], [500, 178], [580, 206], [540, 122], [450, 232], [620, 160], [390, 196]].forEach(function (p) { S('path', { d: Sh.smooth([[p[0] - 11, p[1] - 3], [p[0] - 2, p[1] - 9], [p[0] + 11, p[1] - 3], [p[0] + 8, p[1] + 8], [p[0] - 7, p[1] + 8]], true), fill: '#7d1624', stroke: 'var(--lesion)' }, clot); });
     var big = K.text(g, 480, 278, '', { size: 19, bold: true, anchor: 'middle' });
     var D = [['微循环收缩期', '只出不进', C.amber, ['休克早期、代偿期', '儿茶酚胺使小动脉、**前括约肌强烈收缩**，后括约肌相对开放', '血液重新分布，**保心、脑**；组织液回吸收', '此时去除病因、积极复苏，容易纠正']], ['微循环扩张期', '只进不出', C.red, ['无氧代谢，乳酸、组胺、缓激肽堆积', '**前括约肌舒张、后括约肌仍收缩** → 血淤在毛细血管', '血浆外渗、血液浓缩，血压进行性下降']], ['微循环衰竭期', '不可逆', C.purple, ['淤血处于高凝状态，**微血栓、DIC**', '溶酶体破裂，细胞自溶', '多器官功能受损']]];
     var r = X.row(g, q, { x: 20, y: 316, w: 920, h: 208, fill: true, t0: 300, step: 3600, cards: D.map(function (d) { return [d[0] + '：' + d[1], d[3], d[2]]; }) });
@@ -91,7 +91,7 @@
   }
 
   function figHemo(F, q) {
-    A.P(F, 'M20,96 L400,96', 'none', K.mix('#e0434a', 40), 46); A.P(F, 'M20,73 L188,73 M236,73 L400,73 M20,119 L400,119', 'none', 'var(--blood)', 3); var a = K.flow(F, 'M20,96 L205,96 C212,84 210,60 214,18', 12, { color: '#e0434a', r: 5, period: 2600 }), b = K.flow(F, 'M20,104 L400,104', 9, { color: '#e0434a', r: 5, period: 3400 });
+    A.P(F, 'M20,96 L400,96', 'none', K.mix('var(--lesion)', 40), 46); A.P(F, 'M20,73 L188,73 M236,73 L400,73 M20,119 L400,119', 'none', 'var(--blood)', 3); var a = K.flow(F, 'M20,96 L205,96 C212,84 210,60 214,18', 12, { color: 'var(--lesion)', r: 5, period: 2600 }), b = K.flow(F, 'M20,104 L400,104', 9, { color: 'var(--lesion)', r: 5, period: 3400 });
     K.text(F, 236, 40, '出血不停，补液补不满', { size: 13.5, bold: true, anchor: 'start', color: C.red });
     // 血红蛋白标尺
     var x = 74, Y = function (v) { return 410 - (v - 40) * 2.5; }, Z = [[40, 70, C.red, '低于 70 g/L', '输浓缩红细胞'], [70, 100, C.amber, '70–100 g/L', '看出血是否停止、代偿能力'], [100, 128, C.green, '高于 100 g/L', '不必输血']];

@@ -61,7 +61,7 @@
     X.banner(g, q, 20, 464, 920, '三个最', '**最常见**：发热反应；**最严重**：溶血反应；全麻病人溶血**最早的征象**：不明原因的血压下降和手术野渗血', 8800, { size: 15 });
   }
   function figHemo(F, q) {
-    var n = 14, i, cells = [], G = S('g', null, F); S('rect', { x: 20, y: 66, width: 380, height: 92, rx: 46, fill: K.mix('#e0434a', 26), stroke: 'var(--blood)', 'stroke-width': 2 }, G);
+    var n = 14, i, cells = [], G = S('g', null, F); S('rect', { x: 20, y: 66, width: 380, height: 92, rx: 46, fill: K.mix('var(--lesion)', 26), stroke: 'var(--blood)', 'stroke-width': 2 }, G);
     for (i = 0; i < n; i++) { var c = S('g', null, G); S('ellipse', { rx: 13, ry: 10, fill: '#d8434b', stroke: '#8a1f28' }, c); S('ellipse', { rx: 6, ry: 4, fill: '#a92f37' }, c); cells.push([c, 44 + i * 26, 92 + (i % 3) * 20]); }
     var fr = []; for (i = 0; i < 40; i++) fr.push(S('circle', { r: 2.4, fill: '#ff8d8d', opacity: 0 }, G)); K.text(F, 210, 48, '误输 ABO 血型不合的血 → 红细胞在血管内破裂', { size: 14.5, bold: true, anchor: 'middle', color: C.red });
     // 尿管三格

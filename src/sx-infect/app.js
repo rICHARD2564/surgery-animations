@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, X = window.Sx, A = window.Anat, C = K.C, cl = X.cl, pr = X.pr;
-  var PUS = '#f0d36a', RED = '#e2384f';
+  var PUS = '#f0d36a', RED = 'var(--lesion)';
 
   /* ---------- 四种浅部感染 ---------- */
   function drawFour(g, q) {
@@ -13,7 +13,7 @@
       var L = S('g', null, G);
       if (i === 0) { S('ellipse', { cx: x + 109, cy: 168, rx: 40, ry: 56, fill: RED, 'fill-opacity': .4 }, L); S('path', { d: 'M' + (x + 97) + ',104 C' + (x + 95) + ',140 ' + (x + 92) + ',180 ' + (x + 109) + ',194 C' + (x + 126) + ',180 ' + (x + 123) + ',140 ' + (x + 121) + ',104 Z', fill: PUS, stroke: '#b8860b' }, L); }
       if (i === 1) { S('ellipse', { cx: x + 109, cy: 184, rx: 98, ry: 66, fill: RED, 'fill-opacity': .42 }, L); [57, 109, 161].forEach(function (d) { S('path', { d: 'M' + (x + d - 9) + ',104 C' + (x + d - 12) + ',140 ' + (x + d - 14) + ',180 ' + (x + d) + ',192 C' + (x + d + 14) + ',180 ' + (x + d + 12) + ',140 ' + (x + d + 9) + ',104 Z', fill: PUS, stroke: '#b8860b' }, L); }); S('path', { d: 'M' + (x + 30) + ',214 C' + (x + 70) + ',192 ' + (x + 150) + ',192 ' + (x + 190) + ',214 C' + (x + 150) + ',236 ' + (x + 70) + ',236 ' + (x + 30) + ',214 Z', fill: PUS, stroke: '#b8860b' }, L); }
-      if (i === 2) { S('path', { d: 'M' + (x + 34) + ',104 C' + (x + 36) + ',92 ' + (x + 60) + ',92 ' + (x + 70) + ',94 L' + (x + 150) + ',94 C' + (x + 160) + ',92 ' + (x + 184) + ',92 ' + (x + 186) + ',104 L' + (x + 186) + ',164 L' + (x + 34) + ',164 Z', fill: RED, 'fill-opacity': .62, stroke: RED, 'stroke-width': 2.6 }, L); [[50, 122], [90, 140], [130, 120], [168, 142]].forEach(function (p, k) { S('path', { d: 'M' + (x + p[0] - 12) + ',' + p[1] + ' q8,-9 16,0 t16,0', fill: 'none', stroke: '#fff', 'stroke-width': 2, opacity: .85 }, L); }); K.text(L, x + 109, 156, '淋巴管网', { size: 12.5, bold: true, anchor: 'middle' }); }
+      if (i === 2) { S('path', { d: 'M' + (x + 34) + ',104 C' + (x + 36) + ',92 ' + (x + 60) + ',92 ' + (x + 70) + ',94 L' + (x + 150) + ',94 C' + (x + 160) + ',92 ' + (x + 184) + ',92 ' + (x + 186) + ',104 L' + (x + 186) + ',164 L' + (x + 34) + ',164 Z', fill: RED, 'fill-opacity': .62, stroke: RED, 'stroke-width': 2.6 }, L); [[50, 122], [90, 140], [130, 120], [168, 142]].forEach(function (p, k) { S('path', { d: 'M' + (x + p[0] - 12) + ',' + p[1] + ' q8,-9 16,0 t16,0', fill: 'none', stroke: '#fff', 'stroke-width': 2, opacity: .85 }, L); }); K.text(L, x + 109, 156, '淋巴管网', { size: 12.5, bold: true, anchor: 'middle', cls: 'halo' }); }
       if (i === 3) { var gd = S('radialGradient', { id: 'cel' }, L); S('stop', { offset: '0', 'stop-color': RED, 'stop-opacity': .85 }, gd); S('stop', { offset: '1', 'stop-color': RED, 'stop-opacity': 0 }, gd); S('ellipse', { cx: x + 109, cy: 200, rx: 128, ry: 82, fill: 'url(#cel)' }, L); [[60, 210], [104, 224], [150, 206], [124, 194]].forEach(function (p) { S('ellipse', { cx: x + p[0], cy: p[1], rx: 13, ry: 7, fill: PUS, 'fill-opacity': .7 }, L); }); }
       q.show(G, 100 + i * 200); q.show(L, 700 + i * 1700); F.push(L);
     });
@@ -25,9 +25,9 @@
     var cx = 210; S('ellipse', { cx: cx, cy: 190, rx: 112, ry: 146, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.6 }, F); S('path', { d: 'M100,166 C96,74 160,36 210,36 C260,36 324,74 320,166 C300,110 264,92 210,92 C156,92 120,110 100,166 Z', fill: '#4a382e' }, F);
     [[-44, 172], [44, 172]].forEach(function (p) { S('ellipse', { cx: cx + p[0], cy: p[1], rx: 19, ry: 10, fill: '#fff', stroke: 'var(--skin-edge)' }, F); S('circle', { cx: cx + p[0], cy: p[1], r: 6, fill: '#3b2c22' }, F); });
     S('path', { d: 'M203,176 C200,206 190,224 194,232 C202,240 218,240 226,232 C230,224 220,206 217,176', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 2 }, F); S('path', { d: 'M178,268 C194,258 204,262 210,264 C216,262 226,258 242,268 C226,282 194,282 178,268 Z', fill: '#b5544a' }, F);
-    var tri = S('path', { d: 'M210,150 L160,280 L260,280 Z', fill: RED, 'fill-opacity': .32, stroke: RED, 'stroke-width': 2.4, 'stroke-dasharray': '7 4' }, F); K.text(F, cx, 306, '危险三角区', { size: 15, bold: true, anchor: 'middle', color: C.red });
+    var tri = S('path', { d: 'M210,150 L160,280 L260,280 Z', fill: RED, 'fill-opacity': .32, stroke: RED, 'stroke-width': 2.4, 'stroke-dasharray': '7 4' }, F); K.text(F, cx, 306, '危险三角区', { size: 15, bold: true, anchor: 'middle', color: C.red, cls: 'halo' });
     S('circle', { cx: 226, cy: 246, r: 7, fill: PUS, stroke: '#b8860b' }, F);
-    var fl = K.flow(F, 'M226,246 C236,210 196,196 190,170 C186,150 200,136 208,124', 7, { color: '#8e63d6', r: 4.4, period: 2600 }), t = X.tag(F, 208, 122, 258, 76, '海绵窦', { color: C.purple, size: 15 }), t2 = X.tag(F, 190, 168, 96, 214, '内眦静脉\n眼静脉', { color: C.purple, size: 13 });
+    var fl = K.flow(F, 'M226,246 C236,210 196,196 190,170 C186,150 200,136 208,124', 7, { color: 'var(--cn)', r: 4.4, period: 2600 }), t = X.tag(F, 208, 122, 258, 76, '海绵窦', { color: C.purple, size: 15 }), t2 = X.tag(F, 190, 168, 96, 214, '内眦静脉\n眼静脉', { color: C.purple, size: 13 });
     q.show(t2, 1200); q.show(t, 2000); q.show(K.text(F, cx, 376, '挤压鼻、上唇的疖', { size: 16, bold: true, anchor: 'middle' }), 2800); q.show(K.text(F, cx, 404, '→ 化脓性海绵状静脉窦炎', { size: 17, bold: true, anchor: 'middle', color: C.red }), 3400); q.show(K.text(F, cx, 432, '颜面肿胀、寒战高热、头痛、昏迷', { size: 14, anchor: 'middle' }), 4000);
     q.tick = function (t0) { fl.tick(t0); };
   }

@@ -24,7 +24,7 @@
       if (it.v) quiz.push({ mixed: true, src: '变式', q: it.v.q, o: it.v.o, a: it.v.a, why: it.v.why, id: it.id });
     });
     Sh.mount({
-      title: c.title, sub: c.sub, viewBox: '0 0 960 540', defaultId: items[0].id,
+      title: c.title, sub: c.sub, num: true, viewBox: '0 0 960 540', defaultId: items[0].id,
       items: items.map(function (it) { return { id: it.id, name: it.name, short: it.short, group: it.group, cap: '', tourMs: it.tourMs || TOUR_MS }; }),
       init: init, render: render, table: c.table, tableName: c.tableName, quiz: quiz, note: c.note
     });

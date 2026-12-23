@@ -50,12 +50,17 @@
   function drawCard(g, x, y, w, h, c, size, m, pad) {
     pad = pad || 0; h += pad;
     var col = c[2] || C.blue, G = S('g', null, g), b = [].concat(c[1] || []), mk = b.length > 1 && !(c[3] && c[3].nobullet);
-    var r = S('rect', { x: x, y: y, width: w, height: h, rx: 11, fill: K.mix(col, 7), stroke: K.mix(col, 50), 'stroke-width': 1.3 }, G);
+    var r = S('rect', { x: x, y: y, width: w, height: h, rx: 13, fill: K.mix(col, 7), stroke: K.mix(col, 50), 'stroke-width': 1.3 }, G);
     var ty; y += pad / 2;
     if (c[0]) { var tt = T(G, x + 13, y + Math.round(m.ts * 1.42), X.plain(c[0]), { 'font-size': m.ts, 'font-weight': 700 }); tt.style.fill = col; ty = y + Math.round(m.ts * 1.62) + 5 + Math.round(size * .92); }
     else ty = y + 7 + Math.round(size * .98);
     ty += Math.round((m.lh - size * 1.3) / 2);
-    b.forEach(function (s, i) { ty = X.rich(G, x + 13, ty, (mk ? '• ' : '') + s, { size: size, lh: m.lh, width: w - 26, hl: col === C.amber ? C.acc : C.amber }) + (i < b.length - 1 ? BG : 0); });
+    b.forEach(function (s, i) {
+      var hl = col === C.amber ? C.acc : C.amber, ind = size * .86, n0 = X.lines('• ' + s, w - 26, size).length, y0 = ty;
+      if (mk && X.lines(s, w - 26 - ind, size).length <= n0) { S('circle', { cx: x + 13 + size * .26, cy: ty - size * .35, r: Math.max(2, size * .17), fill: col, 'fill-opacity': .9 }, G); X.rich(G, x + 13 + ind, ty, s, { size: size, lh: m.lh, width: w - 26 - ind, hl: hl }); ty = y0 + n0 * m.lh; }
+      else ty = X.rich(G, x + 13, ty, (mk ? '• ' : '') + s, { size: size, lh: m.lh, width: w - 26, hl: hl });
+      if (i < b.length - 1) ty += BG;
+    });
     y -= pad / 2; return { g: G, rect: r, x: x, y: y, w: w, h: h, bottom: y + h, color: col };
   }
   // o:{x,y,w,h, cards, max, min, t0, step}；返回 {cards, bottom, size, end}
@@ -96,9 +101,9 @@
     return { g: G, h: h, bottom: y + h };
   };
   X.title = function (g, s, ref, exam) {
-    var t = T(g, 24, 36, s, { 'font-size': 19, class: 't-b' });
-    if (exam && exam.length) { var x = 24 + K.tw(s) * 19 + 14; [].concat(exam).forEach(function (e) { var p = K.pill(g, x, 34, e, { color: C.acc, size: 12, solid: true }); x += p.w + 6; }); }
-    if (ref) T(g, 936, 36, '第 10 版 p' + ref, { 'font-size': 12.5, 'text-anchor': 'end', class: 't-mut' });
+    S('rect', { x: 24, y: 20, width: 4.5, height: 20, rx: 2.2, fill: 'url(#g-brand)' }, g); var t = T(g, 37, 36.5, s, { 'font-size': 19, class: 't-b' });
+    if (exam && exam.length) { var x = 37 + K.tw(s) * 19 + 14; [].concat(exam).forEach(function (e) { var p = K.pill(g, x, 34, e, { color: C.acc, size: 12, solid: true }); x += p.w + 6; }); }
+    if (ref) T(g, 936, 36, '第 10 版 p' + ref, { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
     return t;
   };
 
