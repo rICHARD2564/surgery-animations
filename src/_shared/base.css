@@ -341,7 +341,7 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
 /* 示意人形 */
 .bodyfig .b-skin{stroke:var(--skin-edge);stroke-width:1.2;stroke-opacity:.75;stroke-linejoin:round}
 .bodyfig .b-hand{fill:var(--skin)}
-@media (prefers-color-scheme:dark){.bodyfig{--skin:#8c6557;--skin2:#a27769;--skin-edge:#cda695}}   /* 定位用的人形底色压暗，瘫痪、感觉障碍的颜色才跳得出来 */
+@media (prefers-color-scheme:dark){.bodyfig.muted{--skin:#8c6557;--skin2:#a27769;--skin-edge:#cda695}}   /* 定位用的全身人形底色压暗，瘫痪、感觉障碍的颜色才跳得出来；大脸特写不压 */
 .bodyfig .b-shade{fill:color-mix(in srgb,var(--skin) 42%,#4a2020);fill-opacity:.36}
 .bodyfig .b-blush{fill:#ff6f7d;fill-opacity:.17}
 .bodyfig .b-crease{fill:none;stroke:#3a2830;stroke-width:1.5;stroke-linecap:round}
