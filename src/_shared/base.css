@@ -11,7 +11,7 @@
   --acc:#d92d4f;--acc-ink:#fff;--acc2:#ffe4ea;
   --skin:#fbdcc7;--skin2:#f2bfa0;--skin-edge:#c98f70;
   --tis:#f7e8e6;--tis2:#efd5d3;--gm:#dcb5b4;--wm:#fdf6f1;--edge:#ad7f80;--csf:#cfe8f8;--csf-edge:#6eb1d4;
-  --mot:#d1521c;--stt:#2563d8;--dcml:#0b8661;--cn:#6b4bd8;--sym:#a06200;--deep:#a3174a;--jaun:#876800;--on:#fff;--cb:#b43590;--vis:#0a7b8e;--bg2:#64708f;
+  --mot:#d1521c;--dor:#c2410c;--stt:#2563d8;--dcml:#0b8661;--cn:#6b4bd8;--sym:#a06200;--deep:#a3174a;--jaun:#876800;--on:#fff;--cb:#b43590;--vis:#0a7b8e;--bg2:#64708f;
   --lesion:#d92d4a;--org:#bd6206;--scr:#0f1633;--ok:#0d8558;--okbg:#def6eb;--nobg:#ffe6ea;--warn:#a35c00;--warnbg:#fff3da;--tipbg:#ecf1ff;--tipline:#b4c5f6;
   --bone:#efe4cc;--bone-edge:#b39a6c;--lung:#f8c5c1;--lung-edge:#cb7a75;--blood:#cf2f3f;--vein:#3f6fc4;--fat:#fbe5a6;--fat-edge:#cfac4a;--musc:#e08e82;--musc-edge:#a84d43;--kid:#cb7566;--kid-edge:#913f34;--blad:#f7d8b6;--blad-edge:#c08f5b;--brain:#f7dfd8;--brain-edge:#b98679;--dura:#b0708d;--air:#e3ebf5;--nerve:#d9a400;
   --muc:#f0b9b4;--muc-edge:#c27a73;--sub:#f8e5d8;--sub-edge:#d3b49c;--mus:#d98a7c;--mus-edge:#b5655a;--ser:#ecdcb8;--ulc:#7a3b3b;--lym:#e7b7c9;--gut:#eab5a6;--cell:#f8e6da;--cell-edge:#c49379;   /* 黏膜、黏膜下层、肌层、浆膜、溃疡、淋巴组织、肠管、细胞 */
@@ -29,7 +29,7 @@
     --acc:#ff7f90;--acc-ink:#2a0a14;--acc2:#42243f;
     --skin:#b98069;--skin2:#cd957b;--skin-edge:#efc4ae;
     --tis:#3a3150;--tis2:#4d4166;--gm:#8f7089;--wm:#5b5475;--edge:#cfa9bb;--csf:#1f4a68;--csf-edge:#70c4ec;
-    --mot:#ff9a6e;--stt:#82b4ff;--dcml:#55dfb2;--cn:#bba6ff;--sym:#ffc96b;--deep:#ff86ab;--jaun:#f2da6c;--on:#0e142b;--cb:#f69bd6;--vis:#58dbe7;--bg2:#93a0c6;
+    --mot:#ff9a6e;--dor:#ff9a6e;--stt:#82b4ff;--dcml:#55dfb2;--cn:#bba6ff;--sym:#ffc96b;--deep:#ff86ab;--jaun:#f2da6c;--on:#0e142b;--cb:#f69bd6;--vis:#58dbe7;--bg2:#93a0c6;
     --lesion:#ff7083;--org:#ffb469;--scr:#070b1a;--ok:#63e2a8;--okbg:#1c4147;--nobg:#432845;--warn:#ffc873;--warnbg:#3a3245;--tipbg:#1c2a56;--tipline:#456ac4;
     --bone:#a2947c;--bone-edge:#ecdfc0;--lung:#a45f6d;--lung-edge:#f5adb3;--blood:#f25468;--vein:#7ba4f5;--fat:#b0903f;--fat-edge:#f3d780;--musc:#a35256;--musc-edge:#f0a099;--kid:#a9584e;--kid-edge:#f4aa9c;--blad:#a37c4f;--blad-edge:#f0c997;--brain:#946a7b;--brain-edge:#f0c3cc;--dura:#e2a9c9;--air:#0c1226;--nerve:#ffd968;
     --muc:#b9707b;--muc-edge:#e6a3a6;--sub:#6e566e;--sub-edge:#a68aa4;--mus:#8c4753;--mus-edge:#cf8a8c;--ser:#7f7256;--ulc:#2a0f1c;--lym:#a8739b;--gut:#a9606c;--cell:#43345e;--cell-edge:#a48bc9;
@@ -341,6 +341,7 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
 /* 示意人形 */
 .bodyfig .b-skin{stroke:var(--skin-edge);stroke-width:1.2;stroke-opacity:.75;stroke-linejoin:round}
 .bodyfig .b-hand{fill:var(--skin)}
+@media (prefers-color-scheme:dark){.bodyfig{--skin:#8c6557;--skin2:#a27769;--skin-edge:#cda695}}   /* 定位用的人形底色压暗，瘫痪、感觉障碍的颜色才跳得出来 */
 .bodyfig .b-shade{fill:color-mix(in srgb,var(--skin) 42%,#4a2020);fill-opacity:.36}
 .bodyfig .b-blush{fill:#ff6f7d;fill-opacity:.17}
 .bodyfig .b-crease{fill:none;stroke:#3a2830;stroke-width:1.5;stroke-linecap:round}
@@ -356,9 +357,9 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
 .bodyfig .b-tongue{fill:#f08f97;stroke:#b04d5c;stroke-width:1}
 .bodyfig .b-ptl{fill:var(--stt)}
 .bodyfig .b-dpd{fill:var(--dcml)}
-.bodyfig .b-motor :is(path,rect,circle,ellipse){fill:var(--mot);fill-opacity:.62;stroke:none}
+.bodyfig .b-motor :is(path,rect,circle,ellipse){fill:var(--umn,var(--mot));fill-opacity:.8;stroke:none}
 .bodyfig .b-cnf rect{fill:var(--cn);fill-opacity:.36}
-.bodyfig .b-lmn :is(path,rect,circle,ellipse){fill:#f3a53f;fill-opacity:.64;stroke:none}
+.bodyfig .b-lmn :is(path,rect,circle,ellipse){fill:var(--lmn,var(--org));fill-opacity:.82;stroke:none}
 .bodyfig .b-blind{fill:#05070f;fill-opacity:.76}
 .bodyfig .b-blindx{stroke:#fff;stroke-width:1.6;stroke-linecap:round}
 .bodyfig .b-target{fill:none;stroke:var(--cb);stroke-width:1.6}
