@@ -2173,6 +2173,37 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
     armR: [-57, 140], armL: [57, 140], handR: [-64, 211], handL: [64, 211], footR: [-27, 333], footL: [27, 333], back: [0, 175]
   };
   function rnd(seed) { var s = seed || 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  // 柔边色斑：中心实、边缘化开。病区、充血、水肿都用它，不画硬边椭圆
+  var GLOW = {};
+  K.glow = function (c, op) {
+    var k = c + '|' + op;
+    if (!GLOW[k]) { if (!document.querySelector('#paint defs')) Sh.paint(); var id = GLOW[k] = 'kg-' + Object.keys(GLOW).length, G = S('radialGradient', { id: id }, document.querySelector('#paint defs')); [[0, op], [.45, op * .86], [.75, op * .42], [1, 0]].forEach(function (s) { S('stop', { offset: s[0], style: 'stop-color:' + c + ';stop-opacity:' + s[1].toFixed(3) }, G); }); }
+    return 'url(#' + GLOW[k] + ')';
+  };
+  // 透视出来的脏器：以 (cx, cy) 为中心、rx × ry 为半径；c 是这幅图给它的颜色
+  var ORG = {
+    liver: 'M-1,-.1 C-1.02,-.7 -.62,-1.02 -.16,-.94 C.2,-.9 .62,-.86 1.02,-.62 C1.06,-.36 .76,-.08 .44,.1 C.12,.3 -.12,.62 -.44,.92 C-.66,1.08 -.9,.9 -.98,.5 Z',
+    spleen: 'M-.1,-1 C.5,-1.06 1,-.5 .98,.1 C.96,.7 .5,1.06 -.02,1 C-.36,.94 -.5,.72 -.58,.5 C-.5,.42 -.52,.34 -.66,.24 C-.6,.1 -.66,-.02 -.8,-.1 C-.86,-.5 -.6,-.94 -.1,-1 Z',
+    lungR: 'M.3,-1 C-.1,-1 -.5,-.6 -.72,0 C-.9,.46 -1.02,.86 -.96,1 C-.5,.86 .1,.84 .62,1 C.8,.4 .82,-.2 .74,-.6 C.68,-.86 .5,-1 .3,-1 Z',
+    lungL: 'M-.3,-1 C.1,-1 .5,-.6 .72,0 C.9,.46 1.02,.86 .96,1 C.6,.88 .3,.86 -.02,.96 C-.1,.7 -.46,.62 -.5,.3 C-.54,0 -.74,-.1 -.74,-.6 C-.68,-.86 -.5,-1 -.3,-1 Z',
+    parotid: 'M-.4,-1 C.1,-1.08 .4,-.9 .62,-.66 C.94,-.5 1,-.1 .9,.2 C.94,.6 .5,1.02 .06,.98 C-.4,1.06 -.72,.8 -.8,.46 C-1.04,.2 -.98,-.24 -.84,-.44 C-.84,-.8 -.62,-.96 -.4,-1 Z',
+    pancreas: 'M-1,.34 C-1.04,-.3 -.74,-.66 -.42,-.42 C0,-.2 .4,-.56 1,-.62 C1.08,-.3 .7,0 .3,.14 C0,.26 -.3,.3 -.46,.7 C-.66,1.04 -.98,.8 -1,.34 Z',
+    fluid: 'M-1,-.3 C-.7,-.42 -.4,-.18 -.05,-.3 C.3,-.42 .66,-.16 1,-.3 C1.02,.1 .96,.46 .7,.74 C.36,1.06 -.36,1.06 -.7,.74 C-.96,.46 -1.02,.1 -1,-.3 Z'
+  }, ORGIN = { liver: 'M.16,-.92 C.1,-.5 .12,-.1 .22,.2', lungR: 'M-.66,-.12 C-.2,-.2 .3,-.18 .78,-.1 M-.86,.3 C-.4,.1 .1,.2 .5,.94', lungL: 'M.7,-.06 C.3,.1 0,.5 -.06,.92', parotid: 'M-.6,-.4 C-.3,-.6 0,-.5 .1,-.2 M.2,-.6 C.5,-.4 .5,0 .2,.1 M-.6,.3 C-.3,.1 0,.3 0,.6 M.3,.7 C.5,.5 .7,.3 .5,.1', pancreas: 'M-.7,.1 C-.3,-.06 .3,-.16 .8,-.42 M-.8,.5 C-.6,.4 -.6,.2 -.5,0 M-.1,.1 C-.1,-.1 0,-.2 .1,-.3 M.4,-.06 C.4,-.2 .5,-.3 .5,-.44', spleen: 'M-.5,.44 C-.2,.4 .1,.44 .3,.6 M-.68,.02 C-.4,-.04 -.1,-.02 .1,.1' };
+  K.organ = function (g, kind, cx, cy, rx, ry, c) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, k = Math.min(rx, ry);
+    function at(p) { return p.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (_, x, y) { return (cx + x * rx).toFixed(1) + ',' + (cy + y * ry).toFixed(1); }); }
+    var G = S('g', { class: 'flat' }, g);
+    if (kind === 'glow') { S('ellipse', { cx: cx, cy: cy, rx: rx * 1.22, ry: ry * 1.16, fill: K.glow(c, .82) }, G); return G; }
+    if (kind === 'pool') { S('ellipse', { cx: cx, cy: cy + ry * .3, rx: rx * 1.6, ry: ry, fill: K.glow(c, .8) }, G); [1.3, .9, .5].forEach(function (s) { S('ellipse', { cx: cx, cy: cy + ry * .3, rx: rx * s, ry: ry * s * .6, fill: 'none', stroke: mx(c, 50, '#fff'), 'stroke-width': .8, 'stroke-opacity': .75 }, G); }); return G; }
+    if (kind === 'gut') { var w = ry * .5; A.tube(G, 'M' + (cx - rx * .8) + ',' + (cy - ry * .7) + ' H' + (cx + rx * .6) + ' a' + w + ',' + w * .92 + ' 0 0 1 0,' + w * 1.84 + ' H' + (cx - rx * .6) + ' a' + w + ',' + w * .92 + ' 0 0 0 0,' + w * 1.84 + ' H' + (cx + rx * .8), w * 1.5, mx(c, 66, 'var(--gut)'), { cap: 'round' }); return G; }
+    A.soft(G, at(ORG[kind]), DK, k * .3, .35, k * .16);
+    var L = A.solid(G, at(ORG[kind]), c, { ao: k * .7, aoo: .5, rim: Math.max(.7, k * .1), sw: .9, edge: mx(c, 58, DK) }); if (kind === 'fluid') L.setAttribute('opacity', .72); else if (/lung/.test(kind)) L.setAttribute('opacity', .84);
+    if (ORGIN[kind]) { A.line(L.inner, at(ORGIN[kind]), mx(c, 52, DK), Math.max(.7, k * .07), .7); A.line(L.inner, at(ORGIN[kind]), mx(c, 50, '#fff'), .5, .4).setAttribute('transform', 'translate(.5,.7)'); }
+    if (kind === 'fluid') A.line(L.inner, at('M-.94,-.22 C-.66,-.32 -.4,-.1 -.05,-.22 C.3,-.34 .62,-.08 .94,-.22'), '#fff', 1, .5);
+    return G;
+  };
+
   // 正面人形：造型在 Atlas.person（shell.js 末尾），这里只负责摆放、黄染和体征标记
   K.person = function (g, cx, top, sc, o) {
     o = o || {};
@@ -2200,17 +2231,18 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
           else S('path', { d: Sh.smooth([[px - 4, py], [px - 1, py - 3.5 - R() * 2], [px + 4, py - 1], [px + 3, py + 3], [px - 2, py + 3.5]], true), fill: '#6d2b6b', 'fill-opacity': .7 }, M);
         }
       } else if (kind === 'flush') {
-        S('ellipse', { cx: a[0], cy: a[1], rx: (m.rx || 16), ry: (m.ry || 10), fill: 'var(--lesion)', 'fill-opacity': m.op || .35 }, M);
+        S('ellipse', { cx: a[0], cy: a[1], rx: (m.rx || 16) * 1.2, ry: (m.ry || 10) * 1.2, fill: K.glow('var(--lesion)', Math.min(.9, (m.op || .35) * 1.7)), class: 'flat' }, M);
       } else if (kind === 'eschar') {
-        S('ellipse', { cx: a[0], cy: a[1], rx: 6.5, ry: 5, fill: 'var(--lesion)', 'fill-opacity': .45 }, M);
+        S('ellipse', { cx: a[0], cy: a[1], rx: 8.5, ry: 6.6, fill: K.glow('var(--lesion)', .85), class: 'flat' }, M);
         S('ellipse', { cx: a[0], cy: a[1], rx: 3.6, ry: 2.8, fill: '#231a17' }, M);
       } else if (kind === 'pain') {
         for (k = 0; k < 6; k++) { var an = k / 6 * 6.283 + .3; S('line', { x1: a[0] + Math.cos(an) * 6, y1: a[1] + Math.sin(an) * 6, x2: a[0] + Math.cos(an) * 12, y2: a[1] + Math.sin(an) * 12, stroke: 'var(--lesion)', 'stroke-width': 2, 'stroke-linecap': 'round' }, M); }
         S('circle', { cx: a[0], cy: a[1], r: 4, fill: 'var(--lesion)' }, M);
       } else if (kind === 'node') {
-        [[-4, -3], [4, 2], [-1, 6]].forEach(function (d) { S('ellipse', { cx: a[0] + d[0], cy: a[1] + d[1], rx: 3.6, ry: 2.8, fill: '#c98a5a', stroke: '#8a5530', 'stroke-width': .9 }, M); });
+        [[-4, -3], [4, 2], [-1, 6]].forEach(function (d) { S('ellipse', { cx: a[0] + d[0], cy: a[1] + d[1], rx: 3.8, ry: 3, fill: window.Atlas.grad('#c98a5a', { hi: 60, lo: 46 }), stroke: '#6e4022', 'stroke-width': .7, class: 'flat' }, M); });
       } else if (kind === 'organ') {
-        S('ellipse', { cx: a[0], cy: a[1], rx: m.rx || 14, ry: m.ry || 9, fill: m.color || '#9b3b2f', 'fill-opacity': .55, stroke: m.color || '#7a2a20', 'stroke-width': 1.2 }, M);
+        var lab = m.label || '', oc = m.color || '#9b3b2f', ok = /肝/.test(lab) ? 'liver' : /脾/.test(lab) ? 'spleen' : /胰/.test(lab) ? 'pancreas' : n === 'ruq' ? 'liver' : n === 'luq' ? 'spleen' : n === 'chestR' ? 'lungR' : n === 'chestL' ? 'lungL' : /腮腺/.test(lab) || oc === '#d9785a' ? 'parotid' : /腹水/.test(lab) ? 'fluid' : /腹泻/.test(lab) ? 'gut' : /疫水/.test(lab) ? 'pool' : 'glow';
+        K.organ(M, ok, a[0] + (n === 'ruq' ? 4 : 0), a[1], ok === 'liver' ? Math.max(18, m.rx || 0) : ok === 'spleen' ? Math.max(9, m.rx || 0) : m.rx || 14, ok === 'liver' ? Math.max(12, m.ry || 0) : ok === 'spleen' ? Math.max(12, m.ry || 0) : m.ry || 9, oc);
       } else if (kind === 'ring') {
         S('circle', { cx: a[0], cy: a[1], r: r, fill: 'none', stroke: m.color || 'var(--acc)', 'stroke-width': 2.2, 'stroke-dasharray': m.dash || null }, M);
       }
@@ -2964,14 +2996,17 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
 
   /* ---------- 排尿症状 ---------- */
   function figLuts(F, q) {
-    P(F, 'M120,70 C80,120 86,232 168,268 C184,276 192,284 194,300 V392 M300,70 C340,120 334,232 252,268 C236,276 228,284 226,300 V392', 'none', 'var(--blad-edge)', 13); var U = P(F, 'M124,120 C100,170 112,232 172,260 C188,268 198,280 200,300 H220 C222,280 232,268 248,260 C308,232 320,170 296,120 Z', URI, 'none', 0, { opacity: .75 }), ST = P(F, 'M-24,-4 C-20,-22 8,-26 20,-14 C30,0 22,20 2,22 C-18,22 -28,12 -24,-4 Z', '#e9e3d2', '#6b5b3a', 2.4), DT = [], i; for (i = 0; i < 9; i++) DT.push(S('circle', { r: 6, fill: URI }, F)); var L = K.text(F, 210, 440, '', { size: 19, bold: true, anchor: 'middle' }); q.show(X.tag(F, 212, 256, 30, 330, '膀胱结石像活塞', { color: C.amber, size: 15, anchor: 'start' }), 600);
+    (function () { var A = window.Atlas, mx = A.mx; A.solid(F, 'M112,62 C70,116 74,240 162,276 C176,282 184,290 186,304 V396 H234 V304 C236,290 244,282 258,276 C346,240 350,116 308,62 C296,58 288,66 292,76 C318,122 314,226 244,256 C230,262 222,272 221,286 L220,392 H200 L199,286 C198,272 190,262 176,256 C106,226 102,122 128,76 C132,66 124,58 112,62 Z', 'var(--blad)', { ao: 9, aoo: .5, rim: 2.4, sw: 1.4 }); A.line(F, 'M124,86 C102,132 112,222 178,252 M296,86 C318,132 308,222 242,252', mx('var(--muc)', 80, '#fff1ea'), 3.4, .8); })(); var UG = window.Atlas.solid(F, 'M116,118 C104,168 112,228 176,254 C190,260 199,272 200,290 V300 H220 V290 C221,272 230,260 244,254 C308,228 316,168 304,118 Z', URI, { ao: 20, aoo: .35, rim: 2.6, sw: .8 }), U = UG; UG.setAttribute('opacity', .84); S('ellipse', { cx: 210, cy: 118, rx: 94, ry: 9, fill: window.Atlas.mx(URI, 66, '#fff'), 'fill-opacity': .55, class: 'flat' }, F); var ST = S('g', null, F), SB = window.Atlas.solid(ST, 'M-24,-4 C-22,-14 -16,-20 -8,-19 C-2,-26 10,-24 15,-16 C26,-14 28,-2 23,5 C24,15 14,22 5,20 C-4,26 -16,20 -18,12 C-26,10 -28,2 -24,-4 Z', '#d8cfb4', { ao: 11, aoo: .55, rim: 2.4, sw: 1.3, edge: '#6b5b3a' }); window.Atlas.line(SB.inner, 'M-14,-8 q6,4 2,10 M2,-14 q8,6 2,12 M10,2 q-6,6 2,12 M-8,10 q6,-2 8,4 M-18,2 h.1 M8,-8 h.1 M-2,4 h.1 M16,8 h.1', '#8d7d55', 1.6, .7); var DT = [], i; for (i = 0; i < 9; i++) DT.push(S('circle', { r: 6, fill: URI }, F)); var L = K.text(F, 210, 440, '', { size: 19, bold: true, anchor: 'middle' }); q.show(X.tag(F, 212, 256, 30, 330, '膀胱结石像活塞', { color: C.amber, size: 15, anchor: 'start' }), 600);
     q.tick = function (t) { var c = (t % 5200) / 5200, bl = c > .42 && c < .74, y = c < .34 ? 170 : c < .42 ? 170 + 94 * (c - .34) / .08 : bl ? 264 : c < .82 ? 264 - 94 * (c - .74) / .08 : 170, x = 210 + (y < 262 ? 46 * Math.sin(c * 6.28) : 0); ST.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') scale(1.1)'); DT.forEach(function (d, k) { var u = (t / 700 + k / 9) % 1; d.setAttribute('cx', 210 + 3 * Math.sin(k)); d.setAttribute('cy', (296 + 130 * u).toFixed(1)); d.setAttribute('opacity', bl ? 0 : 1); }); L.textContent = bl ? '尿流突然中断' : '换个姿势又能尿'; L.style.fill = bl ? C.red : C.green; };
   }
 
   /* ---------- 尿失禁 ---------- */
+  // 让 Atlas 画出来的块也能像普通路径那样用 setAttribute('d', …) 改形状
+  function plDyn(G) { var raw = G.setAttribute.bind(G); G.setAttribute = function (a, v) { if (a === 'd') G.set(v); else raw(a, v); }; return G; }
+  function plWall(G, w) { var A = window.Atlas, W = S('g', { class: 'flat', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G), L = [[w + 2.4, A.mx('var(--blad)', 44, A.DK)], [w, 'var(--blad)'], [w * .42, A.mx('var(--blad)', 62, '#ffe6cf')], [w * .9, A.mx('var(--blad)', 58, A.DK)]].map(function (q, i) { return S('path', { stroke: q[1], 'stroke-width': q[0], 'stroke-dasharray': i === 3 ? '1.2 7' : null, 'stroke-opacity': i === 3 ? .5 : i === 2 ? .6 : 1 }, W); }); W.set = function (d) { L.forEach(function (p) { p.setAttribute('d', d); }); }; return plDyn(W); }
   function drawIncont(g, q) {
     var W = [['持续性（真性）', C.red, '一直漏，膀胱是空的'], ['充溢性（假性）', C.amber, '憋满了溢出来'], ['急迫性', C.purple, '一急就憋不住'], ['压力性', C.blue, '咳嗽、大笑时漏']], DP = [], BD = [];
-    W.forEach(function (w, i) { var x = 20 + i * 233, cx = x + 110, G = S('g', null, g); S('rect', { x: x, y: 52, width: 221, height: 246, rx: 14, class: 'pc' }, G); K.text(G, cx, 80, w[0], { size: 18, bold: true, anchor: 'middle', color: w[1] }); var f = P(G, '', URI, 'none', 0, { opacity: .8 }), b = P(G, '', 'none', 'var(--blad-edge)', 9), z = P(G, 'M' + (cx - 20) + ',214 h12 M' + (cx + 8) + ',214 h12', 'none', i === 0 ? 'var(--line)' : C.green, 10); if (i === 0) P(G, 'M' + (cx - 24) + ',204 l16,20 M' + (cx + 8) + ',204 l16,20', 'none', C.red, 4); BD.push([f, b, cx, i]); for (var k = 0; k < 4; k++) DP.push([P(G, 'M0,0 q-6,9 0,13 q6,-4 0,-13 Z', URI, '#8a6a12', .8), cx, i, k]); if (i === 3) q.cough = K.icon(G, x + 34, 118, '😷', 32); if (i === 2) P(G, 'M' + (x + 30) + ',102 l-10,18 h12 l-10,20', 'none', C.purple, 4); K.text(G, cx, 284, w[2], { size: 15.5, bold: true, anchor: 'middle' }); q.show(G, 200 + i * 800); });
+    W.forEach(function (w, i) { var x = 20 + i * 233, cx = x + 110, G = S('g', null, g); S('rect', { x: x, y: 52, width: 221, height: 246, rx: 14, class: 'pc' }, G); K.text(G, cx, 80, w[0], { size: 18, bold: true, anchor: 'middle', color: w[1] }); var f = P(G, '', URI, 'none', 0, { opacity: .8 }), b = plWall(G, 10), z = P(G, 'M' + (cx - 20) + ',214 h12 M' + (cx + 8) + ',214 h12', 'none', i === 0 ? 'var(--line)' : C.green, 10); if (i === 0) P(G, 'M' + (cx - 24) + ',204 l16,20 M' + (cx + 8) + ',204 l16,20', 'none', C.red, 4); BD.push([f, b, cx, i]); for (var k = 0; k < 4; k++) DP.push([P(G, 'M0,0 q-6,9 0,13 q6,-4 0,-13 Z', URI, '#8a6a12', .8), cx, i, k]); if (i === 3) q.cough = K.icon(G, x + 34, 118, '😷', 32); if (i === 2) P(G, 'M' + (x + 30) + ',102 l-10,18 h12 l-10,20', 'none', C.purple, 4); K.text(G, cx, 284, w[2], { size: 15.5, bold: true, anchor: 'middle' }); q.show(G, 200 + i * 800); });
     var gr = K.grid(g, { x: 20, y: 310, cols: [76, 211, 211, 211, 211], rh: 40, hh: 0.1, size: 14, head: ['', '', '', '', ''], rows: [['见于', '膀胱阴道瘘、括约肌损伤', '前列腺增生等慢性梗阻', '膀胱炎、神经源性膀胱', '多产、绝经后女性'], ['机制', '管不住，任何体位都流', '膀胱内压超过尿道阻力', '逼尿肌不稳定收缩', '腹压一高，出口松'], ['处理方向', '修瘘、重建括约肌', '解除梗阻多可治愈', '治原因，M 受体拮抗剂', '盆底支撑、悬吊']] }); q.show(gr.g, 3400); [0, 1, 2].forEach(function (k) { q.at(4200 + k * 1300, function () { gr.hlRow(k); }); }); q.at(8300, function () { gr.hlRow(-1); });
     X.banner(g, q, 20, 446, 920, '2025.01 原题', '前列腺增生尿潴留，膀胱胀满，尿液自尿道口溢出：**充溢性尿失禁**', 6200, { size: 15.5 }); q.show(K.text(g, 20, 512, '充溢性又叫“假性尿失禁”，真正的问题是排不出。3 岁以后还尿床要查病因，6 岁以上应做泌尿系统检查。', { size: 14.5, bold: true }), 7200);
     q.tick = function (t) { BD.forEach(function (b) { var i = b[3], sq = i === 2 ? Math.max(0, Math.sin(t / 420)) : 0, v = [.12, 1, .5, .55][i], w = [34, 72, 48 - 9 * sq, 50][i], top = [170, 104, 134 + 10 * sq, 130][i], cx = b[2], d = 'M' + (cx - 9) + ',214 C' + (cx - 12) + ',204 ' + (cx - w) + ',202 ' + (cx - w) + ',' + ((top + 210) / 2) + ' C' + (cx - w) + ',' + top + ' ' + (cx + w) + ',' + top + ' ' + (cx + w) + ',' + ((top + 210) / 2) + ' C' + (cx + w) + ',202 ' + (cx + 12) + ',204 ' + (cx + 9) + ',214'; b[0].setAttribute('d', d + ' Z'); b[1].setAttribute('d', d); }); var co = Math.sin(t / 520) > .5; if (q.cough) q.cough.setAttribute('opacity', co ? 1 : .35); DP.forEach(function (p) { var i = p[2], u = (t / [700, 1900, 620, 560][i] + p[3] / 4) % 1, on = [1, p[3] < 2, Math.sin(t / 420) > .1, co][i]; p[0].setAttribute('transform', 'translate(' + p[1] + ',' + (218 + 46 * u).toFixed(1) + ')'); p[0].setAttribute('opacity', on ? 1 - u * .4 : 0); }); };

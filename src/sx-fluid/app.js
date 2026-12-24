@@ -5,13 +5,22 @@
   var NA = '#5ea3ff', KK = '#f2b33d';
 
   // 一格“细胞 + 细胞外液”：返回 set(外液高低 0–1, 细胞大小)
+  /* ---------- 细胞：膜、胞质颗粒、线粒体、内质网、核。以 (0,0) 为中心、半径 30×26 的单位图，返回 set(cx, cy, rx, ry) ---------- */
+  function plCellX(g, c) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, CY = mx(c, 34, '#d8aab4'), G = S('g', { class: 'flat' }, g), B = A.solid(G, 'M-30,0 C-30,-15 -17,-26 1,-26 C18,-26 30,-14 30,1 C30,16 16,26 -1,26 C-18,26 -30,15 -30,0 Z', CY, { ao: 11, aoo: .5, rim: 1.8, sw: 1.7, edge: mx(c, 58, '#fff') }), I = B.inner, sd = 9, i, s = '', a = ''; function R() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+    A.line(I, 'M-28,0 C-28,-14 -16,-24 1,-24 C17,-24 28,-13 28,1 C28,15 15,24 -1,24 C-17,24 -28,14 -28,0 Z', mx(c, 60, DK), .7, .6); for (i = 0; i < 70; i++) { var q = R() * 6.28, z = Math.sqrt(R()) * 25; s += 'M' + (Math.cos(q) * z).toFixed(1) + ',' + (Math.sin(q) * z * .86).toFixed(1) + 'h.1 '; } A.line(I, s, mx(c, 52, DK), 1, .6);
+    [[-19, -9, 30], [17, 13, -24], [-13, 15, 12], [18, -12, 40]].forEach(function (m) { var M = S('g', { transform: 'translate(' + m[0] + ',' + m[1] + ') rotate(' + m[2] + ')' }, I); S('ellipse', { rx: 4.6, ry: 2.3, fill: A.grad('#c9704f', { hi: 50 }), stroke: '#7a3a24', 'stroke-width': .5 }, M); A.line(M, 'M-3,-.9 v1.7 M-1.4,-1.5 v2.2 M.3,-1 v2.2 M1.9,-1.400 v2 M3.2,-.8 v1.4', '#7a3a24', .5, .8); });
+    A.line(I, 'M10,-9 C14,-4 14,4 10,9 M13,-10 C17.500,-4 17.500,4 13,10', mx(c, 58, '#fff'), 1, .55); for (i = 0; i < 9; i++) a += 'M' + (12 + Math.sin(i * .8) * 3).toFixed(1) + ',' + (-9 + i * 2.2).toFixed(1) + 'h.1 '; A.line(I, a, '#6b3a6e', 1.1, .8);
+    var N = S('g', null, G), NB = A.solid(N, A.ell(0, 0, 9.600, 8.600), mx(c, 60, '#5a3a78'), { ao: 4, aoo: .5, rim: 1, sw: 1, edge: mx(c, 50, '#fff') }); A.line(NB.inner, 'M-5,-3 q2,-2 4,0 M1,4 q2,1 4,-1 M-6,2 q1,2 3,2 M3,-4 q2,0 3,2', '#2e1a44', 1, .6); S('circle', { cx: 1.600, cy: -.6, r: 2.3, fill: '#3a1c4e' }, N);
+    G.set2 = function (cx, cy, rx, ry, k) { G.setAttribute('transform', 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') scale(' + (rx / 30).toFixed(3) + ',' + (ry / 26).toFixed(3) + ')'); if (k) N.setAttribute('transform', 'scale(' + k.toFixed(3) + ')'); }; return G;
+  }
   function cellBox(g, x, y, w, h, o) {
     o = o || {}; var G = S('g', null, g);
     S('rect', { x: x, y: y, width: w, height: h, rx: 10, fill: 'var(--pan)', stroke: 'var(--line)', 'stroke-width': 1.4 }, G);
     var cp = A.clipOf(G, 'M' + x + ',' + y + ' h' + w + ' v' + h + ' h' + -w + ' Z'), W = S('rect', { x: x, y: y, width: w, height: h, fill: 'var(--csf)', 'clip-path': cp }, G);
-    var c = S('ellipse', { cx: x + w / 2, cy: y + h * .56, rx: 30, ry: 26, fill: 'color-mix(in srgb,var(--cb) 38%,var(--pan))', stroke: 'var(--cb)', 'stroke-width': 2 }, G), n = S('ellipse', { cx: x + w / 2, cy: y + h * .56, rx: 9, ry: 8, fill: 'var(--cb)' }, G);
+    var c = plCellX(G, 'var(--cb)');
     var R = o.r || 30;
-    return { g: G, cell: c, set: function (lv, k) { W.setAttribute('y', y + h * (1 - lv)); W.setAttribute('height', h * lv); c.setAttribute('rx', R * k); c.setAttribute('ry', R * .86 * k); n.setAttribute('rx', R * .3 * Math.min(1.1, k)); n.setAttribute('ry', R * .27 * Math.min(1.1, k)); }, cx: x + w / 2, cy: y + h * .56 };
+    return { g: G, cell: c, set: function (lv, k) { W.setAttribute('y', y + h * (1 - lv)); W.setAttribute('height', h * lv); c.set2(x + w / 2, y + h * .56, R * k, R * .86 * k, Math.min(1.1, k) / k); }, cx: x + w / 2, cy: y + h * .56 };
   }
 
   function figComp(F, q) {

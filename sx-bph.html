@@ -2173,6 +2173,37 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
     armR: [-57, 140], armL: [57, 140], handR: [-64, 211], handL: [64, 211], footR: [-27, 333], footL: [27, 333], back: [0, 175]
   };
   function rnd(seed) { var s = seed || 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  // 柔边色斑：中心实、边缘化开。病区、充血、水肿都用它，不画硬边椭圆
+  var GLOW = {};
+  K.glow = function (c, op) {
+    var k = c + '|' + op;
+    if (!GLOW[k]) { if (!document.querySelector('#paint defs')) Sh.paint(); var id = GLOW[k] = 'kg-' + Object.keys(GLOW).length, G = S('radialGradient', { id: id }, document.querySelector('#paint defs')); [[0, op], [.45, op * .86], [.75, op * .42], [1, 0]].forEach(function (s) { S('stop', { offset: s[0], style: 'stop-color:' + c + ';stop-opacity:' + s[1].toFixed(3) }, G); }); }
+    return 'url(#' + GLOW[k] + ')';
+  };
+  // 透视出来的脏器：以 (cx, cy) 为中心、rx × ry 为半径；c 是这幅图给它的颜色
+  var ORG = {
+    liver: 'M-1,-.1 C-1.02,-.7 -.62,-1.02 -.16,-.94 C.2,-.9 .62,-.86 1.02,-.62 C1.06,-.36 .76,-.08 .44,.1 C.12,.3 -.12,.62 -.44,.92 C-.66,1.08 -.9,.9 -.98,.5 Z',
+    spleen: 'M-.1,-1 C.5,-1.06 1,-.5 .98,.1 C.96,.7 .5,1.06 -.02,1 C-.36,.94 -.5,.72 -.58,.5 C-.5,.42 -.52,.34 -.66,.24 C-.6,.1 -.66,-.02 -.8,-.1 C-.86,-.5 -.6,-.94 -.1,-1 Z',
+    lungR: 'M.3,-1 C-.1,-1 -.5,-.6 -.72,0 C-.9,.46 -1.02,.86 -.96,1 C-.5,.86 .1,.84 .62,1 C.8,.4 .82,-.2 .74,-.6 C.68,-.86 .5,-1 .3,-1 Z',
+    lungL: 'M-.3,-1 C.1,-1 .5,-.6 .72,0 C.9,.46 1.02,.86 .96,1 C.6,.88 .3,.86 -.02,.96 C-.1,.7 -.46,.62 -.5,.3 C-.54,0 -.74,-.1 -.74,-.6 C-.68,-.86 -.5,-1 -.3,-1 Z',
+    parotid: 'M-.4,-1 C.1,-1.08 .4,-.9 .62,-.66 C.94,-.5 1,-.1 .9,.2 C.94,.6 .5,1.02 .06,.98 C-.4,1.06 -.72,.8 -.8,.46 C-1.04,.2 -.98,-.24 -.84,-.44 C-.84,-.8 -.62,-.96 -.4,-1 Z',
+    pancreas: 'M-1,.34 C-1.04,-.3 -.74,-.66 -.42,-.42 C0,-.2 .4,-.56 1,-.62 C1.08,-.3 .7,0 .3,.14 C0,.26 -.3,.3 -.46,.7 C-.66,1.04 -.98,.8 -1,.34 Z',
+    fluid: 'M-1,-.3 C-.7,-.42 -.4,-.18 -.05,-.3 C.3,-.42 .66,-.16 1,-.3 C1.02,.1 .96,.46 .7,.74 C.36,1.06 -.36,1.06 -.7,.74 C-.96,.46 -1.02,.1 -1,-.3 Z'
+  }, ORGIN = { liver: 'M.16,-.92 C.1,-.5 .12,-.1 .22,.2', lungR: 'M-.66,-.12 C-.2,-.2 .3,-.18 .78,-.1 M-.86,.3 C-.4,.1 .1,.2 .5,.94', lungL: 'M.7,-.06 C.3,.1 0,.5 -.06,.92', parotid: 'M-.6,-.4 C-.3,-.6 0,-.5 .1,-.2 M.2,-.6 C.5,-.4 .5,0 .2,.1 M-.6,.3 C-.3,.1 0,.3 0,.6 M.3,.7 C.5,.5 .7,.3 .5,.1', pancreas: 'M-.7,.1 C-.3,-.06 .3,-.16 .8,-.42 M-.8,.5 C-.6,.4 -.6,.2 -.5,0 M-.1,.1 C-.1,-.1 0,-.2 .1,-.3 M.4,-.06 C.4,-.2 .5,-.3 .5,-.44', spleen: 'M-.5,.44 C-.2,.4 .1,.44 .3,.6 M-.68,.02 C-.4,-.04 -.1,-.02 .1,.1' };
+  K.organ = function (g, kind, cx, cy, rx, ry, c) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, k = Math.min(rx, ry);
+    function at(p) { return p.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (_, x, y) { return (cx + x * rx).toFixed(1) + ',' + (cy + y * ry).toFixed(1); }); }
+    var G = S('g', { class: 'flat' }, g);
+    if (kind === 'glow') { S('ellipse', { cx: cx, cy: cy, rx: rx * 1.22, ry: ry * 1.16, fill: K.glow(c, .82) }, G); return G; }
+    if (kind === 'pool') { S('ellipse', { cx: cx, cy: cy + ry * .3, rx: rx * 1.6, ry: ry, fill: K.glow(c, .8) }, G); [1.3, .9, .5].forEach(function (s) { S('ellipse', { cx: cx, cy: cy + ry * .3, rx: rx * s, ry: ry * s * .6, fill: 'none', stroke: mx(c, 50, '#fff'), 'stroke-width': .8, 'stroke-opacity': .75 }, G); }); return G; }
+    if (kind === 'gut') { var w = ry * .5; A.tube(G, 'M' + (cx - rx * .8) + ',' + (cy - ry * .7) + ' H' + (cx + rx * .6) + ' a' + w + ',' + w * .92 + ' 0 0 1 0,' + w * 1.84 + ' H' + (cx - rx * .6) + ' a' + w + ',' + w * .92 + ' 0 0 0 0,' + w * 1.84 + ' H' + (cx + rx * .8), w * 1.5, mx(c, 66, 'var(--gut)'), { cap: 'round' }); return G; }
+    A.soft(G, at(ORG[kind]), DK, k * .3, .35, k * .16);
+    var L = A.solid(G, at(ORG[kind]), c, { ao: k * .7, aoo: .5, rim: Math.max(.7, k * .1), sw: .9, edge: mx(c, 58, DK) }); if (kind === 'fluid') L.setAttribute('opacity', .72); else if (/lung/.test(kind)) L.setAttribute('opacity', .84);
+    if (ORGIN[kind]) { A.line(L.inner, at(ORGIN[kind]), mx(c, 52, DK), Math.max(.7, k * .07), .7); A.line(L.inner, at(ORGIN[kind]), mx(c, 50, '#fff'), .5, .4).setAttribute('transform', 'translate(.5,.7)'); }
+    if (kind === 'fluid') A.line(L.inner, at('M-.94,-.22 C-.66,-.32 -.4,-.1 -.05,-.22 C.3,-.34 .62,-.08 .94,-.22'), '#fff', 1, .5);
+    return G;
+  };
+
   // 正面人形：造型在 Atlas.person（shell.js 末尾），这里只负责摆放、黄染和体征标记
   K.person = function (g, cx, top, sc, o) {
     o = o || {};
@@ -2200,17 +2231,18 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
           else S('path', { d: Sh.smooth([[px - 4, py], [px - 1, py - 3.5 - R() * 2], [px + 4, py - 1], [px + 3, py + 3], [px - 2, py + 3.5]], true), fill: '#6d2b6b', 'fill-opacity': .7 }, M);
         }
       } else if (kind === 'flush') {
-        S('ellipse', { cx: a[0], cy: a[1], rx: (m.rx || 16), ry: (m.ry || 10), fill: 'var(--lesion)', 'fill-opacity': m.op || .35 }, M);
+        S('ellipse', { cx: a[0], cy: a[1], rx: (m.rx || 16) * 1.2, ry: (m.ry || 10) * 1.2, fill: K.glow('var(--lesion)', Math.min(.9, (m.op || .35) * 1.7)), class: 'flat' }, M);
       } else if (kind === 'eschar') {
-        S('ellipse', { cx: a[0], cy: a[1], rx: 6.5, ry: 5, fill: 'var(--lesion)', 'fill-opacity': .45 }, M);
+        S('ellipse', { cx: a[0], cy: a[1], rx: 8.5, ry: 6.6, fill: K.glow('var(--lesion)', .85), class: 'flat' }, M);
         S('ellipse', { cx: a[0], cy: a[1], rx: 3.6, ry: 2.8, fill: '#231a17' }, M);
       } else if (kind === 'pain') {
         for (k = 0; k < 6; k++) { var an = k / 6 * 6.283 + .3; S('line', { x1: a[0] + Math.cos(an) * 6, y1: a[1] + Math.sin(an) * 6, x2: a[0] + Math.cos(an) * 12, y2: a[1] + Math.sin(an) * 12, stroke: 'var(--lesion)', 'stroke-width': 2, 'stroke-linecap': 'round' }, M); }
         S('circle', { cx: a[0], cy: a[1], r: 4, fill: 'var(--lesion)' }, M);
       } else if (kind === 'node') {
-        [[-4, -3], [4, 2], [-1, 6]].forEach(function (d) { S('ellipse', { cx: a[0] + d[0], cy: a[1] + d[1], rx: 3.6, ry: 2.8, fill: '#c98a5a', stroke: '#8a5530', 'stroke-width': .9 }, M); });
+        [[-4, -3], [4, 2], [-1, 6]].forEach(function (d) { S('ellipse', { cx: a[0] + d[0], cy: a[1] + d[1], rx: 3.8, ry: 3, fill: window.Atlas.grad('#c98a5a', { hi: 60, lo: 46 }), stroke: '#6e4022', 'stroke-width': .7, class: 'flat' }, M); });
       } else if (kind === 'organ') {
-        S('ellipse', { cx: a[0], cy: a[1], rx: m.rx || 14, ry: m.ry || 9, fill: m.color || '#9b3b2f', 'fill-opacity': .55, stroke: m.color || '#7a2a20', 'stroke-width': 1.2 }, M);
+        var lab = m.label || '', oc = m.color || '#9b3b2f', ok = /肝/.test(lab) ? 'liver' : /脾/.test(lab) ? 'spleen' : /胰/.test(lab) ? 'pancreas' : n === 'ruq' ? 'liver' : n === 'luq' ? 'spleen' : n === 'chestR' ? 'lungR' : n === 'chestL' ? 'lungL' : /腮腺/.test(lab) || oc === '#d9785a' ? 'parotid' : /腹水/.test(lab) ? 'fluid' : /腹泻/.test(lab) ? 'gut' : /疫水/.test(lab) ? 'pool' : 'glow';
+        K.organ(M, ok, a[0] + (n === 'ruq' ? 4 : 0), a[1], ok === 'liver' ? Math.max(18, m.rx || 0) : ok === 'spleen' ? Math.max(9, m.rx || 0) : m.rx || 14, ok === 'liver' ? Math.max(12, m.ry || 0) : ok === 'spleen' ? Math.max(12, m.ry || 0) : m.ry || 9, oc);
       } else if (kind === 'ring') {
         S('circle', { cx: a[0], cy: a[1], r: r, fill: 'none', stroke: m.color || 'var(--acc)', 'stroke-width': 2.2, 'stroke-dasharray': m.dash || null }, M);
       }
@@ -3000,19 +3032,31 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
   }
 
   /* ---------- 药物 ---------- */
+  /* ---------- 增生的前列腺横断面：外科包膜、受压的外周带、移行带结节（腺泡）、尿道裂隙、尿道周围平滑肌。返回 set(rx, ry)、u(rx, ry)、m(rx, ry, 粗细) ---------- */
+  function plProst(g, cx, cy) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, PZ = mx('var(--cn)', 46, '#b98a86'), TZ = mx('var(--cn)', 26, '#c08d80'), G = S('g', { class: 'flat' }, g), W = S('g', null, G), sd = 5, k, j; function R() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+    var O = 'M0,-70 C36,-80 80,-54 83,-4 C85,42 52,75 20,72 C10,71 6,66 0,66 C-6,66 -10,71 -20,72 C-52,75 -85,42 -83,-4 C-80,-54 -36,-80 0,-70 Z', B = A.solid(W, O, PZ, { ao: 15, aoo: .5, rim: 2.4, sw: 1.8, edge: mx(PZ, 52, '#fff') }), a = '', I;
+    for (k = 0; k < 26; k++) { var t = .25 + k * .106; a += 'M' + (Math.cos(t) * 60).toFixed(1) + ',' + (Math.sin(t) * 54 + 4).toFixed(1) + 'L' + (Math.cos(t) * 77).toFixed(1) + ',' + (Math.sin(t) * 66 + 3).toFixed(1); } A.line(B.inner, a, mx(PZ, 62, DK), 1.6, .5); A.line(B.inner, a, mx(PZ, 50, '#fff'), .8, .45).setAttribute('transform', 'translate(1.2,.8)');
+    I = A.solid(W, 'M0,-60 C34,-68 66,-46 68,-8 C68,28 40,52 12,50 C6,50 3,46 0,46 C-3,46 -6,50 -12,50 C-40,52 -68,28 -68,-8 C-66,-46 -34,-68 0,-60 Z', TZ, { ao: 10, aoo: .5, rim: 1.6, sw: 1.8, edge: mx(TZ, 46, '#f3dcd2') });
+    [[-40, -28, 20], [-45, 8, 19], [-25, 32, 14], [-24, -44, 12], [-22, -8, 14], [40, -30, 19], [46, 6, 20], [24, 33, 14], [22, -46, 11], [23, -6, 13]].forEach(function (n) { var N = A.solid(I.inner, A.ell(n[0], n[1], n[2], n[2] * .92), mx(TZ, 84, '#f0c8ba'), { ao: n[2] * .4, aoo: .45, rim: 1.2, sw: 1.1, edge: mx(TZ, 56, DK) }), s = ''; for (j = 0; j < n[2] * .7; j++) { var q = R() * 6.28, z = Math.sqrt(R()) * n[2] * .8, r = 1.3 + R() * 1.7; s += 'M' + (n[0] + Math.cos(q) * z - r).toFixed(1) + ',' + (n[1] + Math.sin(q) * z).toFixed(1) + 'a' + r.toFixed(1) + ',' + (r * .8).toFixed(1) + ' 0 1 0 ' + (2 * r).toFixed(1) + ',0a' + r.toFixed(1) + ',' + (r * .8).toFixed(1) + ' 0 1 0 ' + (-2 * r).toFixed(1) + ',0'; } S('path', { d: s, fill: mx(TZ, 40, DK), 'fill-opacity': .5, stroke: '#8d5a86', 'stroke-width': .7, 'stroke-opacity': .8 }, N.inner); });
+    var m0 = S('ellipse', { cx: cx, cy: cy, fill: 'none', stroke: mx('var(--musc)', 48, DK) }, G), m1 = S('ellipse', { cx: cx, cy: cy, fill: 'none', stroke: 'var(--musc)' }, G), m2 = S('ellipse', { cx: cx, cy: cy, fill: 'none', stroke: mx('var(--musc)', 58, '#ffd0c0'), 'stroke-dasharray': '7 4', 'stroke-opacity': .6 }, G), U0 = S('path', { fill: mx('var(--muc)', 86, '#fff1ea'), stroke: mx('var(--muc)', 44, DK), 'stroke-width': 1 }, G), U1 = S('path', { fill: '#201408', stroke: URI, 'stroke-width': 1.6 }, G);
+    function slit(rx, ry) { return 'M' + cx + ',' + (cy - ry) + ' C' + (cx + rx * 1.1) + ',' + (cy - ry * .5) + ' ' + (cx + rx * 1.1) + ',' + (cy + ry * .5) + ' ' + cx + ',' + (cy + ry) + ' C' + (cx - rx * 1.1) + ',' + (cy + ry * .5) + ' ' + (cx - rx * 1.1) + ',' + (cy - ry * .5) + ' ' + cx + ',' + (cy - ry) + ' Z'; }
+    var api = { g: G, set: function (rx, ry) { W.setAttribute('transform', 'translate(' + cx + ',' + cy + ') scale(' + (rx / 82).toFixed(3) + ',' + (ry / 74).toFixed(3) + ')'); }, u: function (rx, ry) { U0.setAttribute('d', slit(rx + 5, ry + 6)); U1.setAttribute('d', slit(rx, ry)); }, m: function (rx, ry, w) { [[m0, w + 2], [m1, w], [m2, w * .5]].forEach(function (q) { q[0].setAttribute('rx', rx); q[0].setAttribute('ry', ry); q[0].setAttribute('stroke-width', w ? q[1] : 0); }); } };
+    api.set(82, 74); api.u(5, 24); api.m(14, 32, 0); return api;
+  }
   function drawDrug(g, q) {
     var W = [['α₁ 受体拮抗剂', C.blue, '松开平滑肌'], ['5α 还原酶抑制剂', C.purple, '让腺体缩小']], E = [];
-    W.forEach(function (w, i) { var x = 20 + i * 466, G = S('g', null, g), cx = x + 330; S('rect', { x: x, y: 52, width: 454, height: 196, rx: 14, class: 'pc' }, G); K.text(G, x + 18, 86, w[0], { size: 21, bold: true, color: w[1] }); K.text(G, x + 18, 118, w[2], { size: 17, bold: true }); var o = { i: i, cx: cx, p: S('ellipse', { cx: cx, cy: 150, fill: PRO, stroke: 'var(--cn)', 'stroke-width': 3 }, G), m: S('ellipse', { cx: cx, cy: 150, fill: 'none', stroke: 'var(--musc)', 'stroke-width': 9, 'stroke-dasharray': '10 4' }, G), u: S('ellipse', { cx: cx, cy: 150, fill: '#2a2214', stroke: URI, 'stroke-width': 3 }, G), t: K.text(G, x + 18, 172, '', { size: 23, bold: true, color: w[1] }) }; X.rich(G, x + 18, 204, ['特拉唑嗪、**坦索罗辛**', '**非那雄胺**'][i], { size: 16, width: 220 }); K.text(G, x + 18, 232, ['数小时到数天见效', '约 3 个月见效，停药会复发'][i], { size: 14.5 }); E.push(o); q.show(G, 200 + i * 900); });
+    W.forEach(function (w, i) { var x = 20 + i * 466, G = S('g', null, g), cx = x + 330; S('rect', { x: x, y: 52, width: 454, height: 196, rx: 14, class: 'pc' }, G); K.text(G, x + 18, 86, w[0], { size: 21, bold: true, color: w[1] }); K.text(G, x + 18, 118, w[2], { size: 17, bold: true }); var o = { i: i, cx: cx, P: plProst(G, cx, 150), t: K.text(G, x + 18, 172, '', { size: 23, bold: true, color: w[1] }) }; X.rich(G, x + 18, 204, ['特拉唑嗪、**坦索罗辛**', '**非那雄胺**'][i], { size: 16, width: 220 }); K.text(G, x + 18, 232, ['数小时到数天见效', '约 3 个月见效，停药会复发'][i], { size: 14.5 }); E.push(o); q.show(G, 200 + i * 900); });
     var gr = K.grid(g, { x: 20, y: 260, cols: [130, 395, 395], rh: 38, hh: 0.1, size: 15, head: ['', '', ''], rows: [['作用', '降低膀胱颈和前列腺平滑肌张力', '阻止睾酮变成双氢睾酮'], ['体积', '不变', '缩小 20%–30%'], ['适合', '症状较轻、体积较小', '体积较大；和 α 受体拮抗剂联用更好'], ['副作用', '头晕、鼻塞、直立性低血压', '会影响 PSA 数值']], color: function (r, c) { return c === 1 ? C.blue : c === 2 ? C.purple : null; }, boldCell: function (r, c) { return r === 3 && c === 1 || r === 1 && c === 2; } }); q.show(gr.g, 2400); [0, 1, 2, 3].forEach(function (k) { q.at(3200 + k * 1200, function () { gr.hlRow(k); }); }); q.at(8200, function () { gr.hlRow(-1); });
     X.banner(g, q, 20, 428, 920, '怎么选', '想**快**用 α 受体拮抗剂；腺体**大**加 5α 还原酶抑制剂', 6000, { size: 16 }); q.show(K.text(g, 20, 500, '服 α 受体拮抗剂的老人起床要慢，防止直立性低血压跌倒。', { size: 15, bold: true }), 7000);
-    q.tick = function (t) { E.forEach(function (o) { var u = pr(t, o.i ? 1400 : 1000, o.i ? 8600 : 2800), r = o.i ? 82 - 17 * u : 82, h = o.i ? 74 - 15 * u : 74, L = 5 + (o.i ? 9 : 14) * u; o.p.setAttribute('rx', r); o.p.setAttribute('ry', h); o.m.setAttribute('rx', L + 13 + (o.i ? 0 : 5 * u)); o.m.setAttribute('ry', 34); o.m.setAttribute('stroke-width', o.i ? 8 : 12 - 6 * u); o.u.setAttribute('rx', L); o.u.setAttribute('ry', 24); o.t.textContent = o.i ? '第 ' + Math.max(1, Math.round(90 * u)) + ' 天' : '第 ' + Math.max(1, Math.round(3 * u)) + ' 天'; }); };
+    q.tick = function (t) { E.forEach(function (o) { var u = pr(t, o.i ? 1400 : 1000, o.i ? 8600 : 2800), r = o.i ? 82 - 17 * u : 82, h = o.i ? 74 - 15 * u : 74, L = 5 + (o.i ? 9 : 14) * u; o.P.set(r, h); o.P.m(L + 13 + (o.i ? 0 : 5 * u), 34, o.i ? 8 : 12 - 6 * u); o.P.u(L, 24); o.t.textContent = o.i ? '第 ' + Math.max(1, Math.round(90 * u)) + ' 天' : '第 ' + Math.max(1, Math.round(3 * u)) + ' 天'; }); };
   }
 
   /* ---------- 手术 ---------- */
   function drawOp(g, q) {
-    S('rect', { x: 20, y: 52, width: 300, height: 300, rx: 14, class: 'pc' }, g); var PR = S('ellipse', { cx: 170, cy: 186, fill: PRO, stroke: 'var(--cn)', 'stroke-width': 3.4 }, g), UR = S('ellipse', { cx: 170, cy: 186, rx: 5, fill: '#2a2214', stroke: URI, 'stroke-width': 3 }, g), N = K.text(g, 170, 84, '', { size: 25, bold: true, anchor: 'middle', color: C.acc }), CU = P(g, '', 'none', C.red, 4, { 'stroke-dasharray': '6 5' }), L = K.text(g, 170, 336, '', { size: 16.5, bold: true, anchor: 'middle' });
+    S('rect', { x: 20, y: 52, width: 300, height: 300, rx: 14, class: 'pc' }, g); var PX = plProst(g, 170, 186), N = K.text(g, 170, 84, '', { size: 25, bold: true, anchor: 'middle', color: C.acc }), CU = P(g, '', 'none', C.red, 4, { 'stroke-dasharray': '6 5' }), L = K.text(g, 170, 336, '', { size: 16.5, bold: true, anchor: 'middle' });
     var OP = [['经尿道切开（TUIP）', '<30 ml，且没有中叶增生', C.green, function (v) { return v < 30; }], ['经尿道切除（TURP）', '**≤80 ml**，标准术式', C.red, function (v) { return v >= 30 && v <= 80; }], ['经尿道汽化', '≤80 ml', C.teal, function (v) { return v >= 30 && v <= 80; }], ['经尿道剜除', '**>80 ml 首选**', C.purple, function (v) { return v > 80; }], ['开放摘除', '>80 ml 合并**巨大膀胱结石**', C.amber, function (v) { return v > 110; }]], RC = OP.map(function (o, i) { var y = 52 + i * 60.5, G = S('g', null, g), r = S('rect', { x: 332, y: y, width: 330, height: 54, rx: 12, 'stroke-width': 2 }, G); K.text(G, 348, y + 24, o[0], { size: 17, bold: true, color: o[2] }); X.rich(G, 348, y + 45, o[1], { size: 14.5, width: 306 }); q.show(G, 200 + i * 300); return r; }), u0 = null;
-    function set(v) { var r = 30 + v * .62, h = r * .86; PR.setAttribute('rx', r); PR.setAttribute('ry', h); UR.setAttribute('ry', h * .5); N.textContent = Math.round(v) + ' ml'; RC.forEach(function (r2, i) { var on = OP[i][3](v); r2.setAttribute('fill', on ? K.mix(OP[i][2], 24) : 'var(--pan)'); r2.setAttribute('stroke', on ? OP[i][2] : 'var(--line)'); }); var m = v < 30 ? 0 : v <= 80 ? 1 : 2, a = r * .7, b = h * .74; CU.setAttribute('d', m === 0 ? 'M170,186 L' + (170 - a) + ',' + (186 + b * .7) + ' M170,186 L' + (170 + a) + ',' + (186 + b * .7) : 'M' + (170 - a) + ',186 A' + a + ',' + b + ' 0 1 1 ' + (170 + a) + ',186 A' + a + ',' + b + ' 0 1 1 ' + (170 - a) + ',186'); L.textContent = ['只切开，不切除', '从尿道往外一片片切', '沿外科包膜整块剥下'][m]; }
+    function set(v) { var r = 30 + v * .62, h = r * .86; PX.set(r, h); PX.u(5, h * .5); N.textContent = Math.round(v) + ' ml'; RC.forEach(function (r2, i) { var on = OP[i][3](v); r2.setAttribute('fill', on ? K.mix(OP[i][2], 24) : 'var(--pan)'); r2.setAttribute('stroke', on ? OP[i][2] : 'var(--line)'); }); var m = v < 30 ? 0 : v <= 80 ? 1 : 2, a = r * .7, b = h * .74; CU.setAttribute('d', m === 0 ? 'M170,186 L' + (170 - a) + ',' + (186 + b * .7) + ' M170,186 L' + (170 + a) + ',' + (186 + b * .7) : 'M' + (170 - a) + ',186 A' + a + ',' + b + ' 0 1 1 ' + (170 + a) + ',186 A' + a + ',' + b + ' 0 1 1 ' + (170 - a) + ',186'); L.textContent = ['只切开，不切除', '从尿道往外一片片切', '沿外科包膜整块剥下'][m]; }
     if (Sh.mode !== 'shot') { Sh.addCtrlLabel('前列腺体积'); var I = Sh.E('input', { type: 'range', min: '20', max: '140', step: '2', value: '20', class: 'grow' }, Sh.ui.extra); I.addEventListener('input', function () { u0 = +I.value; set(u0); }); }
     X.stack(g, q, { x: 674, y: 52, w: 266, h: 300, t0: 2200, step: 1100, cards: [['手术指征六条', ['反复**尿潴留**', '反复**血尿**', '反复泌尿系**感染**', '**膀胱结石**', '继发**上尿路积水**', '合并**疝、严重痔、脱肛**'], C.red], ['药物无效', ['或不愿吃药，且明显影响生活'], C.amber]] });
     X.row(g, q, { x: 20, y: 364, w: 920, h: 162, fill: true, t0: 4800, step: 900, cards: [['TURP', ['目前外科治疗的**标准术式**', '从前列腺尿道面向包膜平面切'], C.red], ['剜除', ['沿外科包膜完全剜下再粉碎；**80 ml 以上首选**'], C.purple], ['不能耐受手术', ['支架、水蒸气消融、动脉栓塞、球囊扩张'], C.green], ['术后随访', ['拔管后 **4–6 周**第一次复查'], C.blue]] }); q.tick = function (t) { if (u0 == null) set(20 + 100 * pr(t, 800, 9000)); };

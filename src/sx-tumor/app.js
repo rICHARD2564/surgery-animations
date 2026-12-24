@@ -5,12 +5,23 @@
   var TUM = '#b0596f', TUMD = '#6f2f45', MASS = '#e0b15c';
 
   // 不规则轮廓：n 越大毛刺越多，amp 越大越不规则
+  /* ---------- 肿瘤：结节状肿块。轮廓由 d 给，页面照旧用 setAttribute('d', …) 改大小，里面的结节、血管跟着缩放 ---------- */
+  function plTumor(g, d, c, st, sm) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat' }, g), sd = 11, k, i, raw = G.setAttribute.bind(G); function R() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+    function box(q) { var n = q.match(/-?\d+(\.\d+)?/g).map(Number), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, j; for (j = 0; j < n.length; j += 2) { x0 = Math.min(x0, n[j]); x1 = Math.max(x1, n[j]); y0 = Math.min(y0, n[j + 1]); y1 = Math.max(y1, n[j + 1]); } return [(x0 + x1) / 2, (y0 + y1) / 2, Math.max(.5, (x1 - x0 + y1 - y0) / 4)]; }
+    var b = box(d), r = Math.max(b[2], b[2] < 3 ? 16 : 0), SH = A.soft(G, d, DK, Math.max(2, r * .16), .3, Math.max(1, r * .1)), M = A.solid(G, d, c, { ao: Math.max(3, r * .4), aoo: .6, rim: Math.max(.8, r * .07), sw: Math.max(.9, Math.min(1.8, r * .05)), edge: st && st !== 'none' && !/^#fff/i.test(st) ? st : mx(c, st ? 44 : 50, st ? '#fff' : DK) }), T = S('g', { transform: 'translate(' + b[0].toFixed(1) + ',' + b[1].toFixed(1) + ') scale(' + b[2].toFixed(2) + ')' }, M.inner), AO = M.querySelector('.at-ao');
+    [[.74, 10, .27], [.42, 6, .27], [0, 1, .27]].forEach(function (q) { for (k = 0; k < q[1]; k++) { var a = k / q[1] * 6.2832 + q[0] * 3 + (R() - .5) * .3, x = Math.cos(a) * q[0], y = Math.sin(a) * q[0], z = q[2] * (.86 + R() * .34); S('circle', { cx: x.toFixed(3), cy: y.toFixed(3), r: z.toFixed(3), fill: A.grad(mx(c, 82 + Math.round(R() * 3) * 6, '#e8a0a0'), { hi: 30, lo: 48 }), stroke: mx(c, 46, DK), 'stroke-width': .02, 'stroke-opacity': .42 }, T); S('ellipse', { cx: (x - z * .34).toFixed(3), cy: (y - z * .42).toFixed(3), rx: (z * .26).toFixed(3), ry: (z * .15).toFixed(3), fill: '#fff', 'fill-opacity': .12, transform: 'rotate(-32 ' + (x - z * .34).toFixed(3) + ' ' + (y - z * .42).toFixed(3) + ')' }, T); } });
+    A.line(T, 'M-.95,.2 C-.6,.1 -.5,-.2 -.2,-.16 C.1,-.12 .2,.2 .5,.12 M-.2,-.16 C-.16,-.5 .1,-.6 .16,-.9 M.5,.12 C.7,0 .8,-.3 .92,-.3 M-.1,.95 C-.06,.6 .2,.5 .5,.12 M-.5,-.12 C-.66,-.4 -.6,-.6 -.7,-.72', mx('var(--blood)', 62, DK), .045, .62);
+    if (sm) T.setAttribute('opacity', .3);   // 表面光滑的肿块，结节只隐约看得见
+    G.setAttribute = function (a, v) { if (a !== 'd') return raw(a, v); var q = box(v); SH.setAttribute('d', v); M.set(v); AO.setAttribute('stroke-width', Math.max(1.5, q[2] * .4).toFixed(1)); T.setAttribute('transform', 'translate(' + q[0].toFixed(1) + ',' + q[1].toFixed(1) + ') scale(' + q[2].toFixed(2) + ')'); };
+    return G;
+  }
   function blobD(cx, cy, r, amp, n, seed) {
     var p = [], i, m = 90; seed = seed || 0;
-    for (i = 0; i <= m; i++) { var a = i / m * 6.2832, rr = r * (1 + amp * .62 * Math.sin(a * n + seed) + amp * .38 * Math.sin(a * (n * 2 + 1) + seed * 2)); p.push((cx + Math.cos(a) * rr).toFixed(1) + ',' + (cy + Math.sin(a) * rr).toFixed(1)); }
+    for (i = 0; i <= m; i++) { var a = i / m * 6.2832, rr = r * (1 + amp * (1.5 * Math.pow(Math.abs(Math.sin(a * n / 2 + seed)), .7) - .95) + amp * .2 * Math.sin(a * 3 + seed * 2)); p.push((cx + Math.cos(a) * rr).toFixed(1) + ',' + (cy + Math.sin(a) * rr).toFixed(1)); }
     return 'M' + p.join(' L') + ' Z';
   }
-  function blob(g, cx, cy, r, amp, n, fill, stroke, seed, sw) { return S('path', { d: blobD(cx, cy, r, amp, n, seed), fill: fill, stroke: stroke || 'none', 'stroke-width': sw || 2 }, g); }
+  function blob(g, cx, cy, r, amp, n, fill, stroke, seed, sw) { if (fill === TUM) return plTumor(g, blobD(cx, cy, r, amp, n, seed), fill, stroke); return S('path', { d: blobD(cx, cy, r, amp, n, seed), fill: fill, stroke: stroke || 'none', 'stroke-width': sw || 2 }, g); }
 
   /* ---------- 良恶性 ---------- */
   function figBm(F, q) {
@@ -72,7 +83,7 @@
     var st = { t: 1, n: 0, m: 0, user: false }, L = {}, i;
     K.text(F, 28, 34, '拿乳腺癌试一遍（p91）', { size: 16, bold: true });
     S('path', { d: 'M40,60 H268 V336 C200,356 96,350 40,330 Z', fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.6 }, F); S('path', { d: 'M40,300 C100,318 200,320 268,304 V336 C200,356 96,350 40,330 Z', fill: '#c98d80', opacity: .75 }, F); K.text(F, 154, 334, '胸壁', { size: 13, anchor: 'middle', bold: true, color: '#3a1d18' });
-    var TM = blob(F, 140, 170, 20, .14, 8, TUM, TUMD, 2); L.t = K.text(F, 140, 174, '', { size: 16, bold: true, anchor: 'middle', color: '#fff' });
+    var TM = blob(F, 140, 170, 20, .14, 8, TUM, TUMD, 2); L.t = K.text(F, 140, 174, '', { size: 16, bold: true, anchor: 'middle', color: '#fdfdfd' }); L.t.style.paintOrder = 'stroke'; L.t.style.stroke = '#3a1020'; L.t.style.strokeWidth = '3.4px';
     var ND = [[250, 84], [284, 104], [262, 126], [300, 138], [236, 112], [286, 74]].map(function (p) { return S('circle', { cx: p[0], cy: p[1], r: 10, fill: '#d9c49a', stroke: '#8d6a3b', 'stroke-width': 1.6 }, F); }); L.n = K.text(F, 324, 108, '', { size: 16, bold: true, color: C.blue }); K.text(F, 324, 128, '淋巴结', { size: 13, cls: 't-mut' });
     S('path', { d: 'M276,190 H396 V330 H276 Z', fill: 'var(--pan)', stroke: 'var(--line)' }, F); K.text(F, 336, 212, '远处脏器', { size: 13.5, anchor: 'middle', cls: 't-mut' }); var OG = [['🫁', 306, 246], ['🦴', 364, 246], ['🧠', 306, 292]].map(function (o) { return K.icon(F, o[1], o[2], o[0], 28); }); K.text(F, 364, 298, '肝', { size: 17, bold: true, anchor: 'middle', color: 'var(--mot)' }); L.m = K.text(F, 336, 326, '', { size: 14.5, bold: true, anchor: 'middle' });
     L.box = S('rect', { x: 40, y: 366, width: 356, height: 84, rx: 14, 'stroke-width': 2.4 }, F); L.a = K.text(F, 218, 396, '', { size: 18, bold: true, anchor: 'middle' }); L.s = K.text(F, 218, 434, '', { size: 28, bold: true, anchor: 'middle' });
