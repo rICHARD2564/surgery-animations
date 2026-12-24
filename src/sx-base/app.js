@@ -28,8 +28,8 @@
       var x = 20 + i * 306, G = S('g', null, g); S('rect', { x: x, y: 54, width: 294, height: 330, rx: 14, class: 'pc' }, G); K.text(G, x + 147, 80, d[0], { size: 14.5, bold: true, anchor: 'middle', color: d[1] });
       S('rect', { x: x + 24, y: 96, width: 246, height: 270, rx: 60, fill: 'var(--skin)', stroke: 'var(--skin-edge)' }, G); var cx = x + 147, cy = 232, pts = [], n = 150, k; for (k = 0; k <= n; k++) { var u = k / n, a = u * 6.283 * 4, r = 10 + 98 * u; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r * .98]); } if (d[2] < 0) pts.reverse();
       var dd = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L'), p0 = S('path', { d: dd, fill: 'none', stroke: '#b5651d', 'stroke-width': 19, 'stroke-linecap': 'round', opacity: .55 }, G), len = p0.getTotalLength(); p0.setAttribute('stroke-dasharray', len); var br = S('circle', { r: 13, fill: '#fff', stroke: '#b5651d', 'stroke-width': 3 }, G);
-      if (i) { S('circle', { cx: cx, cy: cy, r: 13, fill: '#8a2f28' }, G); K.text(G, cx, cy + 34, '感染处', { size: 12.5, bold: true, anchor: 'middle' }); } else S('line', { x1: cx, x2: cx, y1: cy - 34, y2: cy + 34, stroke: '#8a2f28', 'stroke-width': 4 }, G);
-      if (!i) { var m = S('g', null, G); K.arrow(m, cx + 2, cy + 62, cx + 108, cy + 62, { color: 'var(--ink)', w: 2.4 }); K.text(m, cx + 56, cy + 82, '≥15 cm', { size: 15, bold: true, anchor: 'middle' }); q.show(m, 3600); }
+      if (i) { S('circle', { cx: cx, cy: cy, r: 13, fill: '#8a2f28' }, G); K.text(G, cx, cy + 34, '感染处', { size: 12.5, bold: true, anchor: 'middle', cls: 'halo' }); } else S('line', { x1: cx, x2: cx, y1: cy - 34, y2: cy + 34, stroke: '#8a2f28', 'stroke-width': 4 }, G);
+      if (!i) { var m = S('g', null, G); K.arrow(m, cx + 2, cy + 62, cx + 108, cy + 62, { color: 'var(--ink)', w: 2.4 }); K.text(m, cx + 56, cy + 82, '≥15 cm', { size: 15, bold: true, anchor: 'middle', cls: 'halo' }); q.show(m, 3600); }
       SP.push([p0, len, br, 400 + i * 2600]);
     });
     X.stack(g, q, { x: 634, y: 54, w: 306, h: 330, t0: 800, step: 1300, cards: [['消毒四条', ['由**中心向四周**；感染、肛门会阴手术由**外周向中心**', '碰过污染处的纱布**不得返擦**', '范围包括切口周围 **15 cm**', '切口可能延长，相应扩大范围'], C.green], ['用什么', ['2.5%–3% 碘酊，干后 70% 酒精涂两遍脱碘；或含活性碘、氯的专用消毒剂'], C.amber], ['什么时候', ['除局麻外，**麻醉后**再消毒'], C.blue]] });
@@ -60,8 +60,18 @@
     q.show(gr.g, 100); D.forEach(function (d, i) { q.at(700 + i * 1250, function () { gr.hlRow(i); }); }); q.at(9600, function () { gr.hlRow(-1); });
     X.banner(g, q, 20, 464, 920, '三个最', '**最常见**：发热反应；**最严重**：溶血反应；全麻病人溶血**最早的征象**：不明原因的血压下降和手术野渗血', 8800, { size: 15 });
   }
+  /* ---------- 小血管纵切：内皮细胞、红细胞；o.gap 列出受损、收缩的内皮 ---------- */
+  function plVessel(g, x, y, w, h, o) {
+    o = o || {}; var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat' }, g), sd = 23, i, r = h / 2; function R() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } R();
+    var d = 'M' + (x + r * .5) + ',' + y + ' H' + (x + w - r * .5) + ' C' + (x + w + r * .3) + ',' + (y + h * .2) + ' ' + (x + w + r * .3) + ',' + (y + h * .8) + ' ' + (x + w - r * .5) + ',' + (y + h) + ' H' + (x + r * .5) + ' C' + (x - r * .3) + ',' + (y + h * .8) + ' ' + (x - r * .3) + ',' + (y + h * .2) + ' ' + (x + r * .5) + ',' + y + ' Z', L = A.solid(G, d, mx('var(--blood)', 60, DK), { ao: Math.min(26, h * .4), aoo: .55, rim: 0, sw: 0 });
+    var n = Math.round(w * h / 460), RB = S('g', { opacity: o.rbc == null ? 1 : o.rbc }, L.inner); for (i = 0; i < n; i++) { var cx = x + 8 + (i + R() * .8) * (w - 16) / n, cy = y + h * (.2 + R() * .6), rx = 6.4, ry = 3.4 + R() * 2.4, a = (R() - .5) * 70; var E = S('g', { transform: 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + a.toFixed(0) + ')' }, RB); S('ellipse', { rx: rx, ry: ry, fill: '#cf4a40', stroke: '#7a1f1c', 'stroke-width': .8 }, E); S('ellipse', { rx: rx * .46, ry: ry * .44, fill: '#9c2c28' }, E); }
+    var N = o.n || Math.round(w / 38), cw = (w - r * .6) / N; [0, 1].forEach(function (b) { for (i = 0; i < N; i++) {   // 内皮：梭形，核向腔内突
+      if (!b && o.hole && x + r * .3 + (i + .5) * cw > o.hole[0] && x + r * .3 + (i + .5) * cw < o.hole[1]) continue; var bad = o.gap && o.gap.indexOf(b * 100 + i) >= 0, sh = bad ? cw * .24 : 1.2, x0 = x + r * .3 + i * cw + sh, x1 = x + r * .3 + (i + 1) * cw - sh, k = b ? -1 : 1, yy = b ? y + h : y, m = (x0 + x1) / 2, t = bad ? 7 : 6; var c = bad ? '#e07a5c' : mx('#e3a79a', 84, 'var(--pan)');
+      A.solid(G, 'M' + x0 + ',' + yy + ' C' + (x0 + cw * .2) + ',' + (yy - k * 3) + ' ' + (x1 - cw * .2) + ',' + (yy - k * 3) + ' ' + x1 + ',' + yy + ' C' + (m + cw * .26) + ',' + (yy + k * 2.4) + ' ' + (m + cw * .16) + ',' + (yy + k * t) + ' ' + m + ',' + (yy + k * t) + ' C' + (m - cw * .16) + ',' + (yy + k * t) + ' ' + (m - cw * .26) + ',' + (yy + k * 2.4) + ' ' + x0 + ',' + yy + ' Z', c, { ao: 3, rim: 1, sw: .9 }); S('ellipse', { cx: m, cy: yy + k * 2.6, rx: Math.min(7, cw * .2), ry: 2.3, fill: '#6a3558', opacity: .9 }, G);
+    } }); return G;
+  }
   function figHemo(F, q) {
-    var n = 14, i, cells = [], G = S('g', null, F); S('rect', { x: 20, y: 66, width: 380, height: 92, rx: 46, fill: K.mix('var(--lesion)', 26), stroke: 'var(--blood)', 'stroke-width': 2 }, G);
+    var n = 14, i, cells = [], G = S('g', null, F); plVessel(G, 24, 66, 372, 92, { n: 10, rbc: 0 });
     for (i = 0; i < n; i++) { var c = S('g', null, G); S('ellipse', { rx: 13, ry: 10, fill: '#d8434b', stroke: '#8a1f28' }, c); S('ellipse', { rx: 6, ry: 4, fill: '#a92f37' }, c); cells.push([c, 44 + i * 26, 92 + (i % 3) * 20]); }
     var fr = []; for (i = 0; i < 40; i++) fr.push(S('circle', { r: 2.4, fill: '#ff8d8d', opacity: 0 }, G)); K.text(F, 210, 48, '误输 ABO 血型不合的血 → 红细胞在血管内破裂', { size: 14.5, bold: true, anchor: 'middle', color: C.red });
     // 尿管三格

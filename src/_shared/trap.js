@@ -90,39 +90,35 @@
     return { html: info(it), cap: AUTO ? '倒数 3 秒后揭晓答案' : '先作答，答完这里显示答案和题眼' };
   }
   function layout(it, fs, ofs) {
-    var lh = Math.round(fs * 1.55), olh = Math.round(ofs * 1.45);
-    var stem = Sh.wrap(it.q + '（　）', 434 / fs);
-    var y0 = 86, y = y0 + (stem.length - 1) * lh + 20;
-    var opts = it.o.map(function (o) {
-      var lines = Sh.wrap(o, 372 / ofs), h = 16 + lines.length * olh;
-      var p = { y: y, h: h, lines: lines }; y += h + 8; return p;
-    });
+    var lh = Math.round(fs * 1.6), olh = Math.round(ofs * 1.45), stem = Sh.wrap(it.q + '（　）', 440 / fs), y0 = 54 + Math.round(fs * 1.55), y = y0 + (stem.length - 1) * lh + Math.round(fs * .9);
+    var opts = it.o.map(function (o, i) { var lines = Sh.wrap(o, (isTrap(it, i) ? 362 : 392) / ofs), h = 14 + lines.length * olh, p = { y: y, h: h, lines: lines }; y += h; return p; });
     return { fs: fs, lh: lh, ofs: ofs, olh: olh, stem: stem, y0: y0, opts: opts, end: y };
   }
   function drawCard(it) {
-    var g = S('g', null, L.root);
-    S('rect', { x: 16, y: 14, width: 466, height: 512, rx: 14, fill: 'var(--pan2)', stroke: 'var(--line)' }, g);
-    var kd = KIND[it.kind] || KIND.recall, src = it.src || kd[1], pw = Math.min(330, tw(src) * 12.5 + 24);
-    S('rect', { x: 30, y: 27, width: pw, height: 24, rx: 12, fill: 'var(--pan)', stroke: kd[0], 'stroke-width': 1.3 }, g);
-    var tt = T(g, 30 + pw / 2, 44, src, { 'font-size': 12.5, 'text-anchor': 'middle', 'font-weight': 700 }); tt.style.fill = kd[0];
-    T(g, 466, 44, '第 ' + it.n + ' / ' + items.length + ' 题', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-mut' });
-    var sizes = [[17.5, 15.5], [16.5, 15], [15.5, 14.5], [14.5, 13.5], [13.5, 12.5], [12.5, 12]], lay;
-    for (var k = 0; k < sizes.length; k++) { lay = layout(it, sizes[k][0], sizes[k][1]); if (lay.end <= 494) break; }
+    var g = S('g', null, L.root), kd = KIND[it.kind] || KIND.recall, src = it.src || kd[1];
+    var tt = T(g, 26, 40, src, { 'font-size': 13, 'font-weight': 700 }); tt.style.fill = kd[0];
+    T(g, 468, 40, '第 ' + it.n + ' / ' + items.length + ' 题', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-mut' });
+    S('path', { d: 'M26,51 H468 M504,51 H934', class: 'qrule', fill: 'none' }, g); S('path', { d: 'M486,28 V516', class: 'qsplit', fill: 'none' }, g);
+    // 字号从大往小试，再把剩下的高度分给各个选项，版面不留大片空白
+    var sizes = [[20.5, 18], [19.5, 17.5], [18.5, 17], [17.5, 16.5], [17, 16], [16.5, 15.5], [16, 15], [15.5, 14.5], [14.5, 13.5], [13.5, 12.5], [12.5, 12]], lay, END = 488;
+    for (var k = 0; k < sizes.length; k++) { lay = layout(it, sizes[k][0], sizes[k][1]); if (lay.end <= END) break; }
+    var ex = Math.max(0, Math.min(20, (END - lay.end) / (it.o.length + .6))); lay.opts.forEach(function (p, i) { p.y += ex * (i + .3); p.h += ex; });
     var sg = S('g', { opacity: 0 }, g); st.intro.push(sg);
-    lay.stem.forEach(function (ln, i) { T(sg, 32, lay.y0 + i * lay.lh, ln, { 'font-size': lay.fs }); });
+    lay.stem.forEach(function (ln, i) { T(sg, 26, lay.y0 + i * lay.lh, ln, { 'font-size': lay.fs, class: 'qstem' }); });
     it.o.forEach(function (o, i) {
-      var p = lay.opts[i], cy = p.y + 8 + lay.olh / 2;
+      var p = lay.opts[i], cy = p.y + p.h / 2 - (p.lines.length - 1) * lay.olh / 2;
       var og = S('g', { opacity: 0, class: AUTO ? 'opt' : 'opt live' }, g); st.intro.push(og);
-      var r = S('rect', { x: 32, y: p.y, width: 434, height: p.h, rx: 10, fill: 'var(--pan)', stroke: 'var(--line)', 'stroke-width': 1.2 }, og);
-      var bc = S('circle', { cx: 52, cy: cy, r: 11.5, fill: 'var(--pan2)', stroke: 'var(--mut)', 'stroke-width': 1.2 }, og);
-      var bt = T(og, 52, cy + 4.6, LET[i], { 'font-size': 13, 'text-anchor': 'middle', 'font-weight': 700 });
-      p.lines.forEach(function (ln, j) { T(og, 72, cy + lay.ofs * .36 + j * lay.olh, ln, { 'font-size': lay.ofs }); });
+      var r = S('rect', { x: 26, y: p.y, width: 442, height: p.h, class: 'oq', fill: 'var(--pan)', stroke: 'var(--line)', 'stroke-width': 1.2 }, og);
+      S('path', { d: 'M26,' + p.y.toFixed(1) + ' H468' + (i === it.o.length - 1 ? ' M26,' + (p.y + p.h).toFixed(1) + ' H468' : ''), class: 'qline', fill: 'none' }, og);
+      var bc = S('circle', { cx: 42, cy: cy, r: 11.5, fill: 'none', stroke: 'var(--mut)', 'stroke-width': 1.1 }, og);
+      var bt = T(og, 42, cy + 4.6, LET[i], { 'font-size': 13, 'text-anchor': 'middle', 'font-weight': 700 });
+      p.lines.forEach(function (ln, j) { T(og, 64, cy + lay.ofs * .36 + j * lay.olh, ln, { 'font-size': lay.ofs }); });
       var tag = null;
-      if (isTrap(it, i)) { tag = T(og, 458, p.y + 14, '陷阱', { 'font-size': 11, 'text-anchor': 'end', 'font-weight': 700, opacity: 0 }); tag.style.fill = 'var(--acc)'; }
+      if (isTrap(it, i)) { tag = T(og, 462, p.y + p.h / 2 + 4, '陷阱', { 'font-size': 12, 'text-anchor': 'end', 'font-weight': 700, opacity: 0, class: 'halo' }); tag.style.fill = 'var(--acc)'; }
       if (!AUTO) og.addEventListener('click', function () { if (!st.revealed) reveal(i); });
       st.opts.push({ g: og, r: r, bc: bc, bt: bt, tag: tag });
     });
-    st.hint = T(g, 249, 515, AUTO ? '' : '点选项作答（也可按键盘 A–' + LET[it.o.length - 1] + '）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut', opacity: 0 });
+    st.hint = T(g, 247, 514, AUTO ? '' : '点选项作答（也可按键盘 A–' + LET[it.o.length - 1] + '）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut', opacity: 0 });
     st.intro.push(st.hint);
   }
   function isTrap(it, i) { return it.tm != null && [].concat(it.tm).indexOf(i) >= 0; }
@@ -142,39 +138,40 @@
     return out;
   }
   function drawRight(it) {
-    var g = S('g', null, L.root);
-    S('rect', { x: 494, y: 14, width: 450, height: 512, rx: 14, fill: 'var(--pan)', stroke: 'var(--line)' }, g);
-    var ph = S('g', null, g); st.ph = ph;
-    S('circle', { cx: 719, cy: 236, r: 62, fill: 'none', stroke: 'var(--line)', 'stroke-width': 6 }, ph);
+    var g = S('g', null, L.root), ph = S('g', null, g); st.ph = ph;
     if (AUTO) {
-      st.ring = S('circle', { cx: 719, cy: 236, r: 62, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 6, 'stroke-linecap': 'round', transform: 'rotate(-90 719 236)', 'stroke-dasharray': '389.6 389.6', 'stroke-dashoffset': 389.6 }, ph);
-      st.cd = T(ph, 719, 254, '?', { 'font-size': 52, 'text-anchor': 'middle', 'font-weight': 700 });
+      S('circle', { cx: 719, cy: 236, r: 58, fill: 'none', stroke: 'var(--line)', 'stroke-width': 2 }, ph);
+      st.ring = S('circle', { cx: 719, cy: 236, r: 58, fill: 'none', stroke: 'var(--brand)', 'stroke-width': 3.4, 'stroke-linecap': 'round', transform: 'rotate(-90 719 236)', 'stroke-dasharray': '389.6 389.6', 'stroke-dashoffset': 389.6 }, ph);
+      st.cd = T(ph, 719, 254, '?', { 'font-size': 50, 'text-anchor': 'middle', class: 'ttl' });
       T(ph, 719, 336, '先自己想一想，再看陷阱拆解', { 'font-size': 16, 'text-anchor': 'middle', class: 't-mut' });
     } else {
-      T(ph, 719, 254, '?', { 'font-size': 52, 'text-anchor': 'middle', 'font-weight': 700, class: 't-mut' });
-      T(ph, 719, 336, '先在左边作答', { 'font-size': 17, 'text-anchor': 'middle', 'font-weight': 700 });
-      T(ph, 719, 362, '作答后这里显示陷阱拆解和图解', { 'font-size': 14, 'text-anchor': 'middle', class: 't-mut' });
+      T(ph, 719, 262, '?', { 'font-size': 84, 'text-anchor': 'middle', class: 'ttl qmark' });
+      T(ph, 719, 318, '先在左边作答', { 'font-size': 17, 'text-anchor': 'middle', 'font-weight': 700 });
+      T(ph, 719, 344, '作答后这里显示陷阱拆解和图解', { 'font-size': 14, 'text-anchor': 'middle', class: 't-mut' });
     }
     var rc = S('g', null, g);
     var head = S('g', { opacity: 0 }, rc); st.rows.push(head);
-    T(head, 512, 44, '陷阱拆解', { 'font-size': 16, 'font-weight': 700 });
-    var lg = [['var(--ok)', '答案'], [it.neg ? 'var(--stt)' : 'var(--acc)', it.neg ? '正确表述' : '错误选项']], lx = 926;
-    lg.reverse().forEach(function (a) { var t = T(head, lx, 44, a[1], { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' }); lx -= tw(a[1]) * 12 + 6; S('circle', { cx: lx - 5, cy: 40, r: 5, fill: a[0] }, head); lx -= 18; });
-    var rows = rowsOf(it), dh = it.dh || 250, fs, y, built;
-    [15, 14.5, 14, 13.5, 13, 12.5, 12].some(function (f) {
-      fs = f; y = 58; built = rows.map(function (r) {
-        var bw = Math.max(24, tw(r.lab) * 12 + 12), w = 928 - (510 + bw + 8), lines = Sh.wrap(r.t, w / f);
-        var o = { r: r, y: y, bw: bw, lines: lines, lh: Math.round(f * 1.42) }; y += Math.max(24, (lines.length - 1) * o.lh + 22) + 6; return o;
+    T(head, 504, 41, '陷阱拆解', { 'font-size': 17, class: 'ttl' });
+    var lg = [['var(--ok)', '答案'], [it.neg ? 'var(--stt)' : 'var(--acc)', it.neg ? '正确表述' : '错误选项']], lx = 934;
+    lg.reverse().forEach(function (a) { var t = T(head, lx, 40, a[1], { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' }); lx -= tw(a[1]) * 12 + 6; S('circle', { cx: lx - 4, cy: 36, r: 4, fill: a[0] }, head); lx -= 18; });
+    var rows = rowsOf(it), dh = it.draw ? (it.dh || 250) : 0, lim = 516 - dh, fs, y, built;
+    (it.draw ? [16.5, 16, 15.5, 15, 14.5, 14, 13.5, 13, 12.5, 12] : [18, 17.5, 17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5, 13, 12.5, 12]).some(function (f) {
+      fs = f; y = 62; built = rows.map(function (r) {
+        var bw = Math.max(23, tw(r.lab) * 12.5 + 12), w = 932 - (504 + bw + 11), lines = Sh.wrap(r.t, w / f), lh = Math.round(f * 1.5);
+        var o = { r: r, y: y, bw: bw, lines: lines, lh: lh, h: Math.max(26, lines.length * lh + 4) }; y += o.h + 6; return o;
       });
-      return y + 4 <= 516 - dh;
+      return y + 2 <= lim;
     });
-    built.forEach(function (b) {
-      var rg = S('g', { opacity: 0 }, rc); st.rows.push(rg);
-      S('rect', { x: 510, y: b.y + 1, width: b.bw, height: 22, rx: 11, fill: b.r.col }, rg);
-      T(rg, 510 + b.bw / 2, b.y + 16.5, b.r.lab, { 'font-size': 12, 'text-anchor': 'middle', 'font-weight': 700, fill: 'var(--on)' });
-      b.lines.forEach(function (ln, j) { T(rg, 510 + b.bw + 8, b.y + 16.5 + j * b.lh, ln, { 'font-size': fs }); });
+    var sp = Math.max(0, Math.min(it.draw ? 9 : 20, (lim - y - (it.draw ? 26 : 10)) / (built.length + .5)));
+    built.forEach(function (b, i) {
+      var rg = S('g', { opacity: 0 }, rc), by = b.y + sp * i, ty = by + 4 + fs * 1.02; st.rows.push(rg);
+      if (i) S('path', { d: 'M504,' + (by - 3 - sp / 2).toFixed(1) + ' H934', class: 'qline', fill: 'none' }, rg);
+      S('rect', { x: 504, y: ty - fs * .36 - 11, width: b.bw, height: 22, rx: 2.5, fill: b.r.col }, rg);
+      T(rg, 504 + b.bw / 2, ty - fs * .36 + 4.4, b.r.lab, { 'font-size': 12.5, 'text-anchor': 'middle', 'font-weight': 700, fill: 'var(--on)' });
+      b.lines.forEach(function (ln, j) { T(rg, 504 + b.bw + 11, ty + j * b.lh, ln, { 'font-size': fs }); });
     });
-    var room = 516 - dh - (y + 4), top = Math.max(y + 4, 516 - dh - Math.max(0, room) * .42), sc = Math.min(1, (516 - top) / dh), dx = 508 + (422 - 422 * sc) / 2;
+    y += sp * (built.length - 1);
+    var room = lim - (y + 4), top = Math.max(y + 4, lim - Math.max(0, room) * .5), sc = Math.min(1, (516 - top) / (dh || 1)), dx = 508 + (422 - 422 * sc) / 2;
     st.dg = S('g', { opacity: 0, transform: 'translate(' + dx.toFixed(1) + ',' + top.toFixed(1) + ') scale(' + sc.toFixed(3) + ')' }, rc);
     if (it.draw) {
       var res = it.draw(st.dg, 422, dh, H) || {};
@@ -207,7 +204,7 @@
     st.hint.style.fill = choice >= 0 && choice !== it.a ? 'var(--acc)' : 'var(--ok)';
     st.hint.setAttribute('font-weight', 700);
     Sh.fade(st.ph, 0, 250);
-    if (Sh.ui && Sh.ui.cap) Sh.ui.cap.innerHTML = '<b>' + esc(it.name) + '：答案 ' + LET[it.a] + '</b><span>' + esc(it.key) + '</span>';
+    if (Sh.ui && Sh.ui.cap) Sh.ui.cap.innerHTML = '<b><i>题 ' + it.n + '</i>' + esc(it.name) + '：答案 ' + LET[it.a] + '</b><span>' + esc(it.key) + '</span>';
     if (choice >= 0 && !AUTO) { store[it.id] = choice === it.a ? 'ok' : 'no'; save(); marks(); }
     if (L.bReveal) L.bReveal.disabled = true;
     if (!AUTO) { var d = document.querySelector('.pane details'); if (d) d.open = true; }

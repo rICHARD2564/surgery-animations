@@ -43,10 +43,38 @@
   }
 
   /* ---------- 血管畸形 ---------- */
+  /* ---------- 颅内血管畸形：供血动脉、引流静脉和一团缠绕的畸形血管 ---------- */
+  function plAvm(F) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, R = 'var(--blood)', V = 'var(--vein)', G = S('g', { class: 'flat' }, F), sd = 23, k; function rn() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } rn();
+    A.shade(G, 'M150,164 C150,120 262,116 268,162 C270,208 168,222 150,164 Z', .5, 9);
+    A.tube(G, 'M262,148 C304,120 348,140 400,92', 19, V); A.tube(G, 'M254,178 C306,188 346,232 402,238', 13, V); A.tube(G, 'M20,300 C74,290 116,254 156,192', 13, R); A.tube(G, 'M20,330 C96,320 138,266 182,208', 8.5, R);
+    for (k = 0; k < 30; k++) {
+      var t = k / 30, a = rn() * 6.283, rr = (1 - t * .62) * (.62 + rn() * .4), x = 208 + 46 * rr * Math.cos(a), y = 166 + 36 * rr * Math.sin(a), P = [[x, y]], j, dir = rn() * 6.283; for (j = 0; j < 4; j++) { dir += (rn() - .35) * 2.3; x += 13 * Math.cos(dir); y += 11 * Math.sin(dir); var dx = (x - 208) / 50, dy = (y - 166) / 40, q = Math.hypot(dx, dy); if (q > 1) { x = 208 + 50 * dx / q; y = 166 + 40 * dy / q; dir += 1.7; } P.push([x, y]); }
+      A.tube(G, Sh.smooth(P, false), 5 + rn() * 3.4, [R, V, mx(R, 62, V)][k % 3], { cap: 'round' });
+    }
+  }
+  /* ---------- 颈动脉分叉：外膜、中膜、内膜和管腔 ---------- */
+  function plFork(F) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, R = 'var(--blood)', G = S('g', { class: 'flat' }, F), D = 'M160,346 L160,220 C156,190 128,160 108,56 L160,56 C172,120 196,160 204,176 C214,150 240,110 252,56 L306,56 C300,120 268,186 252,222 L252,346 Z';
+    S('rect', { x: 60, y: 60, width: 300, height: 282 }, S('clipPath', { id: 'forkC' }, G)); var I = S('g', { 'clip-path': 'url(#forkC)' }, G);
+    [[21, mx(R, 40, DK)], [19, mx('var(--musc)', 88, R)], [12, mx('var(--musc)', 74, DK)], [10.4, mx('var(--musc)', 78, '#ffd9c8')], [4.4, mx('#f3d3bd', 70, R)]].forEach(function (s) { S('path', { d: D, fill: 'none', stroke: s[1], 'stroke-width': s[0], 'stroke-linejoin': 'round' }, I); });
+    var q = A.solid(I, D, mx(R, 46, DK), { ao: 26, aoo: .6, rim: 0, sw: .9, edge: mx(R, 34, DK) }); A.soft(q.inner, 'M196,342 V226 C190,200 158,160 138,60 M214,342 V226 C226,196 260,150 276,60', '#ffb8a6', 7, .13, 4); q.top = I; return q;
+  }
+  // 粥样斑块：脂质核心 + 纤维帽。用 set 更新轮廓
+  function plPlaque(F) {
+    var A = window.Atlas, q = A.solid(F, 'M0,0 L1,1 L0,1 Z', '#dcb758', { ao: 9, aoo: .5, rim: 2, sw: 1.4, edge: '#7d5a12' }), cap = S('path', { d: 'M0,0', fill: 'none', stroke: '#f4e3b4', 'stroke-width': 4, 'stroke-opacity': .7 }, q.inner), g = '', sd = 31; function rn() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } rn();
+    for (var i = 0; i < 90; i++) g += 'M' + (200 + rn() * 110).toFixed(1) + ',' + (84 + rn() * 130).toFixed(1) + 'l' + (rn() * 3).toFixed(1) + ',' + (rn() * 3).toFixed(1); A.line(q.inner, g, '#8f6412', 2.2, .4); A.line(q.inner, g, '#fff4cf', 1.2, .55).setAttribute('transform', 'translate(3,2)');
+    return { setAttribute: function (k, d) { if (k === 'd') { q.set(d); cap.setAttribute('d', d); } } };
+  }
+  /* ---------- 瘤体：和主动脉同一种管壁质感；可改轮廓和颜色 ---------- */
+  function plSac(g, c) { return window.Atlas.solid(g, 'M0,0 L1,1 L0,1 Z', c || 'var(--blood)', { ao: 20, aoo: .5, rim: 3.4, sw: 1.4 }); }
+  function plBulge(g) {   // 顶替原来的椭圆：照旧 setAttribute(cx/cy/rx/ry) 和 style.fill
+    var q = plSac(g), p = { cx: 0, cy: 0, rx: 34, ry: 30 }, st = {}; Object.defineProperty(st, 'fill', { set: function (c) { q.body.style.fill = c; } });
+    return { style: st, setAttribute: function (k, v) { p[k] = +v; if (k === 'ry' || k === 'cy') q.set(window.Atlas.ell(p.cx, p.cy, p.rx, p.ry)); } };
+  }
   function figAvm(F, q) {
-    P(F, 'M24,250 C30,110 130,40 230,46 C330,52 396,130 396,250 Z', 'var(--brain)', 'var(--brain-edge)', 2.4); K.text(F, 60, 84, '大脑半球', { size: 14, bold: true });
-    P(F, 'M20,300 C80,290 120,250 150,196', 'none', 'var(--blood)', 13); P(F, 'M20,330 C100,320 140,262 176,206', 'none', 'var(--blood)', 8); P(F, 'M262,150 C320,130 370,150 402,96', 'none', 'var(--vein)', 19); P(F, 'M256,176 C310,190 350,236 404,238', 'none', 'var(--vein)', 13);
-    for (var k = 0; k < 16; k++) { var a = rnd(k) * 6.28, r = 18 + 34 * rnd(k + 20), x = 208 + r * Math.cos(a), y = 164 + r * .8 * Math.sin(a); P(F, 'M' + x + ',' + y + ' q' + (28 * (rnd(k + 3) - .5)) + ',' + (-26 * rnd(k + 5)) + ' ' + (26 * (rnd(k + 7) - .4)) + ',' + (12 * (rnd(k + 9) - .5)) + ' q' + (-22 * rnd(k + 11)) + ',' + (18 * rnd(k + 13)) + ' ' + (18 * (rnd(k + 15) - .5)) + ',' + (18 * rnd(k + 17)), 'none', k % 2 ? 'var(--blood)' : 'var(--vein)', 6, { 'stroke-linecap': 'round' }); }
+    P(F, 'M24,250 C30,110 130,40 230,46 C330,52 396,130 396,250 Z', 'var(--wm)', 'var(--brain-edge)', 1.6); F.lastChild.setAttribute('class', 'flat'); window.Atlas.ribbon(F, F.lastChild.getAttribute('d'), { w: 13, step: 44, len: 38, ao: 26, seed: 9, skip: function (x, y) { return y > 244; } }); K.text(F, 60, 84, '大脑半球', { size: 14, bold: true });
+    plAvm(F);
     q.show(X.tag(F, 60, 292, 26, 368, '供血动脉：粗大', { color: C.red, size: 14.5, anchor: 'start' }), 700); q.show(X.tag(F, 360, 142, 396, 300, '引流静脉：扩张', { color: C.blue, size: 14.5, anchor: 'end' }), 1500); q.show(X.tag(F, 208, 204, 210, 338, '畸形血管团，没有毛细血管', { color: C.purple, size: 14.5, anchor: 'middle' }), 2300); K.text(F, 210, 416, '血抄近路跑了，周围脑组织缺血（盗血）', { size: 15, bold: true, anchor: 'middle' }); K.text(F, 210, 442, '于是：出血、癫痫、进行性功能障碍', { size: 14.5, anchor: 'middle' });
     var RT = ['M20,300 C80,290 120,250 150,196 C180,150 230,170 262,150 C320,130 370,150 402,96', 'M20,330 C100,320 140,262 176,206 C210,180 230,170 256,176 C310,190 350,236 404,238'], DT = []; RT.forEach(function (d, i) { var p = P(F, d, 'none', 'none', 0), l = p.getTotalLength(); for (var j = 0; j < 9; j++) DT.push([S('circle', { r: 4, fill: '#fff', opacity: .85 }, F), p, l, j / 9]); });
     q.tick = function (t) { DT.forEach(function (d) { var u = (t / 1700 + d[3]) % 1, p = d[1].getPointAtLength(d[2] * u); d[0].setAttribute('cx', p.x.toFixed(1)); d[0].setAttribute('cy', p.y.toFixed(1)); }); };
@@ -70,8 +98,8 @@
 
   /* ---------- 缺血性卒中 ---------- */
   function figCea(F, q) {
-    var st = { v: 70 }, L = {}; K.text(F, 24, 28, '颈动脉分叉处的斑块', { size: 15, bold: true }); P(F, 'M170,330 L170,210 C170,190 150,170 130,130 L112,60 M170,330 L236,330', 'none', 'none', 0); P(F, 'M160,340 L160,220 C156,190 128,160 108,60 L160,60 C172,120 196,160 204,176 C214,150 240,110 252,60 L306,60 C296,130 262,190 252,220 L252,340 Z', 'color-mix(in srgb,var(--blood) 30%,var(--pan))', 'var(--blood)', 5);
-    var PQ = P(F, '', '#e2c15c', '#8a6a12', 2), PQ2 = P(F, '', '#e2c15c', '#8a6a12', 2); K.text(F, 104, 48, '颈外', { size: 14.5, bold: true }); K.text(F, 286, 48, '颈内', { size: 14.5, bold: true, color: C.red }); K.text(F, 206, 362, '颈总动脉', { size: 14.5, bold: true, anchor: 'middle' }); L.v = K.text(F, 352, 200, '', { size: 30, bold: true, anchor: 'middle' }); K.text(F, 352, 224, '狭窄率', { size: 14, anchor: 'middle' }); L.t = K.text(F, 210, 402, '', { size: 16, bold: true, anchor: 'middle' }); L.u = K.text(F, 210, 430, '', { size: 14.5, anchor: 'middle' });
+    var st = { v: 70 }, L = {}; K.text(F, 24, 28, '颈动脉分叉处的斑块', { size: 15, bold: true }); var FK = plFork(F);
+    var PQ = plPlaque(FK.top), PQ2 = plPlaque(FK.top); K.text(F, 104, 48, '颈外', { size: 14.5, bold: true }); K.text(F, 286, 48, '颈内', { size: 14.5, bold: true, color: C.red }); K.text(F, 206, 362, '颈总动脉', { size: 14.5, bold: true, anchor: 'middle' }); L.v = K.text(F, 352, 200, '', { size: 30, bold: true, anchor: 'middle' }); K.text(F, 352, 224, '狭窄率', { size: 14, anchor: 'middle' }); L.t = K.text(F, 210, 402, '', { size: 16, bold: true, anchor: 'middle' }); L.u = K.text(F, 210, 430, '', { size: 14.5, anchor: 'middle' });
     q.tick = function (t) { var v = 30 + 55 * pr(t, 500, 6800), w = 46 * v / 100; PQ.setAttribute('d', 'M296,90 C' + (294 - w * 1.0) + ',120 ' + (276 - w * 1.1) + ',150 254,212 C268,186 286,150 296,90 Z'); PQ2.setAttribute('d', 'M244,88 C' + (238 + w * .5) + ',120 ' + (218 + w * .8) + ',150 206,176 C218,150 236,118 244,88 Z'); L.v.textContent = Math.round(v) + '%'; L.v.style.fill = v < 50 ? C.green : v < 70 ? C.amber : C.red; L.t.textContent = v < 50 ? '药物、随访' : v < 70 ? '有症状者：可放支架或手术' : '≥70%：无症状也要处理'; L.t.style.fill = v < 50 ? C.green : v < 70 ? C.amber : C.red; L.u.textContent = v < 50 ? '' : '内膜切除（CEA）或支架成形（CAS）'; };
   }
 

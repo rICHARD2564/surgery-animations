@@ -50,15 +50,15 @@
   function drawCard(g, x, y, w, h, c, size, m, pad) {
     pad = pad || 0; h += pad;
     var col = c[2] || C.blue, G = S('g', null, g), b = [].concat(c[1] || []), mk = b.length > 1 && !(c[3] && c[3].nobullet);
-    var r = S('rect', { x: x, y: y, width: w, height: h, rx: 13, fill: K.mix(col, 7), stroke: K.mix(col, 50), 'stroke-width': 1.3 }, G);
+    var r = S('rect', { x: x, y: y, width: w, height: h, class: 'kc', fill: 'none' }, G); S('path', { d: 'M' + x + ',' + (y + .9) + ' H' + (x + w), stroke: col, class: 'krule', fill: 'none' }, G);
     var ty; y += pad / 2;
-    if (c[0]) { var tt = T(G, x + 13, y + Math.round(m.ts * 1.42), X.plain(c[0]), { 'font-size': m.ts, 'font-weight': 700 }); tt.style.fill = col; ty = y + Math.round(m.ts * 1.62) + 5 + Math.round(size * .92); }
+    if (c[0]) { var tt = T(G, x + 1, y + Math.round(m.ts * 1.42), X.plain(c[0]), { 'font-size': m.ts, 'font-weight': 700, class: 'ct' }); tt.style.fill = col; ty = y + Math.round(m.ts * 1.62) + 5 + Math.round(size * .92); }
     else ty = y + 7 + Math.round(size * .98);
     ty += Math.round((m.lh - size * 1.3) / 2);
     b.forEach(function (s, i) {
       var hl = col === C.amber ? C.acc : C.amber, ind = size * .86, n0 = X.lines('• ' + s, w - 26, size).length, y0 = ty;
-      if (mk && X.lines(s, w - 26 - ind, size).length <= n0) { S('circle', { cx: x + 13 + size * .26, cy: ty - size * .35, r: Math.max(2, size * .17), fill: col, 'fill-opacity': .9 }, G); X.rich(G, x + 13 + ind, ty, s, { size: size, lh: m.lh, width: w - 26 - ind, hl: hl }); ty = y0 + n0 * m.lh; }
-      else ty = X.rich(G, x + 13, ty, (mk ? '• ' : '') + s, { size: size, lh: m.lh, width: w - 26, hl: hl });
+      if (mk && X.lines(s, w - 26 - ind, size).length <= n0) { S('circle', { cx: x + 1 + size * .2, cy: ty - size * .35, r: Math.max(1.5, size * .125), fill: col }, G); X.rich(G, x + 1 + ind, ty, s, { size: size, lh: m.lh, width: w - 26 - ind, hl: hl }); ty = y0 + n0 * m.lh; }
+      else ty = X.rich(G, x + 1, ty, (mk ? '• ' : '') + s, { size: size, lh: m.lh, width: w - 26, hl: hl });
       if (i < b.length - 1) ty += BG;
     });
     y -= pad / 2; return { g: G, rect: r, x: x, y: y, w: w, h: h, bottom: y + h, color: col };
@@ -94,15 +94,15 @@
   X.bannerH = function (s, w, size) { size = size || 14; return X.lines(s, w - 78, size).length * Math.round(size * 1.45) + 15; };
   X.banner = function (g, q, x, y, w, label, s, ms, o) {
     o = o || {}; var c = o.color || C.acc, size = o.size || 14, h = X.bannerH(s, w, size), G = S('g', null, g);
-    S('rect', { x: x, y: y, width: w, height: h, rx: 10, fill: K.mix(c, 16), stroke: c, 'stroke-width': 1.8 }, G);
-    var a = T(G, x + 13, y + 7 + size, label, { 'font-size': size, 'font-weight': 700 }); a.style.fill = c;
+    S('rect', { x: x, y: y, width: w, height: h, class: 'kb', style: '--c:' + c }, G); S('rect', { x: x, y: y, width: 3, height: h, fill: c }, G);
+    var a = T(G, x + 14, y + 7 + size, label, { 'font-size': size, 'font-weight': 700, class: 'ct' }); a.style.fill = c;
     X.rich(G, x + 13 + K.tw(label) * size + 12, y + 7 + size, s, { size: size, lh: Math.round(size * 1.45), width: w - 78, bold: true, hl: c });
     if (q) q.show(G, ms || 0);
     return { g: G, h: h, bottom: y + h };
   };
   X.title = function (g, s, ref, exam) {
-    S('rect', { x: 24, y: 20, width: 4.5, height: 20, rx: 2.2, fill: 'url(#g-brand)' }, g); var t = T(g, 37, 36.5, s, { 'font-size': 19, class: 't-b' });
-    if (exam && exam.length) { var x = 37 + K.tw(s) * 19 + 14; [].concat(exam).forEach(function (e) { var p = K.pill(g, x, 34, e, { color: C.acc, size: 12, solid: true }); x += p.w + 6; }); }
+    var t = T(g, 24, 37.5, s, { 'font-size': 20.5, class: 'ttl' });
+    if (exam && exam.length) { var x = 24 + K.tw(s) * 21 + 16; [].concat(exam).forEach(function (e) { var p = K.pill(g, x, 34, e, { color: C.acc, size: 12, solid: true }); x += p.w + 6; }); }
     if (ref) T(g, 936, 36, '第 10 版 p' + ref, { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
     return t;
   };
@@ -156,9 +156,12 @@
   X.tag = function (g, px, py, lx, ly, s, o) {
     o = o || {}; var G = S('g', null, g), c = o.color || C.ink, left = lx < px, size = o.size || 12.5;
     if (o.anchor) left = o.anchor === 'end';
-    S('path', { d: 'M' + px + ',' + py + ' L' + (lx + (left ? 4 : -4)) + ',' + (ly - 4), fill: 'none', stroke: o.lc || 'var(--mut)', 'stroke-width': 1 }, G);
-    S('circle', { cx: px, cy: py, r: 2.2, fill: o.lc || c }, G);
-    String(s).split('\n').forEach(function (ln, i) { var t = T(G, lx, ly + i * Math.round(size * 1.3), ln, { 'font-size': i ? size - .5 : size, 'text-anchor': left ? 'end' : 'start', 'font-weight': i ? 400 : 700, class: i ? 't-mut halo' : 'halo' }); if (!i) t.style.fill = c; });
+    var ls = String(s).split('\n'), w = Math.max.apply(null, ls.map(function (l) { return K.tw(l); })) * size, x0 = left ? lx - w : lx, x1 = x0 + w, y1 = ly + (ls.length - 1) * Math.round(size * 1.3);
+    var ex = px > x1 + 6 ? x1 + 5 : px < x0 - 6 ? x0 - 5 : Math.min(x1 - 4, Math.max(x0 + 4, px)), ey = px > x1 + 6 || px < x0 - 6 ? ly - size * .35 : py > ly ? y1 + size * .42 : ly - size * 1.05, d = 'M' + px + ',' + py + ' L' + ex.toFixed(1) + ',' + ey.toFixed(1);
+    S('path', { d: d, fill: 'none', stroke: 'var(--halo)', 'stroke-width': 2.8, 'stroke-opacity': .55 }, G);
+    S('path', { d: d, fill: 'none', stroke: o.lc || 'var(--ink)', 'stroke-width': .9, 'stroke-opacity': .85 }, G);
+    S('circle', { cx: px, cy: py, r: 2.1, fill: o.lc || c, stroke: 'var(--halo)', 'stroke-width': .9 }, G);
+    ls.forEach(function (ln, i) { var t = T(G, lx, ly + i * Math.round(size * 1.3), ln, { 'font-size': i ? size - .5 : size, 'text-anchor': left ? 'end' : 'start', 'font-weight': i ? 400 : 700, class: i ? 't-mut halo' : 'halo' }); if (!i) t.style.fill = c; });
     return G;
   };
   window.Sx = X;

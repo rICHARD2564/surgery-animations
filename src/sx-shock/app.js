@@ -90,8 +90,18 @@
     q.tick = function (t) { CH.forEach(function (c) { var v = 10 * pr(t, c[2], c[2] + 2000); c[0].to(v); c[1].to(v); }); };
   }
 
+  /* ---------- 小血管纵切：内皮细胞、红细胞；o.gap 列出受损、收缩的内皮 ---------- */
+  function plVessel(g, x, y, w, h, o) {
+    o = o || {}; var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat' }, g), sd = 23, i, r = h / 2; function R() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } R();
+    var d = 'M' + (x + r * .5) + ',' + y + ' H' + (x + w - r * .5) + ' C' + (x + w + r * .3) + ',' + (y + h * .2) + ' ' + (x + w + r * .3) + ',' + (y + h * .8) + ' ' + (x + w - r * .5) + ',' + (y + h) + ' H' + (x + r * .5) + ' C' + (x - r * .3) + ',' + (y + h * .8) + ' ' + (x - r * .3) + ',' + (y + h * .2) + ' ' + (x + r * .5) + ',' + y + ' Z', L = A.solid(G, d, mx('var(--blood)', 60, DK), { ao: Math.min(26, h * .4), aoo: .55, rim: 0, sw: 0 });
+    var n = Math.round(w * h / 460), RB = S('g', { opacity: o.rbc == null ? 1 : o.rbc }, L.inner); for (i = 0; i < n; i++) { var cx = x + 8 + (i + R() * .8) * (w - 16) / n, cy = y + h * (.2 + R() * .6), rx = 6.4, ry = 3.4 + R() * 2.4, a = (R() - .5) * 70; var E = S('g', { transform: 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + a.toFixed(0) + ')' }, RB); S('ellipse', { rx: rx, ry: ry, fill: '#cf4a40', stroke: '#7a1f1c', 'stroke-width': .8 }, E); S('ellipse', { rx: rx * .46, ry: ry * .44, fill: '#9c2c28' }, E); }
+    var N = o.n || Math.round(w / 38), cw = (w - r * .6) / N; [0, 1].forEach(function (b) { for (i = 0; i < N; i++) {   // 内皮：梭形，核向腔内突
+      if (!b && o.hole && x + r * .3 + (i + .5) * cw > o.hole[0] && x + r * .3 + (i + .5) * cw < o.hole[1]) continue; var bad = o.gap && o.gap.indexOf(b * 100 + i) >= 0, sh = bad ? cw * .24 : 1.2, x0 = x + r * .3 + i * cw + sh, x1 = x + r * .3 + (i + 1) * cw - sh, k = b ? -1 : 1, yy = b ? y + h : y, m = (x0 + x1) / 2, t = bad ? 7 : 6; var c = bad ? '#e07a5c' : mx('#e3a79a', 84, 'var(--pan)');
+      A.solid(G, 'M' + x0 + ',' + yy + ' C' + (x0 + cw * .2) + ',' + (yy - k * 3) + ' ' + (x1 - cw * .2) + ',' + (yy - k * 3) + ' ' + x1 + ',' + yy + ' C' + (m + cw * .26) + ',' + (yy + k * 2.4) + ' ' + (m + cw * .16) + ',' + (yy + k * t) + ' ' + m + ',' + (yy + k * t) + ' C' + (m - cw * .16) + ',' + (yy + k * t) + ' ' + (m - cw * .26) + ',' + (yy + k * 2.4) + ' ' + x0 + ',' + yy + ' Z', c, { ao: 3, rim: 1, sw: .9 }); S('ellipse', { cx: m, cy: yy + k * 2.6, rx: Math.min(7, cw * .2), ry: 2.3, fill: '#6a3558', opacity: .9 }, G);
+    } }); return G;
+  }
   function figHemo(F, q) {
-    A.P(F, 'M20,96 L400,96', 'none', K.mix('var(--lesion)', 40), 46); A.P(F, 'M20,73 L188,73 M236,73 L400,73 M20,119 L400,119', 'none', 'var(--blood)', 3); var a = K.flow(F, 'M20,96 L205,96 C212,84 210,60 214,18', 12, { color: 'var(--lesion)', r: 5, period: 2600 }), b = K.flow(F, 'M20,104 L400,104', 9, { color: 'var(--lesion)', r: 5, period: 3400 });
+    plVessel(F, 16, 73, 390, 46, { n: 10, rbc: .5, hole: [190, 236] }); var a = K.flow(F, 'M20,96 L205,96 C212,84 210,60 214,18', 12, { color: 'var(--lesion)', r: 5, period: 2600 }), b = K.flow(F, 'M20,104 L400,104', 9, { color: 'var(--lesion)', r: 5, period: 3400 });
     K.text(F, 236, 40, '出血不停，补液补不满', { size: 13.5, bold: true, anchor: 'start', color: C.red });
     // 血红蛋白标尺
     var x = 74, Y = function (v) { return 410 - (v - 40) * 2.5; }, Z = [[40, 70, C.red, '低于 70 g/L', '输浓缩红细胞'], [70, 100, C.amber, '70–100 g/L', '看出血是否停止、代偿能力'], [100, 128, C.green, '高于 100 g/L', '不必输血']];

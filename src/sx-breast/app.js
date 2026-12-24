@@ -9,7 +9,7 @@
   /* ---------- 解剖与淋巴 ---------- */
   function figAnat(F, q) {
     // 正面：右侧画面为病人左乳
-    P(F, 'M20,40 C80,30 150,24 210,24 C270,24 340,30 400,40 L400,440 L20,440 Z', 'var(--skin)', 'none', 0, { opacity: .5 }); P(F, 'M210,40 V430', 'none', 'var(--bone)', 15, { opacity: .55 }); K.text(F, 210, 420, '胸骨', { size: 13, bold: true, anchor: 'middle', cls: 'halo' });
+    window.Atlas.chest(F, 210, 2.86, [[60, -30], [77, 62], [88, 160], [101, 262], [122, 350], [150, 440], [200, 600]], [20, 24, 380, 416]); P(F, 'M210,40 V430', 'none', 'var(--bone)', 15, { opacity: .55 }); K.text(F, 210, 420, '胸骨', { size: 13, bold: true, anchor: 'middle', cls: 'halo' });
     var B = S('g', null, F); S('ellipse', { cx: 150, cy: 262, rx: 92, ry: 88, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 2.4 }, B); for (var i = 0; i < 16; i++) { var a = i / 16 * 6.283; P(B, 'M150,262 L' + (150 + 76 * Math.cos(a)).toFixed(1) + ',' + (262 + 72 * Math.sin(a)).toFixed(1), 'none', 'var(--cb)', 1.6, { opacity: .6 }); } S('circle', { cx: 150, cy: 262, r: 20, fill: '#b06a5a' }, B); S('circle', { cx: 150, cy: 262, r: 8, fill: '#8a4438' }, B);
     P(F, 'M52,84 L148,150 L166,132 L78,66 Z', 'color-mix(in srgb,var(--musc) 75%,transparent)', 'var(--musc-edge)', 1.6); K.text(F, 112, 118, '胸小肌', { size: 13, bold: true, anchor: 'middle', cls: 'halo' });
     var N = [[[42, 128], [58, 146], [44, 164], [70, 168]], [[92, 92], [112, 96], [104, 134]], [[140, 74], [160, 82], [150, 60]], [[196, 186], [196, 226], [196, 270]]], CL = [C.red, C.amber, C.purple, C.blue], DT = [];

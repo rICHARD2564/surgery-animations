@@ -18,9 +18,9 @@
   }
   function figChild(F, q) {
     // 大人与小孩头身比例
-    K.person(F, 128, 60, .98, {}); var G = S('g', null, F), P = K.person(G, 296, 178, .62, {}); S('circle', { cx: 296, cy: 192, r: 28, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.3 }, G); S('path', { d: 'M268,190 C266,164 284,160 296,160 C308,160 326,164 324,190 C316,176 276,176 268,190 Z', fill: 'url(#g-hair)' }, G); S('circle', { cx: 286, cy: 194, r: 2, fill: '#3b2c22' }, G); S('circle', { cx: 306, cy: 194, r: 2, fill: '#3b2c22' }, G);
+    K.person(F, 128, 60, .98, {}); var G = S('g', null, F), P = K.person(G, 296, 178, .62, {}); Sh.headBase(G, 296, 192, 27, 32); [-1, 1].forEach(function (d) { Sh.eye(G, 296 + d * 11.5, 193, 6, { side: d }); }); window.Atlas.lips(G, 296, 210, 7);
     K.text(F, 128, 420, '成人', { size: 15, bold: true, anchor: 'middle' }); K.text(F, 296, 420, '小儿：头大腿短', { size: 15, bold: true, anchor: 'middle' });
-    q.show(X.tag(F, 318, 178, 336, 128, '9 +（12 − 年龄）', { color: C.red, size: 14, anchor: 'end' }), 1200); q.show(X.tag(F, 310, 340, 392, 446, '46 −（12 − 年龄）', { color: C.blue, size: 14, anchor: 'end' }), 2400);
+    q.show(X.tag(F, 318, 178, 336, 128, '9 +（12 − 年龄）', { color: C.red, size: 14, anchor: 'end' }), 1200); q.show(X.tag(F, 312, 344, 408, 380, '46 −（12 − 年龄）', { color: C.blue, size: 14, anchor: 'end' }), 2400);
   }
 
   /* ---------- 三度四分法 ---------- */

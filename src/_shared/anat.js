@@ -2,7 +2,53 @@
    图中方位按临床惯例：画面左侧 = 病人右侧 */
 (function () {
   'use strict';
-  var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, A = {}, uid = 0;
+  var A = window.Atlas, mx = A.mx, S = window.Shell.S, DK = A.DK;
+  /* ---------- 心脏四腔剖面（A.heart 坐标：房室环 y=14，室间隔 x=0，心尖约 (46,162)） ---------- */
+  A.heart = function (g, o) {
+    o = o || {}; var R = {}, VE = 'var(--h-ven)', AR = 'var(--h-art)', MU = 'var(--musc)', V = 'var(--vein)', B = 'var(--blood)', IV = '#efe2cf';
+    var G = S('g', { class: 'flat' }, g);
+    // 后方：下腔静脉、肺静脉、主动脉
+    R.ivc = A.tube(G, 'M-97,2 L-97,132', 27, V, { ends: [0, 1] });
+    A.tube(G, 'M158,-66 C142,-61 126,-55 98,-50', 15, B, { ends: [1, 0] }); A.tube(G, 'M159,-16 C142,-19 126,-24 98,-28', 15, B, { ends: [1, 0] });
+    A.tube(G, 'M17,-160 C18,-150 22,-142 28,-130', 12, B, { ends: [1, 0] }); A.tube(G, 'M47,-162 C46,-154 46,-148 47,-136', 10, B, { ends: [1, 0] }); A.tube(G, 'M76,-160 C72,-152 68,-146 63,-133', 10.5, B, { ends: [1, 0] });
+    R.ao = A.tube(G, 'M12,-14 C12,-70 6,-112 20,-128 C40,-146 78,-140 85,-108 C88,-92 88,-78 88,-60', 29, B);
+    R.pa = A.tube(G, 'M-24,-10 C-26,-56 -20,-84 14,-96 C34,-102 46,-98 64,-91', 25, V, { ends: [0, 1] }); A.tube(G, 'M-34,-97 C-22,-98 -8,-96 8,-92', 14, V, { ends: [1, 0] });
+    R.svc = A.tube(G, 'M-92,-156 C-91,-130 -92,-100 -94,-70', 27, V, { ends: [1, 0] });
+    // 心房：外壁连成一整块，腔再挖出来
+    var dA = 'M-108,-93 C-131,-88 -146,-62 -145,-34 C-144,-8 -132,14 -106,20 L98,20 C122,16 135,-8 134,-38 C133,-70 108,-95 70,-99 C46,-102 22,-96 2,-80 C-18,-98 -42,-104 -66,-101 C-82,-99 -94,-97 -108,-93 Z';
+    var am = A.solid(G, dA, MU, { ao: 12, rim: 2.6, edge: mx(MU, 48, DK), sw: 1.1 });
+    function atr(d, c) { return A.solid(am.inner, d, c, { ao: 22, aoo: .6, rim: 1.8, edge: mx(MU, 45, DK), sw: 1 }); }
+    var ra = atr('M-103,-85 C-122,-80 -136,-58 -135,-33 C-134,-9 -121,9 -100,12 L-12,12 C-8,-8 -8,-50 -11,-68 C-24,-84 -44,-93 -65,-92 C-80,-91 -91,-89 -103,-85 Z', VE);
+    var la = atr('M12,-66 C24,-82 46,-91 69,-89 C101,-85 123,-64 124,-37 C125,-11 111,9 92,12 L12,12 C8,-8 8,-48 12,-66 Z', AR); R.ra = ra.body; R.la = la.body;
+    ['M-128,-56 C-117,-53 -108,-48 -103,-40', 'M-131,-38 C-120,-36 -110,-31 -105,-24', 'M-129,-20 C-119,-19 -111,-14 -107,-8'].forEach(function (d) { A.line(ra.inner, d, mx(MU, 55, VE), 2.2, .5); });   // 梳状肌
+    S('ellipse', { cx: -17, cy: -34, rx: 5, ry: 12, fill: mx(VE, 62, DK), 'fill-opacity': .5 }, ra.inner);   // 卵圆窝
+    A.shade(la.inner, 'M112,-58 C122,-50 122,-18 110,-10 C104,-26 104,-44 112,-58 Z', .35, 4);   // 肺静脉开口
+    // 心室肌
+    var dV = 'M-128,12 C-133,58 -104,108 -56,137 C-28,153 6,170 40,167 C88,162 130,108 130,40 C130,28 127,19 121,11 C80,16 40,14 0,15 C-44,15 -90,16 -128,12 Z';
+    var vt = A.solid(G, dV, MU, { ao: 26, aoo: .5, rim: 3.4 });
+    ['M124,48 C120,92 90,140 48,158', 'M116,60 C110,98 84,136 50,150', 'M-120,44 C-112,86 -78,118 -36,140'].forEach(function (d) { A.line(vt.inner, d, mx(MU, 55, DK), 1, .28); });
+    // 心腔
+    function cav(d, c) { var q = A.solid(vt.inner, d, c, { ao: 18, aoo: .6, rim: 1.6, edge: mx(MU, 45, DK), sw: 1.2 }); return q; }
+    var dRV = 'M-115,17 C-118,58 -94,98 -52,121 C-40,128 -24,134 -17,127 C-11,118 -13,64 -13,17 Z', dLV = 'M16,17 C12,56 12,104 27,133 C33,143 44,145 53,137 C84,110 104,66 105,17 Z';
+    var rv = cav(dRV, VE), lv = cav(dLV, AR); R.rv = rv.body; R.lv = lv.body;
+    // 肉柱、乳头肌、腱索、瓣叶
+    ['M-98,64 C-90,66 -84,70 -80,76', 'M-84,88 C-76,88 -70,92 -66,98', 'M-60,110 C-54,106 -48,106 -42,110', 'M-13,92 C-22,92 -30,96 -36,104', 'M-13,66 C-20,67 -26,70 -30,75'].forEach(function (d) { A.line(rv.inner, d, mx(MU, 74, DK), 4.6, .6); A.line(rv.inner, d, mx(MU, 88, 'var(--hi)'), 2, .55); });
+    ['M18,96 C24,98 28,104 30,112', 'M92,72 C86,74 82,80 80,86', 'M30,130 C34,124 40,122 46,124', 'M74,108 C70,108 66,112 64,116'].forEach(function (d) { A.line(lv.inner, d, mx(MU, 74, DK), 4.6, .6); A.line(lv.inner, d, mx(MU, 88, 'var(--hi)'), 2, .55); });
+    function pap(I, d) { A.solid(I, d, MU, { ao: 6, rim: 1.4, sw: .8 }); }
+    function cho(I, a) { a.forEach(function (l) { A.line(I, l, IV, .8, .8); }); }
+    cho(rv.inner, ['M-70,72 L-86,32', 'M-70,72 L-74,34', 'M-69,72 L-58,34', 'M-28,84 L-48,34', 'M-28,84 L-38,32']); pap(rv.inner, 'M-90,102 C-84,88 -76,76 -70,70 C-66,78 -66,92 -72,108 Z'); pap(rv.inner, 'M-16,106 C-20,94 -25,86 -28,82 C-33,90 -34,102 -28,114 Z');
+    cho(lv.inner, ['M42,78 L30,32', 'M42,78 L42,36', 'M43,78 L52,38', 'M80,72 L70,38', 'M80,72 L82,34', 'M81,72 L93,30']); pap(lv.inner, 'M22,120 C28,102 36,86 42,76 C48,88 48,108 40,124 Z'); pap(lv.inner, 'M92,92 C90,82 85,74 80,70 C74,80 70,96 72,110 Z');
+    function leaf(d) { S('path', { d: d, fill: IV, stroke: mx(IV, 50, DK), 'stroke-width': .8, 'stroke-linejoin': 'round' }, G); }
+    leaf('M-116,11 C-104,14 -88,20 -74,37 C-90,32 -104,26 -116,19 Z'); leaf('M-10,11 C-22,14 -38,21 -50,38 C-36,33 -20,27 -10,20 Z');
+    leaf('M14,11 C28,14 44,22 55,40 C40,35 24,28 14,20 Z'); leaf('M107,11 C94,14 80,21 68,40 C82,35 98,27 107,19 Z');
+    // 房室沟脂肪
+    ['M-134,8 C-126,2 -118,6 -112,12 C-118,20 -128,20 -133,16 Z', 'M126,6 C118,2 110,6 104,12 C110,20 121,20 128,15 Z'].forEach(function (d) { A.solid(G, d, 'var(--fat)', { ao: 5, rim: 1.2, sw: .8 }); });
+    R.g = G; return R;
+  };
+})();
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, Atlas = window.Atlas, A = {}, uid = 0;
   function f(v) { return (+v).toFixed(1); }
   function grp(g, x, y, s) { return S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (s || 1) + ')' }, g); }
   function P(g, d, fill, stroke, sw, more) { var a = { d: d, fill: fill || 'none', stroke: stroke || 'none', 'stroke-width': sw || 0, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }; for (var k in more || {}) a[k] = more[k]; return S('path', a, g); }
@@ -60,7 +106,7 @@
     P(G, OUT, 'var(--bone)', 'var(--bone-edge)', 1.4);
     P(G, INN, 'color-mix(in srgb,var(--csf) 85%,var(--pan))', 'var(--dura)', 1.6);
     var cp = clipOf(G, INN), B = S('g', { 'clip-path': cp }, G), br = 'var(--brain)', be = 'var(--brain-edge)';
-    var cereb = P(B, '', br, be, 1.3), stem = P(B, '', 'color-mix(in srgb,var(--brain) 80%,var(--gm))', be, 1.3), hl = P(B, '', br, be, 1.5), hr = P(B, '', br, be, 1.5);
+    var cereb = P(B, '', br, be, 1.3), stem = P(B, '', 'color-mix(in srgb,var(--brain) 80%,var(--gm))', be, 1.3), hl = P(B, 'M0,0 L1,1 L0,1 Z', 'var(--wm)', be, 1.5, { class: 'flat' }), hr = P(B, 'M0,0 L1,1 L0,1 Z', 'var(--wm)', be, 1.5, { class: 'flat' }), RL = Atlas.ribbon(B, 'M0,0 L1,1 L0,1 Z', { w: 8, step: 27, len: 24, seed: 11, ao: 18, skip: function (x, y) { return x > -16 && y > 20 || y > 176; } }), RR = Atlas.ribbon(B, 'M0,0 L1,1 L0,1 Z', { w: 8, step: 27, len: 24, seed: 23, ao: 18, skip: function (x, y) { return x < 16 && y > 20 || y > 176; } });
     var gy = P(B, '', 'none', be, 1, { opacity: .75 }), vent = P(B, '', 'var(--csf)', 'var(--csf-edge)', 1), falx = P(B, '', 'none', 'var(--dura)', 2.4), tent = P(B, 'M-128,186 C-90,188 -58,176 -31,158 M128,186 C90,188 58,176 31,158', 'none', 'var(--dura)', 3);
     var mass = P(B, '', 'color-mix(in srgb,var(--acc) 60%,var(--pan))', 'var(--acc)', 1.6), hem = P(B, '', 'var(--blood)', 'none', 0), sub = P(B, '', 'var(--blood)', 'none', 0), n3 = P(B, '', 'none', 'var(--nerve)', 3.2);
     var api = { g: G, inner: B, st: { edh: 0, sdh: 0, shift: 0, uncus: 0, tonsil: 0, mass: 0, swell: 0 } };
@@ -72,7 +118,7 @@
       hl.setAttribute('d', 'M' + f(-3 + sh * .5) + ',14 C-70,12 -128,60 -129,126 C-129,150 -127,168 -124,181 C-92,184 -60,172 ' + f(-34 + sh * .15) + ',154 C' + f(-22 + sh) + ',146 ' + f(-8 + sh) + ',134 ' + f(-3 + sh) + ',118 Z');
       var tip = [L(34, 10, un), L(154, 178, un)];
       hr.setAttribute('d', 'M' + f(3 + sh * .5) + ',14 C70,12 ' + f(ox(60, 124)) + ',58 ' + f(ox(122, 129)) + ',122 C' + f(ox(150, 130)) + ',150 ' + f(ox(168, 127)) + ',168 124,181 C92,184 ' + f(62 - 6 * un) + ',' + f(172 + 6 * un) + ' ' + f(tip[0] + 14 * un) + ',' + f(tip[1] + 4 * un) + ' C' + f(tip[0] - 2 * un) + ',' + f(tip[1] + 2 * un) + ' ' + f(tip[0] - 4 * un) + ',' + f(tip[1] - 14 * un) + ' ' + f(L(26, 18, un) + sh * .4) + ',' + f(L(148, 150, un)) + ' C' + f(18 + sh) + ',142 ' + f(8 + sh) + ',134 ' + f(3 + sh) + ',118 Z');
-      gy.setAttribute('d', 'M-60,30 q8,14 -4,28 M-98,66 q18,6 20,22 M-118,112 q22,0 28,14 M-104,152 q16,-8 30,0 M-30,26 q-4,16 6,26' + ' M' + f(60 - e * .1) + ',30 q-8,14 4,28 M' + f(98 - e * .5 - c) + ',66 q-18,6 -20,22 M' + f(116 - e * .9 - c) + ',112 q-22,0 -28,14 M' + f(104 - e * .4 - c * .6) + ',152 q-16,-8 -30,0 M30,26 q4,16 -6,26');
+      RL.set(hl.getAttribute('d')); RR.set(hr.getAttribute('d')); if (0) gy.setAttribute('d', 'M-60,30 q8,14 -4,28 M-98,66 q18,6 20,22 M-118,112 q22,0 28,14 M-104,152 q16,-8 30,0 M-30,26 q-4,16 6,26' + ' M' + f(60 - e * .1) + ',30 q-8,14 4,28 M' + f(98 - e * .5 - c) + ',66 q-18,6 -20,22 M' + f(116 - e * .9 - c) + ',112 q-22,0 -28,14 M' + f(104 - e * .4 - c * .6) + ',152 q-16,-8 -30,0 M30,26 q4,16 -6,26');
       var vs = 1 - .55 * Math.max(st.shift, sw);
       vent.setAttribute('d', 'M' + f(-6 + sh) + ',84 C' + f(-26 + sh) + ',70 ' + f(-40 + sh) + ',74 ' + f(-44 + sh) + ',84 C' + f(-34 + sh) + ',86 ' + f(-20 + sh) + ',94 ' + f(-6 + sh) + ',98 Z M' + f(6 + sh) + ',84 C' + f(6 + 20 * vs + sh) + ',70 ' + f(6 + 34 * vs + sh) + ',74 ' + f(6 + 38 * vs + sh) + ',84 C' + f(6 + 28 * vs + sh) + ',86 ' + f(6 + 14 * vs + sh) + ',94 ' + f(6 + sh) + ',98 Z M' + f(-2.5 + sh) + ',106 L' + f(2.5 + sh) + ',106 L' + f(2 + sh) + ',130 L' + f(-2 + sh) + ',130 Z');
       falx.setAttribute('d', 'M0,10 C' + f(sh * .1) + ',40 ' + f(sh * .5) + ',62 ' + f(sh * .75) + ',78');
@@ -133,7 +179,7 @@
     var M = S('g', null, G);
     P(M, 'M-6,-14 L-6,72 L-26,96 M6,-14 L6,72 L26,96 M0,80 L-16,100 M0,80 L16,100', 'none', 'var(--mut)', 2.4);
     P(M, 'M-6,-14 L6,-14 L6,72 L-6,72 Z', 'color-mix(in srgb,var(--air) 70%,var(--pan2))', 'var(--mut)', 1.4); for (i = 0; i < 8; i++) P(M, 'M-5.5,' + (-6 + i * 10) + ' L5.5,' + (-6 + i * 10), 'none', 'var(--mut)', 1.4);
-    P(M, 'M-15,112 C-26,132 -24,166 -10,184 C10,200 44,198 48,178 C50,156 34,126 12,110 C4,104 -8,104 -15,112 Z', 'color-mix(in srgb,var(--blood) 62%,var(--pan))', 'var(--blood)', 1.6); P(M, 'M2,110 C0,88 12,78 20,88 C28,98 26,110 24,118', 'none', 'color-mix(in srgb,var(--blood) 80%,var(--pan))', 7);
+    Atlas.heartExt(S('g', { transform: 'translate(10,150) scale(.52)' }, M));
     var ribs = S('g', { opacity: o.ribs == null ? .55 : o.ribs }, G), RB = [];
     for (i = 0; i < 9; i++) { var yy = 34 + i * 21, wx = [52, 74, 86, 93, 98, 102, 104, 105, 104][i], pth = function (d) { return 'M' + d * 14 + ',' + (yy + (i > 5 ? 12 : 6)) + ' C' + d * (wx * .5) + ',' + (yy - 6) + ' ' + d * wx + ',' + (yy - 2) + ' ' + d * (wx + 3) + ',' + (yy + 15); }; RB.push([P(ribs, pth(-1), 'none', 'var(--bone-edge)', 4.6), P(ribs, pth(1), 'none', 'var(--bone-edge)', 4.6)]); }
     P(ribs, 'M-6,40 L6,40 L7,150 L0,164 L-7,150 Z', 'var(--bone)', 'var(--bone-edge)', 1.4); P(ribs, 'M-6,34 C-40,24 -70,26 -98,36 M6,34 C40,24 70,26 98,36', 'none', 'var(--bone-edge)', 6);
@@ -156,45 +202,54 @@
 
   /* ---------- 泌尿系正面（中线 x=0，宽约 220，高约 340） ---------- */
   A.uro = function (g, x, y, s, o) {
-    o = o || {}; var G = grp(g, x, y, s), hy = [o.hydroR || 0, o.hydroL || 0];
-    P(G, 'M-8,0 L-8,150 L-34,196 M8,0 L8,150 L34,196', 'none', 'color-mix(in srgb,var(--blood) 45%,var(--pan))', 9, { opacity: .5 });
-    var KD = 'M-58,20 C-84,16 -98,42 -96,70 C-95,98 -80,118 -60,112 C-48,108 -46,96 -52,84 C-58,72 -56,60 -50,50 C-44,36 -46,24 -58,20 Z';
-    var kr = P(G, KD, 'var(--kid)', 'var(--kid-edge)', 1.8), kl = P(G, KD, 'var(--kid)', 'var(--kid-edge)', 1.8, { transform: 'scale(-1,1)' });
+    o = o || {}; var G = grp(g, x, y, s), hy = [o.hydroR || 0, o.hydroL || 0], mx = Atlas.mx, DK = Atlas.DK, KD = 'var(--kid)', CO = 'var(--fat-edge)', i;
+    // 后方大血管：腹主动脉、下腔静脉、肾动静脉
+    var V = S('g', { class: 'flat', opacity: .82 }, G);
+    ['M-8,60 C-22,56 -36,58 -52,66', 'M-8,60 C6,55 28,54 52,64'].forEach(function (d) { Atlas.tube(V, d, 5.5, 'var(--vein)'); }); Atlas.tube(V, 'M-9,0 V150 C-9,164 -24,182 -36,198', 10, 'var(--vein)', { ends: [1, 0] }); Atlas.tube(V, 'M-9,146 C-8,162 8,184 22,200', 8, 'var(--vein)');
+    ['M8,52 C-10,50 -30,54 -52,62', 'M8,52 C22,49 38,52 52,59'].forEach(function (d) { Atlas.tube(V, d, 4, 'var(--blood)'); }); Atlas.tube(V, 'M8,0 V146 C8,162 24,182 36,198', 9.5, 'var(--blood)', { ends: [1, 0] }); Atlas.tube(V, 'M8,142 C7,160 -8,182 -20,198', 7.5, 'var(--blood)');
+    var KP = 'M-58,18 C-84,13 -100,40 -98,69 C-97,99 -80,121 -59,114 C-47,109 -45,96 -51,85 C-57,73 -56,61 -50,51 C-44,36 -45,23 -58,18 Z';
+    function kidney(m) {
+      var q = S('g', { transform: m < 0 ? 'scale(-1,1)' : null }, G);
+      Atlas.solid(q, 'M-60,20 C-70,2 -50,-4 -42,4 C-36,12 -42,24 -52,24 Z', 'var(--fat)', { ao: 6, rim: 1.4, sw: .9 });   // 肾上腺
+      var k = Atlas.solid(q, KP, KD, { ao: 13, aoo: .55, rim: 2.4, sw: 1.2 }), J = k.inner; Atlas.line(J, KP, mx(KD, 60, '#ffe6da'), 1.6, .5).setAttribute('transform', 'translate(3.4,1.6) scale(.965,.97)');
+      for (i = 0; i < 8; i++) {   // 肾锥体
+        var a = (100 + i * 23) * Math.PI / 180, cx = -61, cy = 67, c = Math.cos(a), t = Math.sin(a), rx = 29, ry = 40, px = -t, py = c, bx = cx + c * rx, by = cy + t * ry, ax = cx + c * 10, ay = cy + t * 16, w = 6.4;
+        P(J, 'M' + f(ax) + ',' + f(ay) + ' C' + f(ax + (bx - ax) * .5 + px * w * .5) + ',' + f(ay + (by - ay) * .5 + py * w * .5) + ' ' + f(bx + px * w) + ',' + f(by + py * w) + ' ' + f(bx + px * w * .8 + c * 1.5) + ',' + f(by + py * w * .8 + t * 1.5) + ' C' + f(bx + c * 5) + ',' + f(by + t * 5) + ' ' + f(bx + c * 5) + ',' + f(by + t * 5) + ' ' + f(bx - px * w * .8 + c * 1.5) + ',' + f(by - py * w * .8 + t * 1.5) + ' C' + f(bx - px * w) + ',' + f(by - py * w) + ' ' + f(ax + (bx - ax) * .5 - px * w * .5) + ',' + f(ay + (by - ay) * .5 - py * w * .5) + ' ' + f(ax) + ',' + f(ay) + ' Z', mx(KD, 58, '#3a0d08'), mx(KD, 36, DK), .7);
+        Atlas.line(J, 'M' + f(ax) + ',' + f(ay) + ' L' + f(bx) + ',' + f(by) + ' M' + f(ax + px) + ',' + f(ay + py) + ' L' + f(bx + px * 3.4) + ',' + f(by + py * 3.4) + ' M' + f(ax - px) + ',' + f(ay - py) + ' L' + f(bx - px * 3.4) + ',' + f(by - py * 3.4), mx(KD, 50, '#ffd8c8'), .6, .35);
+      }
+      return q;
+    }
+    var kr = kidney(1), kl = kidney(-1);
     function pelvis(h) { var a = 6 + 9 * h; return 'M-42,72 C-50,' + f(66 - a * .4) + ' -56,' + f(62 - a) + ' -66,' + f(56 - a) + ' C' + f(-74 - a * .5) + ',' + f(60 - a * .3) + ' ' + f(-76 - a * .6) + ',' + f(76 + a * .3) + ' -66,' + f(84 + a) + ' C-56,' + f(82 + a * .6) + ' -48,' + f(82 + a * .3) + ' -40,82 Z'; }
-    var ur = 'M-42,77 C-34,96 -34,120 -36,150 C-38,186 -40,214 -18,238', col = 'var(--fat-edge)';
-    var uR = P(G, ur, 'none', col, 5 + 6 * hy[0]), uL = P(G, ur, 'none', col, 5 + 6 * hy[1], { transform: 'scale(-1,1)' });
-    var pR = P(G, pelvis(hy[0]), 'var(--fat)', col, 1.4), pL = P(G, pelvis(hy[1]), 'var(--fat)', col, 1.4, { transform: 'scale(-1,1)' });
-    var urine = o.urine || 'var(--fat)', bl = P(G, '', 'var(--blad)', 'var(--blad-edge)', 3.4), fill = P(G, '', urine, 'none', 0, { opacity: .85 });
-    var pro = P(G, 'M-17,294 C-20,304 -14,316 0,317 C14,316 20,304 17,294 C10,290 -10,290 -17,294 Z', 'color-mix(in srgb,var(--cn) 45%,var(--pan))', 'var(--cn)', 1.4), uth = P(G, 'M0,288 L0,340', 'none', col, 4.6);
+    var ur = 'M-42,77 C-34,96 -34,120 -36,150 C-38,186 -40,214 -18,238', FT = 'filter:' + Sh.fx('tube', 1.35), UF = 'var(--ureter)';
+    var uR = P(G, ur, 'none', UF, 5.4 + 6 * hy[0], { style: FT, class: 'flat' }), uL = P(G, ur, 'none', UF, 5.4 + 6 * hy[1], { transform: 'scale(-1,1)', style: FT, class: 'flat' });
+    var PF = 'filter:' + Atlas.inner(5), pR = P(G, pelvis(hy[0]), 'var(--fat)', CO, 1.2, { style: PF, class: 'flat' }), pL = P(G, pelvis(hy[1]), 'var(--fat)', CO, 1.2, { transform: 'scale(-1,1)', style: PF, class: 'flat' });
+    var urine = o.urine || 'var(--fat)', bl = P(G, '', mx('var(--musc)', 64, 'var(--blad)'), mx('var(--musc)', 78, 'var(--blad)'), 7, { style: 'filter:' + Atlas.inner(8), class: 'flat' }), fill = P(G, '', urine, 'none', 0, { opacity: .9, style: 'filter:' + Atlas.inner(7), class: 'flat' });
+    var pro = P(G, 'M-18,293 C-22,304 -15,317 0,318 C15,317 22,304 18,293 C10,289 -10,289 -18,293 Z', mx('var(--cn)', 48, 'var(--musc)'), mx('var(--cn)', 50, DK), 1.2, { style: 'filter:' + Atlas.inner(5), class: 'flat' }), uth = P(G, 'M0,288 L0,340', 'none', UF, 5, { style: FT, class: 'flat' });
     var api = { g: G, kr: kr, kl: kl, uR: uR, uL: uL, pR: pR, pL: pL, bl: bl, fill: fill, pro: pro, uth: uth };
     api.set = function (v) { var u = v.full == null ? .5 : v.full, h = 24 + 26 * u, w = 38 + 8 * u; bl.setAttribute('d', 'M0,290 C-' + f(w) + ',290 -' + f(w + 6) + ',' + f(290 - h) + ' -' + f(w * .55) + ',' + f(290 - h * 1.5) + ' C-10,' + f(288 - h * 1.72) + ' 10,' + f(288 - h * 1.72) + ' ' + f(w * .55) + ',' + f(290 - h * 1.5) + ' C' + f(w + 6) + ',' + f(290 - h) + ' ' + f(w) + ',290 0,290 Z'); fill.setAttribute('d', 'M0,286 C-' + f(w - 6) + ',286 -' + f(w) + ',' + f(290 - h * .9) + ' -' + f(w * .9) + ',' + f(290 - h * .95) + ' L' + f(w * .9) + ',' + f(290 - h * .95) + ' C' + f(w) + ',' + f(290 - h * .9) + ' ' + f(w - 6) + ',286 0,286 Z'); return api; };
-    api.hydro = function (r, l) { pR.setAttribute('d', pelvis(r)); uR.setAttribute('stroke-width', f(5 + 6 * r)); pL.setAttribute('d', pelvis(l)); uL.setAttribute('stroke-width', f(5 + 6 * l)); };
+    api.hydro = function (r, l) { pR.setAttribute('d', pelvis(r)); uR.setAttribute('stroke-width', f(5.4 + 6 * r)); pL.setAttribute('d', pelvis(l)); uL.setAttribute('stroke-width', f(5.4 + 6 * l)); };
     // 结石：side 'R'|'L'，u 为输尿管上的位置 0–1；或直接给坐标
-    api.stone = function (side, u, r) { var pt = typeof u === 'number' ? uR.getPointAtLength(uR.getTotalLength() * u) : { x: u[0], y: u[1] }, sx = side === 'L' && typeof u === 'number' ? -pt.x : pt.x, Q = S('g', { transform: 'translate(' + f(sx) + ',' + f(pt.y) + ')' }, G); r = r || 5; P(Q, Sh.smooth([[-r, -1], [-r * .3, -r], [r * .8, -r * .7], [r, r * .4], [r * .1, r], [-r * .8, r * .6]], true), '#e9e3d2', '#6b5b3a', 1.4); return Q; };
+    api.stone = function (side, u, r) { var pt = typeof u === 'number' ? uR.getPointAtLength(uR.getTotalLength() * u) : { x: u[0], y: u[1] }, sx = side === 'L' && typeof u === 'number' ? -pt.x : pt.x, Q = S('g', { transform: 'translate(' + f(sx) + ',' + f(pt.y) + ')', class: 'flat' }, G); r = r || 5; P(Q, Sh.smooth([[-r, -1], [-r * .3, -r], [r * .8, -r * .7], [r, r * .4], [r * .1, r], [-r * .8, r * .6]], true), '#e9dfc2', '#6b5b3a', 1, { style: 'filter:' + Atlas.inner(3) }); return Q; };
     api.set({ full: o.full }); api.at = function (px, py) { return [x + px * s, y + py * s]; };
-    if (o.sides !== false) { T(G, -104, 10, '右', { 'font-size': 13, class: 't-mut' }); T(G, 92, 10, '左', { 'font-size': 13, class: 't-mut' }); }
+    if (o.sides !== false) { T(G, -110, 10, '右', { 'font-size': 13, class: 't-mut' }); T(G, 98, 10, '左', { 'font-size': 13, class: 't-mut' }); }
     return api;
   };
 
   /* ---------- 四腔心示意（宽约 300，高约 300；画面左 = 右心） ---------- */
   A.heart = function (g, x, y, s, o) {
-    o = o || {}; var G = grp(g, x, y, s), V = 'color-mix(in srgb,var(--vein) 34%,var(--pan))', R = 'color-mix(in srgb,var(--blood) 34%,var(--pan))', W = 'var(--musc)', E = 'var(--musc-edge)';
-    var api = { g: G };
-    // 大血管（先画，压在心腔后面）
-    api.svc = P(G, 'M-92,-150 L-92,-88', 'none', V, 26); P(G, 'M-105,-150 L-105,-80 M-79,-150 L-79,-84', 'none', 'var(--vein)', 1.6);
-    api.ivc = P(G, 'M-96,40 L-96,128', 'none', V, 26); P(G, 'M-109,30 L-109,128 M-83,40 L-83,128', 'none', 'var(--vein)', 1.6);
-    api.ao = P(G, 'M12,-20 C12,-70 6,-112 20,-128 C40,-146 78,-140 84,-108', 'none', R, 28); P(G, 'M-2,-24 C-2,-72 -10,-116 12,-138 C40,-162 96,-152 98,-108 M26,-24 C26,-70 22,-104 32,-116 C44,-128 66,-124 70,-108', 'none', 'var(--blood)', 1.6);
-    api.pa = P(G, 'M-24,-16 C-26,-56 -20,-84 14,-96 C34,-102 46,-98 60,-92', 'none', V, 24); P(G, 'M-36,-16 C-40,-66 -30,-96 10,-108 C36,-115 52,-110 66,-104 M-12,-18 C-14,-48 -8,-74 18,-84 C36,-90 46,-86 56,-80', 'none', 'var(--vein)', 1.6);
-    api.ra = P(G, 'M-48,-88 C-84,-100 -122,-78 -124,-36 C-124,-8 -108,8 -84,10 L-14,10 L-14,-76 C-24,-84 -36,-88 -48,-88 Z', V, 'var(--vein)', 3);
-    api.la = P(G, 'M36,-84 C74,-96 118,-74 118,-34 C118,-8 104,8 82,10 L14,10 L14,-72 C20,-80 28,-84 36,-84 Z', R, 'var(--blood)', 3);
-    api.rv = P(G, 'M-108,18 L-14,18 L-6,120 C-14,134 -30,138 -44,132 C-84,112 -108,70 -108,18 Z', V, W, 8);
-    api.lv = P(G, 'M14,18 L106,18 C112,76 82,128 34,150 C18,156 4,146 2,128 Z', R, W, 17);
-    api.sept = P(G, 'M0,18 L-2,126', 'none', W, 17); api.atr = P(G, 'M0,-74 L0,12', 'none', E, 7);
-    P(G, 'M-104,14 L-72,22 M-20,14 L-52,22', 'none', E, 4); P(G, 'M20,14 L50,24 M100,14 L70,24', 'none', E, 4);
+    o = o || {}; var G = grp(g, x, y, s), H = Atlas.heart(G, o), api = { g: G };
+    ['svc', 'ivc', 'ao', 'pa', 'ra', 'la', 'rv', 'lv'].forEach(function (k) { api[k] = H[k]; });
     api.at = function (px, py) { return [x + px * s, y + py * s]; };
-    if (o.label !== false) [['右心房', -70, -34, 'var(--vein)'], ['左心房', 66, -34, 'var(--blood)'], ['右心室', -58, 62, 'var(--vein)'], ['左心室', 56, 70, 'var(--blood)']].forEach(function (l) { var t = T(G, l[1], l[2], l[0], { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle' }); t.style.fill = 'color-mix(in srgb,' + l[3] + ' 60%,var(--ink))'; });
-    // 缺损口
-    api.hole = function (px, py, w, h) { return S('rect', { x: px - w / 2, y: py - h / 2, width: w, height: h, rx: 3, fill: 'var(--pan)', stroke: 'var(--sym)', 'stroke-width': 2 }, G); };
+    if (o.label !== false) [['右心房', -74, -30], ['左心房', 66, -30], ['右心室', -52, 60], ['左心室', 60, 62]].forEach(function (l) { T(G, l[1], l[2], l[0], { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', class: 'onfig' }); });
+    // 缺损口：把间隔挖通，两侧留圆钝的断端
+    api.hole = function (px, py, w, h) {
+      var Q = S('g', { class: 'flat' }, G), id = 'hg' + (++uid), lg = S('linearGradient', { id: id, x1: 0, y1: 0, x2: 1, y2: 0 }, Q);
+      S('stop', { offset: 0, style: 'stop-color:var(--h-ven)' }, lg); S('stop', { offset: 1, style: 'stop-color:var(--h-art)' }, lg);
+      S('rect', { x: px - w / 2 - 1, y: py - h / 2, width: w + 2, height: h, fill: 'url(#' + id + ')' }, Q);
+      [-1, 1].forEach(function (k) { S('path', { d: 'M' + (px - w / 2) + ',' + (py + k * h / 2) + ' Q' + px + ',' + (py + k * (h / 2 - 7)) + ' ' + (px + w / 2) + ',' + (py + k * h / 2), fill: 'var(--musc)', stroke: 'var(--sym)', 'stroke-width': 2, 'stroke-linecap': 'round' }, Q); });
+      return Q;
+    };
     return api;
   };
 
@@ -216,18 +271,20 @@
   /* ---------- 体表分区（正、背面，用于九分法）。每人高 340，中线 x=0 ---------- */
   // 返回 zones: [{id, el, name}]；id 前缀 f=前 b=后
   A.body9 = function (g, x, y, s, side, o) {
-    o = o || {}; var G = grp(g, x, y, s), Z = {}, front = side === 'f', p = side;
-    function z(id, d, name) { var e = P(G, d, 'var(--skin)', 'var(--skin-edge)', 1.4); e.setAttribute('data-z', p + id); Z[p + id] = { el: e, name: name }; return e; }
-    function two(id, d, name) { z(id + 'R', d, (front ? '右' : '左') + name); var m = d.replace(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g, function (_, a, b) { return f(-a) + ',' + b; }); z(id + 'L', m, (front ? '左' : '右') + name); }
-    z('head', front ? 'M-23,26 C-26,4 -14,-4 0,-4 C14,-4 26,4 23,26 C16,16 -16,16 -23,26 Z' : 'M0,-4 C16,-4 27,8 26,28 C25,42 14,54 0,54 C-14,54 -25,42 -26,28 C-27,8 -16,-4 0,-4 Z', '头（发部）');
-    if (front) z('face', 'M-23,26 C-16,16 16,16 23,26 C25,42 14,56 0,56 C-14,56 -25,42 -23,26 Z', '面');
-    z('neck', 'M-10,53 L10,53 L12,70 L-12,70 Z', '颈');
-    z('trunk', front ? 'M-12,70 L12,70 C30,72 44,74 46,84 L41,112 C38,140 35,164 36,196 L-36,196 C-35,164 -38,140 -41,112 L-46,84 C-44,74 -30,72 -12,70 Z' : 'M-12,70 L12,70 C30,72 44,74 46,84 L41,112 C38,140 35,160 36,182 L-36,182 C-35,160 -38,140 -41,112 L-46,84 C-44,74 -30,72 -12,70 Z', front ? '躯干前面' : '躯干后面');
-    if (front) z('peri', 'M-10,196 L10,196 L4,212 L-4,212 Z', '会阴'); else two('butt', 'M-1,183 L-36,183 C-40,196 -40,208 -36,216 L-1,216 Z', '臀');
-    two('uarm', 'M-46,84 C-54,82 -60,92 -62,108 L-68,138 L-54,142 L-42,112 Z', '上臂'); two('farm', 'M-68,138 L-54,142 L-60,184 L-72,182 Z', '前臂'); two('hand', 'M-73,183 L-59,185 C-58,198 -60,210 -66,212 C-74,212 -77,198 -73,183 Z', '手');
-    two('thigh', front ? 'M-36,197 L-11,197 L-4,213 L-6,266 L-31,266 C-36,240 -38,216 -36,197 Z' : 'M-36,217 L-3,217 L-6,266 L-31,266 C-35,248 -37,232 -36,217 Z', '大腿'); two('leg', 'M-31,267 L-6,267 L-10,322 L-24,322 C-30,302 -33,284 -31,267 Z', '小腿'); two('foot', 'M-24,323 L-10,323 L-9,336 C-16,342 -30,342 -30,334 Z', '足');
-    if (front) { S('circle', { cx: -8, cy: 32, r: 1.8, fill: '#3b2c22' }, G); S('circle', { cx: 8, cy: 32, r: 1.8, fill: '#3b2c22' }, G); P(G, 'M-6,44 Q0,47 6,44', 'none', '#a2574c', 1.5); }
-    return { g: G, z: Z, paint: function (id, c, op) { var q = Z[id]; if (q) { q.el.setAttribute('fill', c || 'var(--skin)'); q.el.setAttribute('fill-opacity', op == null ? 1 : op); } } };
+    o = o || {}; var G = grp(g, x, y, s), Z = {}, front = side === 'f', p = side, FG = Atlas.fig, cid = 'z9' + (++uid), PF = { cx: 0, top: 7, chin: 61.6, hw: 22.6, eyeY: 33, eyeX: 10, noseY: 43.4, mouthY: 50, mouthW: 7.4 };
+    P(S('clipPath', { id: cid }, G), FG.sil); var BG = S('g', { class: 'flat' }, G); Atlas.skinBody(BG, { back: !front });
+    var HB = 'M0,.5 C15,.5 26.5,11 25.6,31 C25,43 19,54 10.5,59.500 C4,62.500 -4,62.500 -10.5,59.500 C-19,54 -25,43 -25.6,31 C-26.5,11 -15,.5 0,.5 Z'.replace(/\.500/g, '.5');
+    if (front) { Atlas.faceBase(BG, PF, {}); Atlas.lips(BG, 0, 50, 7); Atlas.line(BG, 'M-6.8,50.2 Q0,51.6 6.8,50.2', '#6d2a26', .95); [-1, 1].forEach(function (k) { Atlas.eyeball(BG, k * 10, 33, 4.7, k); Atlas.brow(BG, k * 10.2, 26.8, 5.4, k); }); Atlas.faceHair(BG, PF); }
+    else { [-1, 1].forEach(function (k) { Atlas.solid(BG, 'M' + k * 22 + ',29 C' + k * 28 + ',26 ' + k * 29 + ',36 ' + k * 25 + ',43 Z', 'var(--skin)', { ao: 3, rim: .8, sw: .8 }); }); Atlas.solid(BG, HB, '#4a372e', { ao: 12, rim: 2.4, sw: .8, fill: 'url(#g-hair)' }); Atlas.line(BG, 'M0,3 C-9,14 -15,30 -12,52 M0,3 C-4,16 -6,34 -4,57 M0,3 C5,16 7,34 5,57 M0,3 C10,14 16,30 13,52 M-3,3 C-14,10 -21,22 -20,38 M4,3 C15,10 22,22 21,38', '#a98a74', .8, .32); }
+    function z(id, d, name, free) { var e = P(G, d, 'var(--skin)', 'var(--skin-edge)', .9, { class: 'flat z9', 'stroke-dasharray': '2.4 2' }); if (!free) e.setAttribute('clip-path', 'url(#' + cid + ')'); e.setAttribute('data-z', p + id); Z[p + id] = { el: e, name: name }; return e; }
+    function two(id, d, name) { z(id + 'R', d, (front ? '右' : '左') + name); z(id + 'L', Atlas.mir(d), (front ? '左' : '右') + name); }
+    if (front) { z('face', Atlas.facePath(PF), '面', 1); z('head', Atlas.hairPath(PF), '头（发部）', 1); G.insertBefore(Z.fface.el, null); G.insertBefore(Z.fhead.el, null); } else z('head', HB, '头（发部）', 1);
+    var nk = z('neck', 'M-15,54 L15,54 L17,71 L-17,71 Z', '颈'); G.insertBefore(nk, Z[p + 'head'].el); if (front) G.insertBefore(nk, Z.fface.el);
+    z('trunk', front ? 'M-17,71 L17,71 L41,75 L44,98 L41.4,111 L45,130 L46,205 L40.8,205 C30,212 14,219 6,221 L-6,221 C-14,219 -30,212 -40.8,205 L-46,205 L-45,130 L-41.4,111 L-44,98 L-41,75 Z' : 'M-17,71 L17,71 L41,75 L44,98 L41.4,111 L45,130 L45,188 L-45,188 L-45,130 L-41.4,111 L-44,98 L-41,75 Z', front ? '躯干前面' : '躯干后面');
+    if (front) z('peri', 'M-6,214 L6,214 L3,230 L-3,230 Z', '会阴'); else two('butt', 'M0,188 L-46,188 L-46,221 C-32,233 -12,233 0,227 Z', '臀');
+    two('uarm', 'M-41,75 L-64,70 L-82,150 L-50,157 L-41.4,111 L-44,98 Z', '上臂'); two('farm', 'M-82,150 L-50,157 L-54,199 L-84,199 Z', '前臂'); two('hand', 'M-86,199 L-50,199 L-50,240 L-86,240 Z', '手');
+    two('thigh', front ? 'M-46,205 L-40.8,205 C-30,212 -14,219 -6,221 L-2,228 L-2,284 L-46,284 Z' : 'M-46,221 C-32,233 -12,233 0,227 L0,284 L-46,284 Z', '大腿'); two('leg', 'M-46,284 L-2,284 L-2,327 L-46,327 Z', '小腿'); two('foot', 'M-46,327 L-2,327 L-2,346 L-46,346 Z', '足');
+    return { g: G, z: Z, paint: function (id, c, op) { var q = Z[id]; if (q) { q.el.setAttribute('fill', c || 'var(--skin)'); q.el.setAttribute('fill-opacity', (op == null ? 1 : op) * .8); } } };
   };
   // 每个小区占成人体表的百分比（九分法拆到前、后各一半；女性臀 6、足 6）
   A.pct = function (id, sex) {
@@ -250,18 +307,31 @@
 
   /* ---------- 颈前部与甲状腺（中线 x=0，宽约 260，高约 250） ---------- */
   A.neck = function (g, x, y, s, o) {
-    o = o || {}; var G = grp(g, x, y, s), api = { g: G }, i;
-    P(G, 'M-66,-10 C-62,26 -66,70 -78,120 C-94,150 -124,164 -140,172 L-140,236 L140,236 L140,172 C124,164 94,150 78,120 C66,70 62,26 66,-10 Z', 'var(--skin)', 'var(--skin-edge)', 1.3);
-    [-1, 1].forEach(function (d) { P(G, 'M' + d * 46 + ',-6 C' + d * 44 + ',50 ' + d * 50 + ',120 ' + d * 34 + ',206', 'none', 'color-mix(in srgb,var(--blood) 75%,var(--pan))', 9); P(G, 'M' + d * 58 + ',-6 C' + d * 57 + ',50 ' + d * 62 + ',120 ' + d * 46 + ',206', 'none', 'color-mix(in srgb,var(--vein) 70%,var(--pan))', 11); });
-    P(G, 'M-15,70 L15,70 L15,232 L-15,232 Z', 'color-mix(in srgb,var(--air) 60%,var(--pan2))', 'var(--mut)', 1.4); for (i = 0; i < 13; i++) P(G, 'M-14,' + (78 + i * 12) + ' Q0,' + (82 + i * 12) + ' 14,' + (78 + i * 12), 'none', 'var(--mut)', 2.4);
-    api.thc = P(G, 'M-25,8 L-22,46 C-14,56 14,56 22,46 L25,8 C16,14 6,14 0,22 C-6,14 -16,14 -25,8 Z', 'color-mix(in srgb,var(--csf) 60%,var(--pan))', 'var(--csf-edge)', 1.6); api.cri = P(G, 'M-17,58 Q0,64 17,58 L17,69 Q0,74 -17,69 Z', 'color-mix(in srgb,var(--csf) 60%,var(--pan))', 'var(--csf-edge)', 1.6);
+    o = o || {}; var G = grp(g, x, y, s), api = { g: G }, i, mx = Atlas.mx, DK = Atlas.DK, id = 'nk' + (++uid), MU = 'var(--musc)', CT = 'var(--cart)', B = S('g', { class: 'flat' }, G);
+    // 皮肤轮廓向下淡出，不留生硬的切边
+    var rg = S('radialGradient', { id: id + 'g', gradientUnits: 'userSpaceOnUse', cx: 0, cy: 74, r: 178 }, B); S('stop', { offset: .72, 'stop-color': '#fff' }, rg); S('stop', { offset: 1, 'stop-color': '#000' }, rg);
+    S('rect', { x: -200, y: -20, width: 400, height: 280, fill: 'url(#' + id + 'g)' }, S('mask', { id: id, maskUnits: 'userSpaceOnUse', x: -200, y: -20, width: 400, height: 280 }, B));
+    var M = S('g', { mask: 'url(#' + id + ')' }, B), sk = Atlas.solid(M, 'M-67,-12 C-62,20 -63,56 -69,88 C-75,114 -94,132 -122,143 C-146,152 -160,160 -170,176 L-176,250 L176,250 L170,176 C160,160 146,152 122,143 C94,132 75,114 69,88 C63,56 62,20 67,-12 Z', 'var(--skin)', { ao: 26, rim: 3.4, sw: 1.1, edge: mx('var(--skin)', 52, '#4a1c10') });
+    [-1, 1].forEach(function (k) { var d = 'M' + k * 34 + ',214 C' + k * 64 + ',204 ' + k * 96 + ',196 ' + k * 150 + ',172'; Atlas.soft(sk.inner, d, mx('var(--skin)', 44, '#4a1c10'), 7, .5, 2.4).setAttribute('transform', 'translate(0,5)'); Atlas.soft(sk.inner, d, '#fff4e6', 5, .34, 2); });
+    // 切开颈阔肌、牵开胸锁乳突肌后的术野
+    var WN = 'M-60,-12 C-55,30 -56,80 -52,120 C-48,160 -42,196 -37,240 L37,240 C42,196 48,160 52,120 C56,80 55,30 60,-12 Z'; S('path', { d: WN, fill: mx(MU, 46, DK), stroke: mx('var(--skin)', 40, '#4a1c10'), 'stroke-width': 1.4, style: 'filter:' + Atlas.inner(11) }, M);
+    ['M-67,-12 C-62,30 -63,80 -60,120 C-56,160 -48,200 -41,240 L-27,240 C-37,196 -46,158 -50,118 C-54,80 -53,30 -57,-12 Z'].forEach(function (d) { [d, Atlas.mir(d)].forEach(function (q, k) { var m = Atlas.solid(M, q, MU, { ao: 6, rim: 1.6, sw: .9 }), a = 'M-61,-10 C-57,30 -58,80 -54,120 C-50,160 -42,200 -34,238 M-59,-10 C-55,30 -56,80 -52,120 C-48,160 -40,200 -31,238'; Atlas.line(m.inner, k ? Atlas.mir(a) : a, mx(MU, 50, DK), .7, .5); }); });
+    [1, -1].forEach(function (d) { Atlas.tube(B, 'M' + d * 46 + ',-10 C' + d * 44 + ',50 ' + d * 50 + ',120 ' + d * 34 + ',212', 9, 'var(--blood)', { ends: [1, 0] }); Atlas.tube(B, 'M' + d * 57.5 + ',-10 C' + d * 56.5 + ',50 ' + d * 61 + ',120 ' + d * 45 + ',212', 11.5, 'var(--vein)', { ends: [1, 0] }); });
+    // 气管与软骨环
+    Atlas.tube(M, 'M0,66 V244', 31, mx('var(--gut)', 70, CT)); var rd = ''; for (i = 0; i < 13; i++) rd += 'M-15,' + (78 + i * 12.6) + ' C-9,' + (83 + i * 12.6) + ' 9,' + (83 + i * 12.6) + ' 15,' + (78 + i * 12.6);
+    Atlas.line(M, rd, mx(CT, 44, DK), 7.4, .8); Atlas.line(M, rd, CT, 5.8, 1); Atlas.line(M, rd, mx(CT, 40, '#fff'), 1.8, .7).setAttribute('transform', 'translate(-1,-1.4)');
+    api.thc = Atlas.solid(B, 'M-26,6 C-25,20 -24,34 -22,46 C-14,56 14,56 22,46 C24,34 25,20 26,6 C17,12 6,13 0,23 C-6,13 -17,12 -26,6 Z', CT, { ao: 9, rim: 2, sw: 1.1 }).body; Atlas.soft(B, 'M0,24 V50', mx(CT, 46, DK), 2, .5, .8);
+    api.cri = Atlas.solid(B, 'M-17,57 C-10,62 10,62 17,57 L17.5,69 C10,75 -10,75 -17.5,69 Z', CT, { ao: 5, rim: 1.4, sw: 1 }).body; Atlas.soft(B, 'M-20,51 C-10,58 10,58 20,51', MU, 3, .6, .7);
     // 神经：喉返（虚线，在后方）、喉上神经外支
     api.rln = [P(G, 'M-20,232 C-20,190 -21,150 -19,96 L-17,72', 'none', 'var(--nerve)', 3, { 'stroke-dasharray': '6 4' }), P(G, 'M20,232 C20,190 21,150 19,96 L17,72', 'none', 'var(--nerve)', 3, { 'stroke-dasharray': '6 4' })];
     api.sln = [P(G, 'M-44,0 C-40,16 -34,28 -28,44 L-20,60', 'none', 'var(--sym)', 2.6), P(G, 'M44,0 C40,16 34,28 28,44 L20,60', 'none', 'var(--sym)', 2.6), P(G, 'M-42,6 C-36,8 -30,6 -26,4', 'none', 'var(--sym)', 2.6), P(G, 'M42,6 C36,8 30,6 26,4', 'none', 'var(--sym)', 2.6)];
-    var ga = S('g', null, G), LOBE = 'M-12,88 C-22,84 -26,70 -28,54 C-30,42 -40,42 -44,56 C-50,80 -52,112 -44,132 C-38,144 -24,140 -18,126 C-14,118 -12,110 -10,106 Z'; api.gland = ga;
-    api.lobeR = P(ga, LOBE, 'color-mix(in srgb,var(--blood) 48%,var(--skin))', 'var(--musc-edge)', 1.6, { 'fill-opacity': o.op || .92 }); api.lobeL = P(ga, LOBE, 'color-mix(in srgb,var(--blood) 48%,var(--skin))', 'var(--musc-edge)', 1.6, { transform: 'scale(-1,1)', 'fill-opacity': o.op || .92 }); api.isth = P(ga, 'M-14,88 C-6,92 6,92 14,88 L12,107 C6,110 -6,110 -12,107 Z', 'color-mix(in srgb,var(--blood) 48%,var(--skin))', 'var(--musc-edge)', 1.4, { 'fill-opacity': o.op || .92 });
-    api.pt = [[-35, 74], [-34, 122], [35, 74], [34, 122]].map(function (a) { return S('ellipse', { cx: a[0], cy: a[1], rx: 5, ry: 3.8, fill: '#e8b730', stroke: '#8a6a12', 'stroke-width': 1 }, G); });
-    api.sta = [P(G, 'M-46,18 C-40,30 -38,40 -37,50', 'none', 'var(--blood)', 3), P(G, 'M46,18 C40,30 38,40 37,50', 'none', 'var(--blood)', 3)]; api.ita = [P(G, 'M-47,146 C-40,140 -36,134 -30,128', 'none', 'var(--blood)', 3), P(G, 'M47,146 C40,140 36,134 30,128', 'none', 'var(--blood)', 3)];
+    var ga = S('g', null, G), TH = mx('var(--blood)', 50, 'var(--skin2)'), TE = mx(TH, 48, DK), ST = 'filter:' + Atlas.inner(9), LOBE = 'M-12,88 C-22,84 -26,70 -28,54 C-30,41 -41,41 -45,56 C-51,80 -53,112 -45,132 C-38,145 -24,141 -18,126 C-14,118 -12,110 -10,106 Z'; api.gland = ga;
+    function lobe(d, tr) { return P(ga, d, Atlas.grad(TH, { k: 'th' }), TE, 1.2, { 'fill-opacity': o.op || .96, transform: tr, class: 'flat', style: ST }); }
+    api.lobeR = lobe(LOBE); api.lobeL = lobe(LOBE, 'scale(-1,1)'); api.isth = lobe('M-15,87 C-6,92 6,92 15,87 L13,108 C6,111 -6,111 -13,108 Z');
+    [1, -1].forEach(function (k) { Atlas.line(ga, 'M' + -k * 40 + ',58 C' + -k * 36 + ',74 ' + -k * 38 + ',96 ' + -k * 33 + ',116 M' + -k * 44 + ',84 C' + -k * 38 + ',90 ' + -k * 34 + ',88 ' + -k * 28 + ',92 M' + -k * 40 + ',122 C' + -k * 34 + ',116 ' + -k * 30 + ',118 ' + -k * 24 + ',114', mx(TH, 40, DK), 1, .4).setAttribute('class', 'flat'); });
+    api.pt = [[-35, 74], [-34, 122], [35, 74], [34, 122]].map(function (a) { return S('ellipse', { cx: a[0], cy: a[1], rx: 5, ry: 3.8, fill: '#e2ae3c', stroke: '#7a5a14', 'stroke-width': .8, class: 'flat', style: 'filter:' + Atlas.inner(2.4) }, G); });
+    function art(d) { return P(G, d, 'none', 'var(--blood)', 3.4, { class: 'flat', style: 'filter:' + Sh.fx('tube', .9) }); }
+    api.sta = [art('M-46,18 C-40,30 -38,40 -37,50'), art('M46,18 C40,30 38,40 37,50')]; api.ita = [art('M-47,146 C-40,140 -36,134 -30,128'), art('M47,146 C40,140 36,134 30,128')];
     api.at = function (px, py) { return [x + px * s, y + py * s]; };
     return api;
   };
@@ -279,7 +349,7 @@
     api.eds = S('rect', { x: 150, y: 0, width: 16, height: H, fill: 'color-mix(in srgb,var(--fat) 75%,var(--pan))' }, G);
     api.lf = S('rect', { x: 166, y: 0, width: 9, height: H, fill: 'var(--sym)', 'fill-opacity': .85 }, G);
     for (i = 0; i < 4; i++) { var y2 = -46 + i * 78; P(G, 'M175,' + (y2 + 20) + ' L196,' + (y2 + 18) + ' L268,' + (y2 + 34) + ' C276,' + (y2 + 40) + ' 276,' + (y2 + 58) + ' 266,' + (y2 + 62) + ' L200,' + (y2 + 50) + ' L166,' + (y2 + 52) + ' L166,' + (y2 + 22) + ' Z', 'var(--bone)', 'var(--bone-edge)', 1.4); }
-    api.gapY = o.gapY || 126; var nd = S('g', null, G0); api.needle = nd; S('line', { x1: 0, y1: 0, x2: 230, y2: 0, stroke: 'var(--ink)', 'stroke-width': 3.2 }, nd); S('rect', { x: 226, y: -7, width: 26, height: 14, rx: 3, fill: 'var(--acc)' }, nd); S('path', { d: 'M0,0 L10,-3 L10,3 Z', fill: 'var(--ink)' }, nd);
+    api.gapY = o.gapY || 126; var nd = S('g', null, G0); api.needle = nd; Atlas.line(nd, 'M0,0 L206,0', '#4b555c', 4).setAttribute('stroke-linecap', 'butt'); Atlas.line(nd, 'M3,-.6 L206,-.6', '#e8eef1', 2.2).setAttribute('stroke-linecap', 'butt'); S('path', { d: 'M-1,2 L10,-2 L10,2 Z', fill: '#f6fafb', stroke: '#4b555c', 'stroke-width': .6, class: 'flat' }, nd); Atlas.solid(nd, 'M203,-3 L210,-7.5 L224,-7.5 C227,-7.5 227,7.5 224,7.5 L210,7.5 L203,3 Z', '#5f9fb5', { ao: 4, rim: 1.4, sw: 1 });
     // 针尖所在的横坐标
     api.tip = function (tx) { nd.setAttribute('transform', 'translate(' + f(tx) + ',' + api.gapY + ')'); return api; };
     api.tip(340); api.at = function (px, py) { return [x + px * s, y + py * s]; };
@@ -291,9 +361,8 @@
   // set({from, to, p})：假腔沿中心线从 from 到 to，p 为进度
   A.aorta = function (g, x, y, s, o) {
     o = o || {}; var G = grp(g, x, y, s), MAIN = 'M-22,118 C-32,84 -34,40 -14,20 C8,0 44,2 52,34 C58,64 50,110 46,160 C42,216 32,262 18,330', wall = 'var(--blood)', lum = 'color-mix(in srgb,var(--blood) 38%,var(--pan))';
-    P(G, 'M-62,122 C-74,150 -60,196 -22,206 C20,208 32,176 24,146 C18,126 2,112 -20,112 C-42,110 -56,112 -62,122 Z', 'color-mix(in srgb,var(--musc) 70%,var(--pan))', 'var(--musc-edge)', 1.6);
+    Atlas.heartExt(S('g', { transform: 'translate(-24,156) scale(.62)' }, G), { vessels: false });
     [['M-14,22 C-20,2 -28,-12 -34,-26', 13], ['M10,8 C10,-8 8,-18 8,-30', 9.5], ['M32,10 C38,-4 42,-14 46,-26', 9.5]].forEach(function (b) { P(G, b[0], 'none', wall, b[1] + 3); P(G, b[0], 'none', lum, b[1]); });
-    P(G, 'M-26,104 C-44,104 -52,116 -56,130 M-14,108 C2,112 8,126 10,140', 'none', wall, 3.4);
     [[36, 240, 1], [32, 262, -1], [30, 262, 1]].forEach(function (b) { P(G, 'M' + b[0] + ',' + b[1] + ' l' + b[2] * 34 + ',10', 'none', wall, 8); P(G, 'M' + b[0] + ',' + b[1] + ' l' + b[2] * 34 + ',10', 'none', lum, 5); });
     var ow = P(G, MAIN, 'none', wall, 33), lm = P(G, MAIN, 'none', lum, 28); P(G, 'M18,330 L-6,344 M18,330 L38,344', 'none', wall, 15); P(G, 'M18,330 L-6,344 M18,330 L38,344', 'none', lum, 11);
     P(G, 'M-78,212 C-40,196 60,196 104,214', 'none', 'var(--musc-edge)', 3.4, { 'stroke-dasharray': '8 5' });
@@ -330,7 +399,7 @@
   A.head = function (g, x, y, s) {
     var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g), api = { g: G };
     P(G, 'M70,330 C74,280 74,250 66,232 C52,232 44,226 42,216 C38,212 36,206 40,202 C32,200 30,194 38,190 C32,186 34,180 40,176 C26,176 12,172 14,164 C22,148 36,132 40,112 C36,84 44,52 78,32 C130,6 196,22 214,84 C226,134 214,176 198,206 C190,240 196,290 204,330 Z', 'var(--skin)', 'var(--skin-edge)', 2);
-    P(G, 'M58,74 C78,40 150,30 184,66 C206,96 204,146 176,160 C150,170 120,150 96,150 C66,148 50,110 58,74 Z', 'color-mix(in srgb,var(--brain) 70%,var(--skin))', 'var(--skin-edge)', 1.4);
+    P(G, 'M58,74 C78,40 150,30 184,66 C206,96 204,146 176,160 C150,170 120,150 96,150 C66,148 50,110 58,74 Z', 'var(--cortex)', 'var(--brain-edge)', 1.4, { class: 'flat' }); Atlas.brainLat(G, { clip: G.lastChild.getAttribute('d'), k: .36, map: Atlas.latBox([54, 202, 40, 163]) });
     api.nose = P(G, 'M36,172 C50,160 96,152 134,158 C146,162 154,172 156,186 L156,248 C156,258 150,262 146,256 L142,236 C142,214 138,196 126,186 C104,178 60,180 40,178 Z', 'var(--air)', 'var(--mut)', 1.2);
     P(G, 'M38,194 C62,190 104,190 128,196 C136,206 140,220 140,236 L128,240 C120,214 96,202 40,202 Z', 'var(--air)', 'none');
     P(G, 'M44,184 C70,180 108,180 124,188 C134,196 138,206 136,212 C130,206 122,196 110,194 C88,190 62,190 44,191 Z', '#d58d8d', 'var(--skin-edge)', 1);

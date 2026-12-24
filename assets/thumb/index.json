@@ -2,18 +2,20 @@
  "sx-a2": {
   "scene": "strad",
   "n": 53,
+  "area": "500,60,940,500",
   "num": true
  },
  "sx-acid": {
-  "scene": "ralk",
+  "scene": "malk",
   "n": 9
  },
  "sx-aorta": {
-  "scene": "patho",
-  "n": 11
+  "scene": "type",
+  "n": 11,
+  "area": "20,80,490,330"
  },
  "sx-base": {
-  "scene": "heal",
+  "scene": "asep",
   "n": 11
  },
  "sx-bph": {
@@ -21,64 +23,73 @@
   "n": 15
  },
  "sx-breast": {
-  "scene": "anat",
-  "n": 10
+  "scene": "masti",
+  "n": 10,
+  "area": "20,70,440,470"
  },
  "sx-burn": {
-  "scene": "child",
+  "scene": "nine",
   "n": 10
  },
  "sx-calc": {
-  "scene": "gcs",
-  "n": 12
+  "scene": "nums",
+  "n": 12,
+  "area": "t14,40,494,310"
  },
  "sx-cases": {
-  "scene": "ureth",
+  "scene": "bph",
   "n": 13
  },
  "sx-chest": {
-  "scene": "three",
-  "n": 12
+  "scene": "tube",
+  "n": 12,
+  "area": "20,52,440,520"
  },
  "sx-cpr": {
-  "scene": "defib",
-  "n": 11
+  "scene": "basic",
+  "n": 11,
+  "area": "20,52,440,350"
  },
  "sx-cva": {
-  "scene": "avm",
+  "scene": "aneu",
   "n": 10
  },
  "sx-fluid": {
-  "scene": "iso",
-  "n": 10
+  "scene": "kfix",
+  "n": 10,
+  "area": "20,52,440,480"
  },
  "sx-ga": {
-  "scene": "air",
+  "scene": "tube",
   "n": 12
  },
  "sx-head": {
-  "scene": "edh",
-  "n": 11
+  "scene": "base",
+  "n": 11,
+  "area": "20,52,352,480"
  },
  "sx-heart": {
-  "scene": "shunt",
-  "n": 15
+  "scene": "asd",
+  "n": 15,
+  "area": "20,52,440,440"
  },
  "sx-icp": {
-  "scene": "fora",
+  "scene": "tent",
   "n": 10
  },
  "sx-infect": {
-  "scene": "gas",
+  "scene": "finger",
   "n": 11
  },
  "sx-la": {
-  "scene": "pdph",
-  "n": 13
+  "scene": "plex",
+  "n": 13,
+  "area": "20,52,440,520"
  },
  "sx-lung": {
-  "scene": "type",
-  "n": 15
+  "scene": "sign",
+  "n": 15,
+  "area": "20,52,332,382"
  },
  "sx-mock": {},
  "sx-neck": {
@@ -86,37 +97,42 @@
   "n": 14
  },
  "sx-qa": {
-  "scene": "prep",
-  "n": 34
+  "scene": "cvp",
+  "n": 34,
+  "area": "all"
  },
  "sx-recall1": {
-  "scene": "hand",
+  "scene": "area",
   "n": 27,
+  "area": "t14,20,494,290",
   "num": true
  },
  "sx-recall2": {
   "scene": "pelv",
   "n": 52,
+  "area": "500,60,940,500",
   "num": true
  },
  "sx-shock": {
-  "scene": "test",
-  "n": 11
+  "scene": "micro",
+  "n": 11,
+  "area": "20,60,940,250"
  },
  "sx-tumor": {
-  "scene": "tnm",
-  "n": 11
+  "scene": "bm",
+  "n": 11,
+  "area": "20,60,470,480"
  },
  "sx-uro": {
-  "scene": "pain",
+  "scene": "heme",
   "n": 14
  },
  "sx-urotrauma": {
-  "scene": "cmp",
+  "scene": "renalsx",
   "n": 11
  },
  "sx-urotumor": {
-  "scene": "penile",
+  "scene": "rcctx",
   "n": 13
  }
 }
